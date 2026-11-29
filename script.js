@@ -365,9 +365,9 @@ renderBento();
 const GROUND_TRIPS = [
   { id: "perhentian", name: "Ferry + Perhentian Island Snorkeling Trip", img: "ground-perhentian", pos: "50% 30%", price: 135, child: 80,
     snorkel: "5 Points Snorkeling Activity (Turtle, Fish, Corals & Refreshing Water)" },
-  { id: "rawa", name: "Ferry + Rawa Island Snorkeling Trip", img: "ground-rawa", pos: "50% 55%", price: 155, child: 100,
+  { id: "rawa", name: "Ferry + Rawa Island Snorkeling Trip", img: "ground-rawa-2", pos: "50% 50%", price: 155, child: 100,
     snorkel: "4 Points Snorkeling Activity (Rawa Island, Serenggeh Island, Bird Temple & Romantic Beach)" },
-  { id: "redang", name: "Ferry + Redang Island Snorkeling Trip", img: "ground-redang", pos: "50% 60%", price: 200, child: 120,
+  { id: "redang", name: "Ferry + Redang Island Snorkeling Trip", img: "ground-redang-2", pos: "50% 55%", price: 200, child: 120,
     snorkel: "7 Points Snorkeling Activity (Turtle, Fish, Redang Island, Lang Tengah Island)" },
 ];
 // Same for every trip; "{snorkel}" is replaced with that trip's snorkeling line
