@@ -26,7 +26,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐢</text></svg>">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" href="/images/icons/favicon-48.png" sizes="48x48">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png"><text y='.9em' font-size='90'>🐢</text></svg>">
   <style>
     /* Page HitPay sends the customer back to. The status is checked with HitPay
        through /api/status, never trusted from the URL alone. */
@@ -101,12 +103,15 @@
     failed(d);
   }
 
+  // "Try again" goes back to the tab the customer booked from (purpose comes from HitPay via /api/status)
+  const retryTab = (p = "") => /^airport/i.test(p) ? "#airport-transfer" : /^ferry \+ .*snorkeling trip/i.test(p) ? "#ground-packages" : "#book-ferry";
+
   function failed(d = {}) {
     show({
       kind: "bad", title: "Payment not completed",
       text: "No money was taken, or the payment is still being confirmed. You can try again, or WhatsApp us and we'll help.",
       rows: d.reference ? [["Booking ref", d.reference]] : [],
-      buttons: `<a class="btn" href="./#book-ferry">Try again</a>
+      buttons: `<a class="btn" href="./${retryTab(d.purpose)}">Try again</a>
                 <a class="btn btn--wa" href="${wa(`Hi Cucimato! My payment on the website didn't go through.${d.reference ? " Ref: " + d.reference : ""}`)}" target="_blank" rel="noopener">WhatsApp us</a>`,
     });
   }
