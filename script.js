@@ -722,10 +722,13 @@ $("year").textContent = new Date().getFullYear();
 const GALLERY = [
   { src: "g11", pos: "45% 55%", grade: "contrast(1.04) saturate(1.06)", caption: "Perhentian Island from above", alt: "Aerial view of a Perhentian Island bay with boats heading to the jetty" },
   { src: "g7", pos: "50% 58%", grade: "contrast(1.05) saturate(1.05)", caption: "Snorkeling day out", alt: "Friends in life jackets standing in clear shallow water" },
+  { src: "g14", pos: "50% 50%", grade: "contrast(1.05) saturate(1.06)", caption: "Swimming with turtles", alt: "Green sea turtle resting on the sandy seabed" },
   { src: "g8", pos: "50% 55%", grade: "brightness(1.02) contrast(1.04) saturate(1.04)", caption: "Floating together", alt: "Group floating hand in hand in a circle in turquoise water" },
+  { src: "g16", pos: "50% 55%", grade: "contrast(1.05) saturate(1.06)", caption: "Clownfish in the coral", alt: "Clownfish hiding in a sea anemone on the coral reef" },
   { src: "g9", pos: "50% 62%", grade: "contrast(1.06) saturate(1.08)", caption: "Sunset with the crew", alt: "Group sitting on the beach watching the sunset" },
-  { reel: "DU9Qd-Hk465", poster: "images/photos/perhentian-bay-3.webp", pos: "50% 50%", grade: "contrast(1.04) saturate(1.06)", caption: "Watch our reel", alt: "Instagram reel: Perhentian Island" },
+  { src: "g15", pos: "55% 52%", grade: "contrast(1.03) saturate(1.04)", caption: "Island views", alt: "Guest in a straw hat at a viewpoint above the turquoise sea" },
   { src: "g12", pos: "55% 50%", grade: "contrast(1.04) saturate(1.04)", caption: "Crystal clear water", alt: "Snorkelers floating in clear water next to a boat" },
+  { src: "g17", pos: "45% 55%", grade: "contrast(1.04) saturate(1.05)", caption: "Blacktip reef shark", alt: "Blacktip reef shark swimming over coral with snorkelers above" },
   { src: "g13", pos: "40% 50%", grade: "brightness(.97) contrast(1.08) saturate(1.06)", caption: "Lata Air Berani, Perhentian Island", alt: "Group photo at Lata Air Berani, Perhentian Island" },
   { src: "g10", pos: "50% 45%", grade: "brightness(.95) contrast(1.1) saturate(1.06)", caption: "Ready to cross", alt: "Guests gathered at the jetty before the boat ride" },
 ];
