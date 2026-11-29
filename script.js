@@ -274,6 +274,11 @@ renderFerryPanel();
    Hotel + Packages — DUMMY data copied from the 2026 posters.
    Update before the new season.
    ========================================================= */
+// false = every hotel price shows "Coming soon" (cards and More Info) and More Info shows the resort photo
+// instead of the 2026 poster, which has the old prices printed on it. Set true once the new prices are in.
+const HOTEL_PRICES_READY = false;
+const hotelFromLabel = () => HOTEL_PRICES_READY ? "2D1N from" : "Price";
+const hotelPrice = (v) => !HOTEL_PRICES_READY ? "Coming soon" : v ? rm(v) : "Stay tuned";
 const HOTEL_PACKAGES = [
   { id: "flora-bay", name: "Flora Bay Resort", tagline: "Snorkeling | Fireshow | Beachfront | Seaview", stay: "Beachfront accommodation", breakfast: true, p2d1n: 220, p3d2n: 290, type: "Resort" },
   { id: "arwana", name: "Arwana Perhentian Resort", tagline: "Premium Stay | Honeymoon | Beach", stay: "Premium accommodation", breakfast: true, p2d1n: null, p3d2n: null, type: "Resort" },
@@ -311,8 +316,8 @@ function renderBento() {
       <div class="bcard__body">
         <div>
           <div class="bcard__name">${p.name}</div>
-          <span class="bcard__from">2D1N from</span>
-          <span class="bcard__price">${p.p2d1n ? rm(p.p2d1n) : "Stay tuned"}</span>
+          <span class="bcard__from">${hotelFromLabel()}</span>
+          <span class="bcard__price">${hotelPrice(p.p2d1n)}</span>
         </div>
         <div class="bcard__actions">
           <button type="button" class="bbtn bbtn--solid" data-book="hotel" data-id="${p.id}">Check availability</button>
@@ -329,16 +334,18 @@ pinfo.addEventListener("click", (e) => { if (e.target === pinfo) pinfo.close(); 
 
 function openPkgInfo(id) {
   const p = HOTEL_PACKAGES.find(x => x.id === id);
-  const price = (v) => v ? rm(v) : "Stay tuned";
+  const price = hotelPrice;
   showInfo(`
-    <div class="pinfo__poster"><img src="images/posters/${p.id}.webp" alt="${p.name} package poster"></div>
+    ${HOTEL_PRICES_READY
+      ? `<div class="pinfo__poster"><img src="images/posters/${p.id}.webp" alt="${p.name} package poster"></div>`
+      : `<div class="pinfo__poster pinfo__poster--photo"><img src="images/photos/${p.id}-main.webp" alt="${p.name}"></div>`}
     <div class="pinfo__text">
       <h3 id="pinfoName">${p.name}</h3>
       <p class="pinfo__tags">${p.tagline}</p>
       <ul class="pinfo__list">${posterIncludes(p).map(x => `<li>${x}</li>`).join("")}</ul>
       <div class="pinfo__prices">
-        <div><small>2 days 1 night from</small><strong>${price(p.p2d1n)}</strong></div>
-        <div><small>3 days 2 nights from</small><strong>${price(p.p3d2n)}</strong></div>
+        <div><small>2 days 1 night${HOTEL_PRICES_READY ? " from" : ""}</small><strong>${price(p.p2d1n)}</strong></div>
+        <div><small>3 days 2 nights${HOTEL_PRICES_READY ? " from" : ""}</small><strong>${price(p.p3d2n)}</strong></div>
       </div>
       <p class="pinfo__inc">Guide · ${p.type} · Snorkeling · Sea transfer</p>
       <button type="button" class="btn" data-book="hotel" data-id="${p.id}">Check availability</button>
@@ -520,14 +527,21 @@ function openGroundInfo(id) {
     <div class="pinfo__poster pinfo__poster--photo"><img src="images/photos/${t.img}.webp" alt="${t.name}" style="object-position:${t.pos}"></div>
     <div class="pinfo__text">
       <h3 id="pinfoName">${t.name}</h3>
-      <p class="pinfo__tags">Ground Package | Self Hotel Booking</p>
       <ul class="pinfo__list">${GROUND_INCLUDES.map(x => `<li>${x === "{snorkel}" ? t.snorkel : x}</li>`).join("")}</ul>
       <div class="pinfo__prices">
         <div><small>This trip, per adult</small><strong>${t.price ? rm(t.price) : "On request"}</strong></div>
         ${t.child ? `<div><small>Child (1–9 years)</small><strong>${rm(t.child)}</strong></div>` : ""}
       </div>
-      <p class="pinfo__inc">Guide · Snorkeling · Sea transfer</p>
-      <p class="pinfo__snork">Snorkeling starts at ${SNORKEL.start[t.id]}. 2D1N: on your arrival day, so take the ${joinOr(SNORKEL.early[t.id])} boat. 3D2N or longer: any day except your last day (on day 1, take the ${joinOr(SNORKEL.early[t.id])} boat), and you can add another island's snorkeling trip. Kindly WhatsApp us for snorkeling arrangement.</p>
+      <p class="pinfo__inc">Guide · Snorkeling · Ferry</p>
+      <ul class="pinfo__notes">
+        <li>Snorkeling starts at ${SNORKEL.start[t.id]}.</li>
+        <li>One snorkeling trip per day.</li>
+        <li>2D1N: snorkeling on your arrival day. Take the ${joinOr(SNORKEL.early[t.id])} boat.</li>
+        <li>3D2N or longer: any day except your last day.</li>
+        <li>Snorkeling on day 1 needs the ${joinOr(SNORKEL.early[t.id])} boat.</li>
+        <li>3D2N or longer: you can add another island's snorkeling trip.</li>
+        <li><a href="${waLink(SNORKEL_WA_MSG)}" target="_blank" rel="noopener">WhatsApp us</a> to arrange your snorkeling.</li>
+      </ul>
       <button type="button" class="btn" data-book="ground" data-id="${t.id}">Book Now</button>
     </div>`);
 }
@@ -566,8 +580,8 @@ function renderExplore() {
       <div class="bcard__body">
         <div>
           <div class="bcard__name">${p.name}</div>
-          <span class="bcard__from">2D1N from</span>
-          <span class="bcard__price">${p.p2d1n ? rm(p.p2d1n) : "Stay tuned"}</span>
+          <span class="bcard__from">${hotelFromLabel()}</span>
+          <span class="bcard__price">${hotelPrice(p.p2d1n)}</span>
         </div>
         <div class="bcard__actions">
           <button type="button" class="bbtn bbtn--solid" data-book="hotel" data-id="${p.id}">Check availability</button>
