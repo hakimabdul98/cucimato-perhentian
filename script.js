@@ -280,13 +280,10 @@ const HOTEL_PRICES_READY = false;
 const hotelFromLabel = () => HOTEL_PRICES_READY ? "2D1N from" : "Price";
 const hotelPrice = (v) => !HOTEL_PRICES_READY ? "Coming soon" : v ? rm(v) : "Stay tuned";
 const HOTEL_PACKAGES = [
-  { id: "flora-bay", img: "flora-bay-main-2", name: "Flora Bay Resort", tagline: "Snorkeling | Fireshow | Beachfront | Seaview", stay: "Beachfront accommodation", breakfast: true, p2d1n: 220, p3d2n: 290, type: "Resort" },
-  { id: "arwana", name: "Arwana Perhentian Resort", tagline: "Premium Stay | Honeymoon | Beach", stay: "Premium accommodation", breakfast: true, p2d1n: null, p3d2n: null, type: "Resort" },
-  { id: "sharila", name: "Shari-la Island Resort", tagline: "Sunset Spot | Fireshow | Windmills", stay: "Comfy accommodation at sunset view spot", breakfast: true, p2d1n: null, p3d2n: null, type: "Resort" },
-  { id: "fauna", name: "Fauna Beach Chalet", tagline: "Snorkeling | Beachfront | Seaview | Fireshow", stay: "Beachfront accommodation", breakfast: false, p2d1n: 199, p3d2n: 245, type: "Chalet" },
-  { id: "nemo", name: "Nemo Chalet", tagline: "Snorkeling | Honeymoon | Seaview | Cultures", stay: "Seaview accommodation", breakfast: false, p2d1n: 219, p3d2n: 289, type: "Resort" },
-  { id: "perhentian-bay", name: "Perhentian Bay", tagline: "Snorkeling | Seaview | Cultures", stay: "Seaview accommodation", breakfast: false, p2d1n: 219, p3d2n: 289, type: "Resort" },
-  { id: "kiara", name: "Kiara Perhentian", tagline: "Snorkeling | Village | Community | Cultures", stay: "Aircond accommodation", breakfast: false, p2d1n: 195, p3d2n: 240, type: "Hotel" },
+  { id: "sharila", img: "sharila-main-2", pos: "50% 58%", name: "Shari-la Island Resort", tagline: "Sunset Spot | Fireshow | Windmills", stay: "Comfy accommodation at sunset view spot", breakfast: true, p2d1n: null, p3d2n: null, type: "Resort" },
+  { id: "flora-bay", img: "flora-bay-main-2", pos: "50% 45%", name: "Flora Bay Resort", tagline: "Snorkeling | Fireshow | Beachfront | Seaview", stay: "Beachfront accommodation", breakfast: true, p2d1n: 220, p3d2n: 290, type: "Resort" },
+  { id: "arwana", img: "arwana-main-2", pos: "50% 22%", name: "Arwana Perhentian Resort", tagline: "Premium Stay | Honeymoon | Beach", stay: "Premium accommodation", breakfast: true, p2d1n: null, p3d2n: null, type: "Resort" },
+  { id: "nemo", img: "nemo-main-2", pos: "50% 55%", name: "Nemo Chalet", tagline: "Snorkeling | Honeymoon | Seaview | Cultures", stay: "Seaview accommodation", breakfast: false, p2d1n: 219, p3d2n: 289, type: "Resort" },
 ];
 
 const posterIncludes = (p) => [
@@ -301,6 +298,7 @@ const posterIncludes = (p) => [
 
 // Card widths that fill a 4-column row: wide, narrow, narrow / narrow, narrow, wide ...
 function bentoSpans(n) {
+  if (n === 4) return [2, 2, 2, 2];   // four packages: an even 2 x 2 grid
   const pattern = [2, 1, 1, 1, 1, 2];
   const spans = Array.from({ length: n }, (_, i) => pattern[i % pattern.length]);
   const used = spans.reduce((a, b) => a + b, 0) % 4;
@@ -312,7 +310,7 @@ function renderBento() {
   const spans = bentoSpans(HOTEL_PACKAGES.length);
   $("bento").innerHTML = HOTEL_PACKAGES.map((p, i) => `
     <article class="bcard${spans[i] > 1 ? " bcard--w" + spans[i] : ""}">
-      <img src="images/photos/${p.img || p.id + "-main"}.webp" alt="" loading="lazy">
+      <img src="images/photos/${p.img || p.id + "-main"}.webp" alt="" loading="lazy" style="object-position:${p.pos || "50% 50%"}">
       <div class="bcard__body">
         <div>
           <div class="bcard__name">${p.name}</div>
@@ -576,7 +574,7 @@ function renderExplore() {
   $("xGround").classList.toggle("xtrack--fit", GROUND_TRIPS.length <= 3);   // few cards: fill the row on desktop
   $("xHotel").innerHTML = HOTEL_PACKAGES.map(p => `
     <article class="bcard xcard">
-      <img src="images/photos/${p.img || p.id + "-main"}.webp" alt="" loading="lazy">
+      <img src="images/photos/${p.img || p.id + "-main"}.webp" alt="" loading="lazy" style="object-position:${p.pos || "50% 50%"}">
       <div class="bcard__body">
         <div>
           <div class="bcard__name">${p.name}</div>
@@ -928,7 +926,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<":
 
 function bkItem() {
   if (bk.mode === "airport") { const a = bk.air; return { name: `Airport Transfer (${a.trip === "oneway" ? "One-way" : "Return"})`, img: "about-sea", pos: "50% 50%", sub: `${a.serviceName} transfer${a.vehicle ? ` (${a.vehicle})` : ""}: ${a.pick} → ${a.drop}${a.trip === "oneway" ? "" : " and back"}.` }; }
-  if (bk.mode === "hotel") { const p = HOTEL_PACKAGES.find(x => x.id === bk.id); return { name: p.name, img: p.img || `${p.id}-main`, pos: "50% 50%", sub: "Rooms are confirmed with the resort before any payment." }; }
+  if (bk.mode === "hotel") { const p = HOTEL_PACKAGES.find(x => x.id === bk.id); return { name: p.name, img: p.img || `${p.id}-main`, pos: p.pos || "50% 50%", sub: "Rooms are confirmed with the resort before any payment." }; }
   if (bk.mode === "ground") { const t = GROUND_TRIPS.find(x => x.id === bk.id); return { name: t.name, img: t.img, pos: t.pos, sub: "Return ferry from Kuala Besut Jetty, with snorkeling trip.", price: t.price }; }
   if (bk.oneway) return { name: "Ferry Ticket (One-way)", img: "about-sea", pos: "50% 50%", sub: `One-way ferry: ${ROUTE[bk.toJetty ? "toJetty" : "toIsland"].join(" → ")}.` };
   return { name: "Ferry Ticket", img: "about-sea", pos: "50% 50%", sub: "Return ferry: Kuala Besut Jetty ⇄ Perhentian Island." };

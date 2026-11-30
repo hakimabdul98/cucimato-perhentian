@@ -24,7 +24,7 @@ Edit the `PACKAGES` list at the top of `script.js`:
 ```
 
 - `p2d1n` / `p3d2n`: 2D1N and 3D2N price in RM. `null` shows "Coming soon".
-- `id` must match the image names in `images/photos/` (e.g. `arwana-main.webp`).
+- `img` is the card photo in `images/photos/` (e.g. `arwana-main-2` for `arwana-main-2.webp`; without it `<id>-main.webp` is used) and `pos` is its focus point (CSS object-position).
 
 The WhatsApp number is set in `WHATSAPP` at the top of `script.js`.
 
