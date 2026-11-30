@@ -363,7 +363,7 @@ renderBento();
    poster. price: null = "Price on request".
    ========================================================= */
 const GROUND_TRIPS = [
-  { id: "perhentian", name: "Ferry + Perhentian Island Snorkeling Trip", img: "ground-perhentian", pos: "50% 30%", price: 135, child: 80,
+  { id: "perhentian", name: "Ferry + Perhentian Island Snorkeling Trip", img: "ground-perhentian-2", pos: "50% 40%", price: 135, child: 80,
     snorkel: "5 Points Snorkeling Activity (Turtle, Fish, Corals & Refreshing Water)" },
   { id: "rawa", name: "Ferry + Rawa Island Snorkeling Trip", img: "ground-rawa-2", pos: "50% 50%", price: 155, child: 100,
     snorkel: "4 Points Snorkeling Activity (Rawa Island, Serenggeh Island, Bird Temple & Romantic Beach)" },
