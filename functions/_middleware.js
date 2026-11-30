@@ -10,7 +10,7 @@
    Only the SHA-256 of the key is kept here, so the public repo does not reveal it.
 
    To launch the site: set COMING_SOON to false (or delete this file) and push. */
-const COMING_SOON = true;
+const COMING_SOON = false;
 const PREVIEW_HASH = "d174a6e02ecc9b894e5c4d188ffd1cfe5e8ce8fc0f80ca6cacbaaa37615d2901";
 const COOKIE = "cm_preview";
 const HOME = new Set(["/", "/index", "/index.html"]);
