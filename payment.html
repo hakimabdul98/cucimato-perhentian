@@ -55,13 +55,60 @@
 </head>
 <body>
   <main class="card" id="card" aria-live="polite">
-    <img class="logo" src="images/brand/cucimato-logo-dark.webp" alt="Cucimato Perhentian Island" width="800" height="587">
+    <img class="logo" src="/images/brand/cucimato-logo-dark.webp" alt="Cucimato Perhentian Island" width="800" height="587">
     <div class="icon wait"><div class="spin"></div></div>
-    <h1>Checking your payment…</h1>
-    <p>Please keep this page open for a moment.</p>
+    <h1 data-t>Checking your payment…</h1>
+    <p data-t>Please keep this page open for a moment.</p>
   </main>
 
 <script>
+  /* Same page for every language: /payment (English), /ms/payment, /ar/payment, /fr/payment, /it/payment.
+     The language comes from the address, the one the guest booked in. WhatsApp messages stay English. */
+  const LANG = ({ ms: 1, ar: 1, fr: 1, it: 1 })[location.pathname.split("/")[1]] ? location.pathname.split("/")[1] : "en";
+  const NB = " ";
+  const T = {
+    "Checking your payment…": { ms: "Menyemak bayaran anda…", ar: "جارٍ التحقق من دفعتك…", fr: "Vérification de votre paiement…", it: "Verifica del pagamento in corso…" },
+    "Please keep this page open for a moment.": { ms: "Sila biarkan halaman ini terbuka sebentar.", ar: "يُرجى إبقاء هذه الصفحة مفتوحة للحظات.", fr: "Merci de garder cette page ouverte quelques instants.", it: "Tieni aperta questa pagina per qualche istante." },
+    "Booking confirmed": { ms: "Tempahan disahkan", ar: "تم تأكيد الحجز", fr: "Réservation confirmée", it: "Prenotazione confermata" },
+    "Your booking is free with your promo code. Your confirmation and e-ticket are on their way to your email.": {
+      ms: "Tempahan anda percuma dengan kod promo anda. Pengesahan dan e-tiket anda sedang dihantar ke email anda.",
+      ar: "حجزك مجاني بفضل رمز الخصم. سيصلك التأكيد والتذكرة الإلكترونية على بريدك الإلكتروني.",
+      fr: "Votre réservation est gratuite grâce à votre code promo. Votre confirmation et votre billet électronique arrivent par e-mail.",
+      it: "La tua prenotazione è gratuita grazie al codice promozionale. La conferma e il biglietto elettronico stanno arrivando via e-mail." },
+    "Payment received": { ms: "Bayaran diterima", ar: "تم استلام الدفعة", fr: "Paiement reçu", it: "Pagamento ricevuto" },
+    "Thank you! Your confirmation and e-ticket are on their way to your email.": {
+      ms: "Terima kasih! Pengesahan dan e-tiket anda sedang dihantar ke email anda.",
+      ar: "شكرًا لك! سيصلك التأكيد والتذكرة الإلكترونية على بريدك الإلكتروني.",
+      fr: "Merci" + NB + "! Votre confirmation et votre billet électronique arrivent par e-mail.",
+      it: "Grazie! La conferma e il biglietto elettronico stanno arrivando via e-mail." },
+    "Booking ref": { ms: "Rujukan tempahan", ar: "مرجع الحجز", fr: "Réf. de réservation", it: "Rif. prenotazione" },
+    "Trip": { ms: "Perjalanan", ar: "الرحلة", fr: "Trajet", it: "Viaggio" },
+    "Paid": { ms: "Dibayar", ar: "المبلغ المدفوع", fr: "Payé", it: "Pagato" },
+    "Chat with us on WhatsApp": { ms: "Berbual dengan kami di WhatsApp", ar: "تحدّث معنا عبر واتساب", fr: "Écrivez-nous sur WhatsApp", it: "Scrivici su WhatsApp" },
+    "Back to website": { ms: "Kembali ke laman web", ar: "العودة إلى الموقع", fr: "Retour au site", it: "Torna al sito" },
+    "Payment not completed": { ms: "Bayaran tidak selesai", ar: "لم يكتمل الدفع", fr: "Paiement non finalisé", it: "Pagamento non completato" },
+    "No money was taken, or the payment is still being confirmed. You can try again, or WhatsApp us and we'll help.": {
+      ms: "Tiada wang ditolak, atau bayaran masih sedang disahkan. Anda boleh cuba lagi, atau WhatsApp kami dan kami akan bantu.",
+      ar: "لم يُخصم أي مبلغ، أو أن الدفع لا يزال قيد التأكيد. يمكنك المحاولة مرة أخرى، أو مراسلتنا عبر واتساب وسنساعدك.",
+      fr: "Aucun montant n'a été débité, ou le paiement est encore en cours de confirmation. Vous pouvez réessayer, ou nous écrire sur WhatsApp et nous vous aiderons.",
+      it: "Non è stato addebitato nulla, oppure il pagamento è ancora in fase di conferma. Puoi riprovare oppure scriverci su WhatsApp: ti aiuteremo noi." },
+    "Try again": { ms: "Cuba lagi", ar: "حاول مرة أخرى", fr: "Réessayer", it: "Riprova" },
+    "WhatsApp us": { ms: "WhatsApp kami", ar: "راسلنا عبر واتساب", fr: "Écrivez-nous sur WhatsApp", it: "Scrivici su WhatsApp" },
+    "Payment | Cucimato Perhentian Island": { ms: "Bayaran | Cucimato Perhentian Island", ar: "الدفع | Cucimato Perhentian Island", fr: "Paiement | Cucimato Perhentian Island", it: "Pagamento | Cucimato Perhentian Island" },
+  };
+  const tx = (s) => (LANG !== "en" && T[s] && T[s][LANG]) || s;
+  // Arabic: references, amounts and Latin trip names read left to right with Latin digits
+  const ltr = (s) => LANG === "ar" ? `<bdi dir="ltr">${s}</bdi>` : s;
+  if (LANG !== "en") {
+    document.documentElement.lang = LANG;
+    if (LANG === "ar") {
+      document.documentElement.dir = "rtl";
+      document.head.insertAdjacentHTML("beforeend", '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"><style>body,h1,.btn{font-family:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif}.rows{text-align:right}.rows span:last-child{text-align:left}</style>');
+    }
+    document.title = tx(document.title);
+    document.querySelectorAll("[data-t]").forEach(el => { el.textContent = tx(el.textContent); });
+  }
+
   const WHATSAPP = "60192094669";
   const wa = (msg) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -73,7 +120,7 @@
   function show({ kind, title, text, rows = [], buttons = "" }) {
     const icon = kind === "ok" ? "✓" : kind === "bad" ? "!" : '<div class="spin"></div>';
     card.innerHTML = `${logo}<div class="icon ${kind}">${icon}</div><h1>${title}</h1><p>${text}</p>
-      ${rows.length ? `<div class="rows">${rows.map(([k, v]) => `<div><span>${k}</span><span>${esc(v)}</span></div>`).join("")}</div>` : ""}
+      ${rows.length ? `<div class="rows">${rows.map(([k, v]) => `<div><span>${tx(k)}</span><span>${ltr(esc(v))}</span></div>`).join("")}</div>` : ""}
       <div class="btns">${buttons}</div>`;
   }
 
@@ -83,20 +130,20 @@
     try { d = await (await fetch(`/api/status?id=${encodeURIComponent(id)}${qs.get("t") ? "&t=" + encodeURIComponent(qs.get("t")) : ""}`, { cache: "no-store" })).json(); } catch {}
     if (d.status === "completed" && d.free) {
       return show({
-        kind: "ok", title: "Booking confirmed",
-        text: "Your booking is free with your promo code. Your confirmation and e-ticket are on their way to your email.",
+        kind: "ok", title: tx("Booking confirmed"),
+        text: tx("Your booking is free with your promo code. Your confirmation and e-ticket are on their way to your email."),
         rows: [["Booking ref", d.reference], ["Paid", "MYR 0.00"]],
-        buttons: `<a class="btn btn--wa" href="${wa(`Hi Cucimato! I just booked on your website. Booking ref: ${d.reference}`)}" target="_blank" rel="noopener">Chat with us on WhatsApp</a>
-                  <a class="btn btn--line" href="./">Back to website</a>`,
+        buttons: `<a class="btn btn--wa" href="${wa(`Hi Cucimato! I just booked on your website. Booking ref: ${d.reference}`)}" target="_blank" rel="noopener">${tx("Chat with us on WhatsApp")}</a>
+                  <a class="btn btn--line" href="./">${tx("Back to website")}</a>`,
       });
     }
     if (d.status === "completed") {
       return show({
-        kind: "ok", title: "Payment received",
-        text: "Thank you! Your confirmation and e-ticket are on their way to your email.",
+        kind: "ok", title: tx("Payment received"),
+        text: tx("Thank you! Your confirmation and e-ticket are on their way to your email."),
         rows: [["Booking ref", d.reference], ["Trip", d.purpose], ["Paid", `${d.currency || "MYR"} ${d.amount}`]],
-        buttons: `<a class="btn btn--wa" href="${wa(`Hi Cucimato! I just paid on your website. Booking ref: ${d.reference}`)}" target="_blank" rel="noopener">Chat with us on WhatsApp</a>
-                  <a class="btn btn--line" href="./">Back to website</a>`,
+        buttons: `<a class="btn btn--wa" href="${wa(`Hi Cucimato! I just paid on your website. Booking ref: ${d.reference}`)}" target="_blank" rel="noopener">${tx("Chat with us on WhatsApp")}</a>
+                  <a class="btn btn--line" href="./">${tx("Back to website")}</a>`,
       });
     }
     if (tries < 10 && (!d.status || d.status === "pending")) return setTimeout(() => check(tries + 1), 3000);
@@ -108,11 +155,11 @@
 
   function failed(d = {}) {
     show({
-      kind: "bad", title: "Payment not completed",
-      text: "No money was taken, or the payment is still being confirmed. You can try again, or WhatsApp us and we'll help.",
+      kind: "bad", title: tx("Payment not completed"),
+      text: tx("No money was taken, or the payment is still being confirmed. You can try again, or WhatsApp us and we'll help."),
       rows: d.reference ? [["Booking ref", d.reference]] : [],
-      buttons: `<a class="btn" href="./${retryTab(d.purpose)}">Try again</a>
-                <a class="btn btn--wa" href="${wa(`Hi Cucimato! My payment on the website didn't go through.${d.reference ? " Ref: " + d.reference : ""}`)}" target="_blank" rel="noopener">WhatsApp us</a>`,
+      buttons: `<a class="btn" href="./${retryTab(d.purpose)}">${tx("Try again")}</a>
+                <a class="btn btn--wa" href="${wa(`Hi Cucimato! My payment on the website didn't go through.${d.reference ? " Ref: " + d.reference : ""}`)}" target="_blank" rel="noopener">${tx("WhatsApp us")}</a>`,
     });
   }
 

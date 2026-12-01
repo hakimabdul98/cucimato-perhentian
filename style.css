@@ -965,3 +965,7 @@ html[lang="ar"] body { line-height: 1.7; }
 [dir="rtl"] .slot, [dir="rtl"] .ffield strong, [dir="rtl"] .bk__trip strong, [dir="rtl"] .bk__sum span, [dir="rtl"] .bcard__price, [dir="rtl"] .ptable td, [dir="rtl"] select { unicode-bidi: plaintext; }
 [dir="rtl"] .sched__slot { direction: ltr; }
 [dir="rtl"] span[dir="ltr"] { white-space: nowrap; }
+/* Arabic: the phone row keeps "+60 | number" in left-to-right order; empty fields still show their Arabic hint on the right */
+[dir="rtl"] .bk__phone { direction: ltr; }
+[dir="rtl"] input[dir="ltr"]:placeholder-shown { direction: rtl; }
+[dir="rtl"] input[type="tel"]:placeholder-shown { direction: ltr; }

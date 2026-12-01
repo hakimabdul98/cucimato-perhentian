@@ -48,6 +48,9 @@ export async function onRequestPost({ request, env }) {
   const fee = free ? 0 : txnFee(net), total = Math.round((net + fee) * 100) / 100;
 
   const origin = new URL(request.url).origin;
+  // Language the guest booked in: their emails and the page after paying follow it (en, ms, ar, fr, it)
+  const lang = ["ms", "ar", "fr", "it"].includes(body.lang) ? body.lang : "en";
+  const back = `${origin}${lang === "en" ? "" : "/" + lang}/payment`;
   const bookingFor = () => {
     const pick = ["type", "trip", "direction", "airport", "service", "package", "date", "returnDate", "time", "returnTime", "adults", "children"];
     const booking = Object.fromEntries(pick.map(k => [k, body[k] ?? ""]));
@@ -61,7 +64,7 @@ export async function onRequestPost({ request, env }) {
       for (const k of ["arrAirline", "arrFlight", "depAirline", "depFlight"]) booking[k] = clean(body[k], 40);
       booking.address = clean(body.address, 160);
     }
-    return { ...booking, name, email, phone };
+    return { ...booking, name, email, phone, lang };
   };
 
   if (free) {
@@ -71,7 +74,7 @@ export async function onRequestPost({ request, env }) {
     const token = await hmacHex(env.HITPAY_WEBHOOK_SALT, `free|${paymentId}`);
     const app = await tellBookingApp({ stage: "created", paymentId, reference, amount: 0, token, booking: bookingFor() });
     console.log("free booking", reference, promo.code, "booking app", app);
-    return json({ url: `${origin}/payment?reference=${encodeURIComponent(paymentId)}&t=${token}`, id: paymentId, reference, amount: 0 });
+    return json({ url: `${back}?reference=${encodeURIComponent(paymentId)}&t=${token}`, id: paymentId, reference, amount: 0 });
   }
   const form = new URLSearchParams({
     amount: total.toFixed(2),
@@ -79,7 +82,7 @@ export async function onRequestPost({ request, env }) {
     name, email,
     purpose: `${q.purpose}${promo ? `, promo ${promo.code}` : ""} (incl. ${TXN_FEE_PERCENT}% transaction fee)`.slice(0, 255),
     reference_number: reference,
-    redirect_url: `${origin}/payment`,   // Pages serves payment.html at /payment
+    redirect_url: back,   // Pages serves payment.html at /payment (and /<lang>/payment)
   });
 
   const res = await fetch(`${API_BASE(env)}/payment-requests`, { method: "POST", headers: hitpayHeaders(env), body: form });

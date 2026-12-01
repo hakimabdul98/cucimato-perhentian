@@ -20,7 +20,7 @@ const LANG = (document.documentElement.lang || "en").slice(0, 2);
 const I18N = window.CM_I18N || {};
 const fill = (s, v) => v ? s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m)) : s;
 // Arabic is right-to-left: a Latin value ("8:00 AM", "RM210") inside it is isolated so it keeps its own order
-const ltr = (x) => LANG === "ar" && /[A-Za-z]/.test(String(x)) ? `\u2066${x}\u2069` : x;
+const ltr = (x) => LANG === "ar" && /[A-Za-z0-9@+]/.test(String(x)) ? `\u2066${x}\u2069` : x;   // Latin words, numbers, phones, emails stay left to right
 const tx = (s, v) => fill(I18N[s] ?? s, v && LANG === "ar" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, ltr(x)])) : v);
 // Same English word, different meaning: txc("Return", "back") looks up "Return@back" first (the trip back, not a round trip)
 const txc = (s, ctx, v) => fill(I18N[`${s}@${ctx}`] ?? I18N[s] ?? s, v);
@@ -915,8 +915,11 @@ const BOOKING_FORM = {
   start: "entry.1522944943", end: "entry.1490842790",
   hotel: "entry.296580635", addons: "entry.1251123119",
   ground: "entry.1185550471", stay: "entry.790395174",
+  lang: "",   // "Preferred language" question: filled in once it is on the form (empty = not sent)
   HOTEL: "Hotel + Package", GROUND: "Ground Package (Ferry Ticket)",
 };
+// "Preferred language" options in the Google Form (must match exactly)
+const FORM_LANG = { en: "English", ms: "Bahasa Melayu", ar: "العربية (Arabic)", fr: "Français (French)", it: "Italiano (Italian)" };
 // Ground package option names in the Google Form
 const GROUND_FORM_NAME = {
   ferry: "Ferry Ticket",
@@ -1077,10 +1080,10 @@ function renderBooking() {
         <div class="bk__stack">
           <label class="bk__f"><span class="sr-only">${tx("Full name")}</span><input type="text" name="name" value="${esc(bk.name)}" placeholder="${tx("Full name")}" autocomplete="name" required></label>
           <div class="bk__phone">
-            <label class="bk__f"><span class="sr-only">${tx("Country code")}</span><select name="cc" autocomplete="tel-country-code">${COUNTRY_CODES.map(([c, n]) => `<option value="${c}"${c === bk.cc ? " selected" : ""}>${n} ${c}</option>`).join("")}</select></label>
-            <label class="bk__f"><span class="sr-only">${tx("WhatsApp number")}</span><input type="tel" name="phone" value="${esc(bk.phone)}" placeholder="12 345 6789" autocomplete="tel-national" inputmode="tel" required></label>
+            <label class="bk__f"><span class="sr-only">${tx("Country code")}</span><select name="cc" autocomplete="tel-country-code" dir="ltr">${COUNTRY_CODES.map(([c, n]) => `<option value="${c}"${c === bk.cc ? " selected" : ""}>${n} ${c}</option>`).join("")}</select></label>
+            <label class="bk__f"><span class="sr-only">${tx("WhatsApp number")}</span><input type="tel" name="phone" value="${esc(bk.phone)}" placeholder="12 345 6789" autocomplete="tel-national" inputmode="tel" dir="ltr" required></label>
           </div>
-          <label class="bk__f"><span class="sr-only">${tx("Email")}</span><input type="email" name="email" value="${esc(bk.email)}" placeholder="${tx("Email")}" autocomplete="email" required></label>
+          <label class="bk__f"><span class="sr-only">${tx("Email")}</span><input type="email" name="email" value="${esc(bk.email)}" placeholder="${tx("Email")}" autocomplete="email" dir="ltr" required></label>
           ${bk.mode === "airport" ? airportExtraFields() : ""}
         </div></div>
       ${payMode() && price?.total != null ? `<div class="bk__promo">
@@ -1274,7 +1277,7 @@ function payPayload() {
 // Returns { url, reference } on success, { unavailable: true } when payment isn't set up, or { error }
 async function startPayment() {
   try {
-    const res = await fetch(PAY.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payPayload()) });
+    const res = await fetch(PAY.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...payPayload(), lang: LANG }) });
     const data = await res.json().catch(() => null);
     if (res.ok && data?.url) return data;
     if (!data || res.status === 503 || res.status === 404 || res.status === 405 || res.status === 501) return { unavailable: true };
@@ -1317,6 +1320,7 @@ async function sendBookingForm() {
   p.append(F.name, bk.name.trim());
   p.append(F.phone, bkPhone());
   p.append(F.service, hotel ? F.HOTEL : F.GROUND);
+  if (F.lang) p.append(F.lang, FORM_LANG[LANG] || FORM_LANG.en);   // guest's language, for our emails to them
   p.append(F.adults, String(bk.adults));
   p.append(F.children, String(bk.children));
   [["start", bk.start], ["end", bk.end]].forEach(([k, v]) => {

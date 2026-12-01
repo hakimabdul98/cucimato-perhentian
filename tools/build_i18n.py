@@ -178,6 +178,32 @@ def translate_attrs(tag, D, missing):
 LATIN_RUN = re.compile(r"[A-Za-z0-9+][A-Za-z0-9+:.,'()/%\- –]*[A-Za-z0-9)%]")
 
 
+# Phone numbers, emails and @handles always read left to right with Latin digits,
+# even when they stand alone in a right-to-left (Arabic) block, e.g. "+60 19 209 4669".
+CONTACT_RUN = re.compile(r"\+?\d[\d \-]{5,}\d|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|@[A-Za-z0-9_.]+")
+
+
+def isolate_contacts(soup):
+    for node in list(soup.body.find_all(string=True)):
+        if isinstance(node, Comment) or node.parent.name in SKIP_TAGS or node.parent.name == "span" and node.parent.get("dir") == "ltr":
+            continue
+        text = str(node)
+        if not CONTACT_RUN.search(text):
+            continue
+        if node.parent.name == "a" and text.strip() == "".join(node.parent.strings).strip() and CONTACT_RUN.fullmatch(text.strip()):
+            node.parent["dir"] = "ltr"   # the whole link is the number/email: mark the link itself
+            continue
+        pieces, last = [], 0
+        for mt in CONTACT_RUN.finditer(text):
+            pieces.append(NavigableString(text[last:mt.start()]))
+            sp = soup.new_tag("span", attrs={"dir": "ltr"}); sp.string = mt.group(0)
+            pieces.append(sp); last = mt.end()
+        pieces.append(NavigableString(text[last:]))
+        for pc in pieces:
+            node.insert_before(pc)
+        node.extract()
+
+
 def isolate_latin(soup):
     for node in list(soup.body.find_all(string=True)):
         if isinstance(node, Comment) or node.parent.name in SKIP_TAGS or node.parent.name == "span" and node.parent.get("dir") == "ltr":
@@ -270,6 +296,7 @@ def build_page(src_name, path, lang, D, missing, js_ver):
     # body texts and attributes
     translate_tree(soup.body, D, missing)
     if LANGS[lang]["dir"] == "rtl":
+        isolate_contacts(soup)
         isolate_latin(soup)
     # links and asset paths
     for t in soup.find_all(True):
@@ -375,6 +402,8 @@ def main():
         missing = set()
         for src, path in PAGES.items():
             build_page(src, path, lang, D, missing, ver)
+        # payment.html translates itself (it reads the language from /<lang>/payment): a plain copy
+        (ROOT / lang / "payment.html").write_bytes((ROOT / "payment.html").read_bytes())
         missing |= {k for k in wanted if k not in D and k not in SAME}
         missing.discard("")
         print(f"{lang}: {len(D)} translations, {len(missing)} missing")
