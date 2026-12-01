@@ -1,7 +1,124 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://cucimatoperhentianisland.my/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://cucimatoperhentianisland.my/ferry-kuala-besut-perhentian</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cucimatoperhentianisland.my/kuala-besut-jetty</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://cucimatoperhentianisland.my/</loc><changefreq>weekly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cucimatoperhentianisland.my/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://cucimatoperhentianisland.my/ms/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cucimatoperhentianisland.my/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cucimatoperhentianisland.my/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://cucimatoperhentianisland.my/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cucimatoperhentianisland.my/"/>
+  </url>
+  <url><loc>https://cucimatoperhentianisland.my/ms/</loc><changefreq>weekly</changefreq><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cucimatoperhentianisland.my/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://cucimatoperhentianisland.my/ms/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cucimatoperhentianisland.my/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cucimatoperhentianisland.my/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://cucimatoperhentianisland.my/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cucimatoperhentianisland.my/"/>
+  </url>
+  <url><loc>https://cucimatoperhentianisland.my/ar/</loc><changefreq>weekly</changefreq><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cucimatoperhentianisland.my/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://cucimatoperhentianisland.my/ms/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cucimatoperhentianisland.my/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cucimatoperhentianisland.my/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://cucimatoperhentianisland.my/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cucimatoperhentianisland.my/"/>
+  </url>
+  <url><loc>https://cucimatoperhentianisland.my/fr/</loc><changefreq>weekly</changefreq><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cucimatoperhentianisland.my/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://cucimatoperhentianisland.my/ms/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cucimatoperhentianisland.my/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cucimatoperhentianisland.my/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://cucimatoperhentianisland.my/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cucimatoperhentianisland.my/"/>
+  </url>
+  <url><loc>https://cucimatoperhentianisland.my/it/</loc><changefreq>weekly</changefreq><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cucimatoperhentianisland.my/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://cucimatoperhentianisland.my/ms/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cucimatoperhentianisland.my/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cucimatoperhentianisland.my/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://cucimatoperhentianisland.my/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cucimatoperhentianisland.my/"/>
+  </url>
+  <url><loc>https://cucimatoperhentianisland.my/ferry-kuala-besut-perhentian</loc><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cucimatoperhentianisland.my/ferry-kuala-besut-perhentian"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://cucimatoperhentianisland.my/ms/ferry-kuala-besut-perhentian"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cucimatoperhentianisland.my/ar/ferry-kuala-besut-perhentian"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cucimatoperhentianisland.my/fr/ferry-kuala-besut-perhentian"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://cucimatoperhentianisland.my/it/ferry-kuala-besut-perhentian"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cucimatoperhentianisland.my/ferry-kuala-besut-perhentian"/>
+  </url>
+  <url><loc>https://cucimatoperhentianisland.my/ms/ferry-kuala-besut-perhentian</loc><changefreq>monthly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cucimatoperhentianisland.my/ferry-kuala-besut-perhentian"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://cucimatoperhentianisland.my/ms/ferry-kuala-besut-perhentian"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cucimatoperhentianisland.my/ar/ferry-kuala-besut-perhentian"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cucimatoperhentianisland.my/fr/ferry-kuala-besut-perhentian"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://cucimatoperhentianisland.my/it/ferry-kuala-besut-perhentian"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cucimatoperhentianisland.my/ferry-kuala-besut-perhentian"/>
+  </url>
+  <url><loc>https://cucimatoperhentianisland.my/ar/ferry-kuala-besut-perhentian</loc><changefreq>monthly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cucimatoperhentianisland.my/ferry-kuala-besut-perhentian"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://cucimatoperhentianisland.my/ms/ferry-kuala-besut-perhentian"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cucimatoperhentianisland.my/ar/ferry-kuala-besut-perhentian"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cucimatoperhentianisland.my/fr/ferry-kuala-besut-perhentian"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://cucimatoperhentianisland.my/it/ferry-kuala-besut-perhentian"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cucimatoperhentianisland.my/ferry-kuala-besut-perhentian"/>
+  </url>
+  <url><loc>https://cucimatoperhentianisland.my/fr/ferry-kuala-besut-perhentian</loc><changefreq>monthly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cucimatoperhentianisland.my/ferry-kuala-besut-perhentian"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://cucimatoperhentianisland.my/ms/ferry-kuala-besut-perhentian"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cucimatoperhentianisland.my/ar/ferry-kuala-besut-perhentian"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cucimatoperhentianisland.my/fr/ferry-kuala-besut-perhentian"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://cucimatoperhentianisland.my/it/ferry-kuala-besut-perhentian"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cucimatoperhentianisland.my/ferry-kuala-besut-perhentian"/>
+  </url>
+  <url><loc>https://cucimatoperhentianisland.my/it/ferry-kuala-besut-perhentian</loc><changefreq>monthly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cucimatoperhentianisland.my/ferry-kuala-besut-perhentian"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://cucimatoperhentianisland.my/ms/ferry-kuala-besut-perhentian"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cucimatoperhentianisland.my/ar/ferry-kuala-besut-perhentian"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cucimatoperhentianisland.my/fr/ferry-kuala-besut-perhentian"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://cucimatoperhentianisland.my/it/ferry-kuala-besut-perhentian"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cucimatoperhentianisland.my/ferry-kuala-besut-perhentian"/>
+  </url>
+  <url><loc>https://cucimatoperhentianisland.my/kuala-besut-jetty</loc><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cucimatoperhentianisland.my/kuala-besut-jetty"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://cucimatoperhentianisland.my/ms/kuala-besut-jetty"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cucimatoperhentianisland.my/ar/kuala-besut-jetty"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cucimatoperhentianisland.my/fr/kuala-besut-jetty"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://cucimatoperhentianisland.my/it/kuala-besut-jetty"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cucimatoperhentianisland.my/kuala-besut-jetty"/>
+  </url>
+  <url><loc>https://cucimatoperhentianisland.my/ms/kuala-besut-jetty</loc><changefreq>monthly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cucimatoperhentianisland.my/kuala-besut-jetty"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://cucimatoperhentianisland.my/ms/kuala-besut-jetty"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cucimatoperhentianisland.my/ar/kuala-besut-jetty"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cucimatoperhentianisland.my/fr/kuala-besut-jetty"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://cucimatoperhentianisland.my/it/kuala-besut-jetty"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cucimatoperhentianisland.my/kuala-besut-jetty"/>
+  </url>
+  <url><loc>https://cucimatoperhentianisland.my/ar/kuala-besut-jetty</loc><changefreq>monthly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cucimatoperhentianisland.my/kuala-besut-jetty"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://cucimatoperhentianisland.my/ms/kuala-besut-jetty"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cucimatoperhentianisland.my/ar/kuala-besut-jetty"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cucimatoperhentianisland.my/fr/kuala-besut-jetty"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://cucimatoperhentianisland.my/it/kuala-besut-jetty"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cucimatoperhentianisland.my/kuala-besut-jetty"/>
+  </url>
+  <url><loc>https://cucimatoperhentianisland.my/fr/kuala-besut-jetty</loc><changefreq>monthly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cucimatoperhentianisland.my/kuala-besut-jetty"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://cucimatoperhentianisland.my/ms/kuala-besut-jetty"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cucimatoperhentianisland.my/ar/kuala-besut-jetty"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cucimatoperhentianisland.my/fr/kuala-besut-jetty"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://cucimatoperhentianisland.my/it/kuala-besut-jetty"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cucimatoperhentianisland.my/kuala-besut-jetty"/>
+  </url>
+  <url><loc>https://cucimatoperhentianisland.my/it/kuala-besut-jetty</loc><changefreq>monthly</changefreq><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cucimatoperhentianisland.my/kuala-besut-jetty"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://cucimatoperhentianisland.my/ms/kuala-besut-jetty"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cucimatoperhentianisland.my/ar/kuala-besut-jetty"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cucimatoperhentianisland.my/fr/kuala-besut-jetty"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://cucimatoperhentianisland.my/it/kuala-besut-jetty"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cucimatoperhentianisland.my/kuala-besut-jetty"/>
+  </url>
   <url><loc>https://cucimatoperhentianisland.my/terms</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
 </urlset>

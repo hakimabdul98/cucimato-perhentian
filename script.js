@@ -11,6 +11,32 @@ const msgFor = (name) => `Hi Cucimato! I'm interested in the *${name}* package.\
 const rm = (n) => "RM" + n.toLocaleString("en-MY", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
 const $ = (id) => document.getElementById(id);
 
+/* ---------- Language ----------
+   English is written in this file. The /ms/, /ar/, /fr/, /it/ pages (made by tools/build_i18n.py) set <html lang>
+   and load /i18n/<lang>.js first, which fills window.CM_I18N = { "English text": "translation" }.
+   tx() shows the translation, or the English when there is none. Everything sent to the Google Form,
+   HitPay and the WhatsApp messages to our team stays in English. */
+const LANG = (document.documentElement.lang || "en").slice(0, 2);
+const I18N = window.CM_I18N || {};
+const fill = (s, v) => v ? s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m)) : s;
+// Arabic is right-to-left: a Latin value ("8:00 AM", "RM210") inside it is isolated so it keeps its own order
+const ltr = (x) => LANG === "ar" && /[A-Za-z]/.test(String(x)) ? `\u2066${x}\u2069` : x;
+const tx = (s, v) => fill(I18N[s] ?? s, v && LANG === "ar" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, ltr(x)])) : v);
+// Same English word, different meaning: txc("Return", "back") looks up "Return@back" first (the trip back, not a round trip)
+const txc = (s, ctx, v) => fill(I18N[`${s}@${ctx}`] ?? I18N[s] ?? s, v);
+const LOCALE = { ms: "ms-MY", ar: "ar-u-nu-latn", fr: "fr-FR", it: "it-IT" }[LANG] || "en-GB";
+const ARR = LANG === "ar" ? "←" : "→";   // "from → to" reads right to left in Arabic
+// "2 Adults, 1 Child" (lower = "2 adults, 1 child"); en = always English (for WhatsApp messages)
+function paxText(a, c, lower = false, en = false) {
+  const T = en ? fill : tx;
+  const k = (word, n) => `{n} ${lower ? word : word[0].toUpperCase() + word.slice(1)}`;
+  return [a ? T(k(a > 1 ? "adults" : "adult"), { n: a }) : "", c ? T(k(c > 1 ? "children" : "child"), { n: c }) : ""].filter(Boolean).join(en ? ", " : tx(", "));
+}
+// Weekday initials for the calendars, Monday first
+const DOW = LANG === "en" ? ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]
+  : Array.from({ length: 7 }, (_, i) => new Date(2024, 0, 1 + i).toLocaleDateString(LOCALE, { weekday: LANG === "ar" ? "narrow" : "short" }));
+const dowHTML = () => `<div class="cal__grid cal__dow" aria-hidden="true">${DOW.map(d => `<span>${d}</span>`).join("")}</div>`;
+
 /* ---------- Hero tabs (Book a ferry / Hotel + Packages / Ground Packages / Ferry Schedule) ---------- */
 const heroTabs = [...document.querySelectorAll(".htab")];
 function selectTab(name) {
@@ -62,16 +88,18 @@ const FERRY_ADDONS = [
 const today = new Date(); today.setHours(0, 0, 0, 0);
 // Booking season: only these dates can be booked; others show an "off season" note when tapped.
 // Change every year (also SEASON in functions/_lib/pricing.js).
-const SEASON = { start: new Date(2027, 1, 15), end: new Date(2027, 9, 15), label: "15 Feb – 15 Oct 2027" };
+const SEASON = { start: new Date(2027, 1, 15), end: new Date(2027, 9, 15) };
+SEASON.label = `${SEASON.start.toLocaleDateString(LOCALE, { day: "numeric", month: "short" })} – ${SEASON.end.toLocaleDateString(LOCALE, { day: "numeric", month: "short", year: "numeric" })}`;
 const inSeason = (d) => d >= SEASON.start && d <= SEASON.end;
-const OFF_SEASON_MSG = `Off season. We take bookings for ${SEASON.label} only.`;
+const OFF_SEASON_MSG = tx("Off season. We take bookings for {season} only.", { season: SEASON.label });
 const firstBookable = new Date(today); firstBookable.setDate(today.getDate() + FERRY.minDaysAhead);
 const lastBookable = new Date(SEASON.end);
 // Calendars open at the first month you can actually book
 const firstOpen = firstBookable > SEASON.start ? firstBookable : SEASON.start;
 const offSeason = (d) => d >= firstBookable && !inSeason(d);   // any future date outside the season
-const fmtDate = (d) => d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
-const shortDate = (d) => d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+const fmtDate = (d) => d.toLocaleDateString(LOCALE, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+const shortDate = (d) => d.toLocaleDateString(LOCALE, { weekday: "short", day: "numeric", month: "short" });
+const fmtDateEn = (d) => d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
 const sameDay = (a, b) => a && b && a.getTime() === b.getTime();
 const paxNum = (v) => Math.min(99, Math.max(0, parseInt(String(v).replace(/\D/g, ""), 10) || 0));
 const isBookable = (d) => d >= firstBookable && d <= lastBookable && inSeason(d) && !FERRY.closedMonths.includes(d.getMonth() + 1);
@@ -96,12 +124,12 @@ function fMonthHTML(y, m) {
     const beforeDepart = ferry.picking === "return" && ferry.depart && date < ferry.depart;
     const off = offSeason(date);
     html += `<button type="button" class="cal__day${inRange ? " in-range" : ""}${off ? " is-off" : ""}" data-fday="${y}-${m}-${d}"
-      aria-label="${fmtDate(date)}${off ? " (off season)" : isStart ? " (depart)" : isEnd ? " (return)" : ""}"
+      aria-label="${fmtDate(date)}${off ? ` (${tx("off season")})` : isStart ? ` (${tx("depart")})` : isEnd ? ` (${tx("return")})` : ""}"
       aria-pressed="${isStart || isEnd}" ${off || (isBookable(date) && !beforeDepart) ? "" : "disabled"}>${d}</button>`;
   }
-  const title = new Date(y, m, 1).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+  const title = new Date(y, m, 1).toLocaleDateString(LOCALE, { month: "long", year: "numeric" });
   return `<div class="fcal__month"><p>${title}</p>
-    <div class="cal__grid cal__dow" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+    ${dowHTML()}
     <div class="cal__grid">${html}</div></div>`;
 }
 
@@ -112,8 +140,8 @@ function renderFerryCal() {
   $("fCalPrev").disabled = y === firstBookable.getFullYear() && m === firstBookable.getMonth();
   $("fCalNext").disabled = second.getFullYear() === lastBookable.getFullYear() && second.getMonth() === lastBookable.getMonth();
   $("fCalHint").classList.remove("is-off");
-  $("fCalHint").textContent = isOneWay() ? "Select your depart date"
-    : ferry.picking === "return" ? "Now select your return date" : "Select your depart date";
+  $("fCalHint").textContent = tx(isOneWay() ? "Select your depart date"
+    : ferry.picking === "return" ? "Now select your return date" : "Select your depart date");
 }
 
 function renderDepSlots() {
@@ -131,38 +159,38 @@ function renderFerryPanel() {
   const oneWay = isOneWay();
   $("panel-ferry").classList.toggle("is-oneway", oneWay);
   const [from, to] = ROUTE[toJetty() ? "toJetty" : "toIsland"];
-  $("fFromVal").textContent = from; $("fToVal").textContent = to;
+  $("fFromVal").textContent = tx(from); $("fToVal").textContent = tx(to);
   $("fSwap").disabled = !oneWay;
-  $("fDepLbl").textContent = "Depart Time";
-  $("fDepPopLbl").textContent = `${from} → ${to}`;
+  $("fDepLbl").textContent = tx("Depart Time");
+  $("fDepPopLbl").textContent = `${tx(from)} ${ARR} ${tx(to)}`;
   // Note under the panel: trip type + price (left), e-ticket and time-change help (right)
   const priceText = oneWay
-    ? (FERRY.oneWay.adult == null ? `One-way · ${from} → ${to} · Price on request` : `One-way · Adult ${rm(FERRY.oneWay.adult)}${FERRY.oneWay.child != null ? ` · Child ${rm(FERRY.oneWay.child)}` : ""}`)
-    : `Return trip · Adult ${rm(FERRY.adult)} · Child ${rm(FERRY.child)}`;
+    ? (FERRY.oneWay.adult == null ? `${tx("One-way")} · ${tx(from)} ${ARR} ${tx(to)} · ${tx("Price on request")}` : `${tx("One-way")} · ${tx("Adult")} ${rm(FERRY.oneWay.adult)}${FERRY.oneWay.child != null ? ` · ${tx("Child")} ${rm(FERRY.oneWay.child)}` : ""}`)
+    : `${tx("Return trip")} · ${tx("Adult")} ${rm(FERRY.adult)} · ${tx("Child")} ${rm(FERRY.child)}`;
   $("panel-ferry").querySelector(".fpanel__note").innerHTML = `<span class="fnote__price">${priceText}</span>
     <span class="fnote__perks">
-      <span class="fnote__perk fnote__perk--tick"><i aria-hidden="true"></i>Book online &amp; get your e-ticket</span>
-      <span class="fnote__perk">Special request or private boat? <a href="${waLink(FERRY_REQUEST_MSG)}" target="_blank" rel="noopener">Chat with us on WhatsApp</a></span>
+      <span class="fnote__perk fnote__perk--tick"><i aria-hidden="true"></i>${tx("Book online & get your e-ticket")}</span>
+      <span class="fnote__perk">${tx("Special request or private boat?")} <a href="${waLink(FERRY_REQUEST_MSG)}" target="_blank" rel="noopener">${tx("Chat with us on WhatsApp")}</a></span>
     </span>`;
   // empty fields show faded text; From/To are fixed and stay dark
-  const show = (btn, val, value, empty) => { $(val).textContent = value || empty; $(btn).classList.toggle("is-empty", !value); };
+  const show = (btn, val, value, empty) => { $(val).textContent = value || tx(empty); $(btn).classList.toggle("is-empty", !value); };
   show("fDepartBtn", "fDepartVal", depart && shortDate(depart), "Select date");
   show("fReturnBtn", "fReturnVal", ret && shortDate(ret), "Select date");
   show("fDepBtn", "fDepVal", departTime, "Time");
   show("fRetBtn", "fRetVal", returnTime, "Time");
-  show("fPaxBtn", "fPaxVal", adults && `${adults} Adult${adults > 1 ? "s" : ""}${children ? `, ${children} Child${children > 1 ? "ren" : ""}` : ""}`, "Enter number");
+  show("fPaxBtn", "fPaxVal", adults && paxText(adults, children), "Enter number");
 
   const go = $("fGo");
   const price = oneWay ? FERRY.oneWay : FERRY;
   const total = price.adult == null ? null : adults * price.adult + children * (price.child ?? 0);
   const missing = !depart ? "Select date" : !oneWay && !ret ? "Select return date" : !departTime ? "Select depart time" : !oneWay && !returnTime ? "Select return time" : !adults ? "Enter passengers" : "";
   if (missing) {
-    go.textContent = missing;
+    go.textContent = tx(missing);
     go.setAttribute("aria-disabled", "true");
     go.removeAttribute("href");
     return;
   }
-  go.textContent = total == null ? "Book now" : `Book · ${rm(total)}`;
+  go.textContent = total == null ? tx("Book now") : tx("Book · {price}", { price: rm(total) });
   go.removeAttribute("aria-disabled");
   go.href = "#book"; // opens the booking sheet (see "Booking sheet" below)
 }
@@ -277,8 +305,8 @@ renderFerryPanel();
 // false = every hotel price shows "Coming soon" (cards and More Info) and More Info shows the resort photo
 // instead of the 2026 poster, which has the old prices printed on it. Set true once the new prices are in.
 const HOTEL_PRICES_READY = false;
-const hotelFromLabel = () => HOTEL_PRICES_READY ? "2D1N from" : "Price";
-const hotelPrice = (v) => !HOTEL_PRICES_READY ? "Coming soon" : v ? rm(v) : "Stay tuned";
+const hotelFromLabel = () => tx(HOTEL_PRICES_READY ? "2D1N from" : "Price");
+const hotelPrice = (v) => !HOTEL_PRICES_READY ? tx("Coming soon") : v ? rm(v) : tx("Stay tuned");
 const HOTEL_PACKAGES = [
   { id: "sharila", img: "sharila-main-2", pos: "50% 58%", name: "Shari-la Island Resort", tagline: "Sunset Spot | Fireshow | Windmills", stay: "Comfy accommodation at sunset view spot", breakfast: true, p2d1n: null, p3d2n: null, type: "Resort" },
   { id: "flora-bay", img: "flora-bay-main-2", pos: "50% 45%", name: "Flora Bay Resort", tagline: "Snorkeling | Fireshow | Beachfront | Seaview", stay: "Beachfront accommodation", breakfast: true, p2d1n: 220, p3d2n: 290, type: "Resort" },
@@ -310,7 +338,7 @@ function renderBento() {
   const spans = bentoSpans(HOTEL_PACKAGES.length);
   $("bento").innerHTML = HOTEL_PACKAGES.map((p, i) => `
     <article class="bcard${spans[i] > 1 ? " bcard--w" + spans[i] : ""}">
-      <img src="images/photos/${p.img || p.id + "-main"}.webp" alt="" loading="lazy" style="object-position:${p.pos || "50% 50%"}">
+      <img src="/images/photos/${p.img || p.id + "-main"}.webp" alt="" loading="lazy" style="object-position:${p.pos || "50% 50%"}">
       <div class="bcard__body">
         <div>
           <div class="bcard__name">${p.name}</div>
@@ -318,8 +346,8 @@ function renderBento() {
           <span class="bcard__price">${hotelPrice(p.p2d1n)}</span>
         </div>
         <div class="bcard__actions">
-          <button type="button" class="bbtn bbtn--solid" data-book="hotel" data-id="${p.id}">Check availability</button>
-          <button type="button" class="bbtn bbtn--ghost" data-pinfo="${p.id}">More Info</button>
+          <button type="button" class="bbtn bbtn--solid" data-book="hotel" data-id="${p.id}">${tx("Check availability")}</button>
+          <button type="button" class="bbtn bbtn--ghost" data-pinfo="${p.id}">${tx("More Info")}</button>
         </div>
       </div>
     </article>`).join("");
@@ -335,18 +363,18 @@ function openPkgInfo(id) {
   const price = hotelPrice;
   showInfo(`
     ${HOTEL_PRICES_READY
-      ? `<div class="pinfo__poster"><img src="images/posters/${p.id}.webp" alt="${p.name} package poster"></div>`
-      : `<div class="pinfo__poster pinfo__poster--photo"><img src="images/photos/${p.img || p.id + "-main"}.webp" alt="${p.name}"></div>`}
+      ? `<div class="pinfo__poster"><img src="/images/posters/${p.id}.webp" alt="${tx("{name} package poster", { name: p.name })}"></div>`
+      : `<div class="pinfo__poster pinfo__poster--photo"><img src="/images/photos/${p.img || p.id + "-main"}.webp" alt="${p.name}"></div>`}
     <div class="pinfo__text">
       <h3 id="pinfoName">${p.name}</h3>
-      <p class="pinfo__tags">${p.tagline}</p>
-      <ul class="pinfo__list">${posterIncludes(p).map(x => `<li>${x}</li>`).join("")}</ul>
+      <p class="pinfo__tags">${p.tagline.split(" | ").map(x => tx(x)).join(" | ")}</p>
+      <ul class="pinfo__list">${posterIncludes(p).map(x => `<li>${tx(x)}</li>`).join("")}</ul>
       <div class="pinfo__prices">
-        <div><small>2 days 1 night${HOTEL_PRICES_READY ? " from" : ""}</small><strong>${price(p.p2d1n)}</strong></div>
-        <div><small>3 days 2 nights${HOTEL_PRICES_READY ? " from" : ""}</small><strong>${price(p.p3d2n)}</strong></div>
+        <div><small>${tx(HOTEL_PRICES_READY ? "2 days 1 night from" : "2 days 1 night")}</small><strong>${price(p.p2d1n)}</strong></div>
+        <div><small>${tx(HOTEL_PRICES_READY ? "3 days 2 nights from" : "3 days 2 nights")}</small><strong>${price(p.p3d2n)}</strong></div>
       </div>
-      <p class="pinfo__inc">Guide · ${p.type} · Snorkeling · Sea transfer</p>
-      <button type="button" class="btn" data-book="hotel" data-id="${p.id}">Check availability</button>
+      <p class="pinfo__inc">${tx("Guide · {type} · Snorkeling · Sea transfer", { type: tx(p.type) })}</p>
+      <button type="button" class="btn" data-book="hotel" data-id="${p.id}">${tx("Check availability")}</button>
     </div>`);
 }
 $("bento").addEventListener("click", (e) => {
@@ -393,7 +421,7 @@ const SNORKEL = {
 const SNORKEL_WA_MSG = "Hi Cucimato! I'd like to arrange my snorkeling trip.\nBooking name: \nTravel dates: ";
 const islandName = (id) => ({ perhentian: "Perhentian Island", rawa: "Rawa Island", redang: "Redang Island" }[id] || id);
 const isoAdd = (iso, n) => { const d = fromIso(iso); d.setDate(d.getDate() + n); return isoDate(d); };
-const joinOr = (a) => a.length > 1 ? a.slice(0, -1).join(", ") + " or " + a[a.length - 1] : a[0];
+const joinOr = (a) => { a = a.map(ltr); return a.length > 1 ? a.slice(0, -1).join(tx(", ")) + tx(" or ") + a[a.length - 1] : a[0]; };
 // Days of the stay (day 1 = travel date). Empty when days can't be planned (one-way ferry, dates not chosen).
 function planDays() {
   if (bk.mode !== "ground" && !(bk.mode === "ferry" && !bk.oneway)) return [];
@@ -412,9 +440,9 @@ function planTrips() {
 }
 // Why trip `id` can't be on `day` ("" = fine). Ferry: boat times are fixed in the panel, so they count too.
 function dayProblem(id, day, nDays, others) {
-  if (day >= nDays) return "last day";
-  if (others.some(o => o.day === day)) return "another trip that day";
-  if (bk.mode === "ferry" && day === 1 && bk.dep && !SNORKEL.early[id].includes(bk.dep)) return `needs the ${joinOr(SNORKEL.early[id])} boat`;
+  if (day >= nDays) return tx("last day");
+  if (others.some(o => o.day === day)) return tx("another trip that day");
+  if (bk.mode === "ferry" && day === 1 && bk.dep && !SNORKEL.early[id].includes(bk.dep)) return tx("needs the {times} boat", { times: joinOr(SNORKEL.early[id]) });
   return "";
 }
 // Snorkeling trips a customer may add. Ferry: return tickets with at least one free day. Packages: 3D2N or longer, another island.
@@ -454,14 +482,14 @@ function normalisePlan() {
   }
 }
 const daySelect = (name, id, cur, n, others, days) => `<select name="${name}">
-  <option value=""${cur ? "" : " selected"} disabled>Choose a day</option>
-  ${days.slice(0, -1).map(d => { const why = dayProblem(id, d.day, n, others); return `<option value="${d.day}"${d.day === cur ? " selected" : ""}${why ? " disabled" : ""}>Day ${d.day} · ${shortDate(fromIso(d.date))}${why ? ` (${why})` : ""}</option>`; }).join("")}</select>`;
+  <option value=""${cur ? "" : " selected"} disabled>${tx("Choose a day")}</option>
+  ${days.slice(0, -1).map(d => { const why = dayProblem(id, d.day, n, others); return `<option value="${d.day}"${d.day === cur ? " selected" : ""}${why ? " disabled" : ""}>${tx("Day {n}", { n: d.day })} · ${shortDate(fromIso(d.date))}${why ? ` (${why})` : ""}</option>`; }).join("")}</select>`;
 // Package trip row (Ferry + snorkeling): which day the included snorkeling is
 function includedRow() {
   if (bk.mode !== "ground") return "";
-  const days = planDays(), n = days.length, name = `${islandName(bk.id)} snorkeling (included)`;
-  if (n < 2) return `<p class="bk__lbl">${name}</p><small class="bk__hint">Choose your dates (at least 1 night) to plan the snorkeling day.</small>`;
-  if (n === 2) return `<p class="bk__lbl">${name}</p><p class="bk__fixed">Day 1 · ${shortDate(fromIso(days[0].date))} (arrival day)</p><small class="bk__hint">Add-on snorkeling is for stays of 3D2N or longer.</small>`;
+  const days = planDays(), n = days.length, name = tx("{island} snorkeling (included)", { island: tx(islandName(bk.id)) });
+  if (n < 2) return `<p class="bk__lbl">${name}</p><small class="bk__hint">${tx("Choose your dates (at least 1 night) to plan the snorkeling day.")}</small>`;
+  if (n === 2) return `<p class="bk__lbl">${name}</p><p class="bk__fixed">${tx("Day {n}", { n: 1 })} · ${shortDate(fromIso(days[0].date))} (${tx("arrival day")})</p><small class="bk__hint">${tx("Add-on snorkeling is for stays of 3D2N or longer.")}</small>`;
   const others = planTrips().filter(t => !t.included && t.day);
   return `<label class="bk__f">${name}${daySelect("sday-pkg", bk.id, bk.snorkDay, n, others, days)}</label>`;
 }
@@ -469,14 +497,14 @@ function includedRow() {
 function snorkelNote() {
   const days = planDays(), n = days.length;
   const lines = planTrips().filter(t => t.day && t.day < n).sort((a, b) => a.day - b.day).map(t =>
-    `<li><b>${islandName(t.id).replace(" Island", "")}</b>: ${SNORKEL.start[t.id]}, ${shortDate(fromIso(days[t.day - 1].date))} (day ${t.day}${t.day === 1 ? ", arrival" : ""})</li>`);
+    `<li><b>${islandName(t.id).replace(" Island", "")}</b>: ${SNORKEL.start[t.id]}, ${shortDate(fromIso(days[t.day - 1].date))} (${tx(t.day === 1 ? "day {n}, arrival" : "day {n}", { n: t.day })})</li>`);
   const rules = [];
   const first = planTrips().filter(t => t.day === 1 && n > 1);
-  if (first.length) rules.push(`Snorkeling on day 1 needs the ${joinOr(DEPART_TIMES.filter(x => first.every(t => SNORKEL.early[t.id].includes(x))))} boat.`);
+  if (first.length) rules.push(tx("Snorkeling on day 1 needs the {times} boat.", { times: joinOr(DEPART_TIMES.filter(x => first.every(t => SNORKEL.early[t.id].includes(x)))) }));
   const intro = !n && bk.mode === "ground"
-    ? `Snorkeling starts at <b>${SNORKEL.start[bk.id]}</b>. 2D1N: on your arrival day (${joinOr(SNORKEL.early[bk.id])} boat). 3D2N or longer: any day except your last day, and you can add another island.`
+    ? tx("Snorkeling starts at <b>{time}</b>. 2D1N: on your arrival day ({times} boat). 3D2N or longer: any day except your last day, and you can add another island.", { time: SNORKEL.start[bk.id], times: joinOr(SNORKEL.early[bk.id]) })
     : lines.length ? `<ul class="bk__plan">${lines.join("")}</ul>${rules.join(" ")}` : "";
-  return `${intro} Kindly <a href="${waLink(SNORKEL_WA_MSG)}" target="_blank" rel="noopener">WhatsApp us</a> for snorkeling arrangement.`;
+  return `${intro} ${tx("Kindly <a>WhatsApp us</a> for snorkeling arrangement.").replace("<a>", `<a href="${waLink(SNORKEL_WA_MSG)}" target="_blank" rel="noopener">`)}`;
 }
 // Re-draw the planner parts of the sheet after a change (the dropdown stays open)
 function refreshPlan() {
@@ -502,17 +530,17 @@ function refreshPlan() {
 function renderGround() {
   $("bentoGround").innerHTML = GROUND_TRIPS.map(t => `
     <article class="bcard">
-      <img src="images/photos/${t.img}.webp" alt="" loading="lazy" style="object-position:${t.pos}">
+      <img src="/images/photos/${t.img}.webp" alt="" loading="lazy" style="object-position:${t.pos}">
       <div class="bcard__body">
         <div>
-          <div class="bcard__name">${t.name}</div>
-          <span class="bcard__from">From</span>
-          <span class="bcard__price">${t.price ? rm(t.price) : "Price on request"}</span>
-          ${t.price ? '<span class="bcard__note">per adult</span>' : ""}
+          <div class="bcard__name">${tx(t.name)}</div>
+          <span class="bcard__from">${tx("From")}</span>
+          <span class="bcard__price">${t.price ? rm(t.price) : tx("Price on request")}</span>
+          ${t.price ? `<span class="bcard__note">${tx("per adult")}</span>` : ""}
         </div>
         <div class="bcard__actions">
-          <button type="button" class="bbtn bbtn--solid" data-book="ground" data-id="${t.id}">Book Now</button>
-          <button type="button" class="bbtn bbtn--ghost" data-ginfo="${t.id}">More Info</button>
+          <button type="button" class="bbtn bbtn--solid" data-book="ground" data-id="${t.id}">${tx("Book Now")}</button>
+          <button type="button" class="bbtn bbtn--ghost" data-ginfo="${t.id}">${tx("More Info")}</button>
         </div>
       </div>
     </article>`).join("");
@@ -522,25 +550,25 @@ function openGroundInfo(id) {
   const t = GROUND_TRIPS.find(x => x.id === id);
   showInfo(`
     <!-- Trip photo for now; swap back to a poster once the new one (with current prices) is ready -->
-    <div class="pinfo__poster pinfo__poster--photo"><img src="images/photos/${t.img}.webp" alt="${t.name}" style="object-position:${t.pos}"></div>
+    <div class="pinfo__poster pinfo__poster--photo"><img src="/images/photos/${t.img}.webp" alt="${tx(t.name)}" style="object-position:${t.pos}"></div>
     <div class="pinfo__text">
-      <h3 id="pinfoName">${t.name}</h3>
-      <ul class="pinfo__list">${GROUND_INCLUDES.map(x => `<li>${x === "{snorkel}" ? t.snorkel : x}</li>`).join("")}</ul>
+      <h3 id="pinfoName">${tx(t.name)}</h3>
+      <ul class="pinfo__list">${GROUND_INCLUDES.map(x => `<li>${tx(x === "{snorkel}" ? t.snorkel : x)}</li>`).join("")}</ul>
       <div class="pinfo__prices">
-        <div><small>This trip, per adult</small><strong>${t.price ? rm(t.price) : "On request"}</strong></div>
-        ${t.child ? `<div><small>Child (1–9 years)</small><strong>${rm(t.child)}</strong></div>` : ""}
+        <div><small>${tx("This trip, per adult")}</small><strong>${t.price ? rm(t.price) : tx("On request")}</strong></div>
+        ${t.child ? `<div><small>${tx("Child (1–9 years)")}</small><strong>${rm(t.child)}</strong></div>` : ""}
       </div>
-      <p class="pinfo__inc">Guide · Snorkeling · Ferry</p>
+      <p class="pinfo__inc">${tx("Guide · Snorkeling · Ferry")}</p>
       <ul class="pinfo__notes">
-        <li>Snorkeling starts at ${SNORKEL.start[t.id]}.</li>
-        <li>One snorkeling trip per day.</li>
-        <li>2D1N: snorkeling on your arrival day. Take the ${joinOr(SNORKEL.early[t.id])} boat.</li>
-        <li>3D2N or longer: any day except your last day.</li>
-        <li>Snorkeling on day 1 needs the ${joinOr(SNORKEL.early[t.id])} boat.</li>
-        <li>3D2N or longer: you can add another island's snorkeling trip.</li>
-        <li><a href="${waLink(SNORKEL_WA_MSG)}" target="_blank" rel="noopener">WhatsApp us</a> to arrange your snorkeling.</li>
+        <li>${tx("Snorkeling starts at {time}.", { time: SNORKEL.start[t.id] })}</li>
+        <li>${tx("One snorkeling trip per day.")}</li>
+        <li>${tx("2D1N: snorkeling on your arrival day. Take the {times} boat.", { times: joinOr(SNORKEL.early[t.id]) })}</li>
+        <li>${tx("3D2N or longer: any day except your last day.")}</li>
+        <li>${tx("Snorkeling on day 1 needs the {times} boat.", { times: joinOr(SNORKEL.early[t.id]) })}</li>
+        <li>${tx("3D2N or longer: you can add another island's snorkeling trip.")}</li>
+        <li>${tx("<a>WhatsApp us</a> to arrange your snorkeling.").replace("<a>", `<a href="${waLink(SNORKEL_WA_MSG)}" target="_blank" rel="noopener">`)}</li>
       </ul>
-      <button type="button" class="btn" data-book="ground" data-id="${t.id}">Book Now</button>
+      <button type="button" class="btn" data-book="ground" data-id="${t.id}">${tx("Book Now")}</button>
     </div>`);
 }
 $("bentoGround").addEventListener("click", (e) => {
@@ -557,24 +585,24 @@ function renderExplore() {
   if (!$("xGround")) return;
   $("xGround").innerHTML = GROUND_TRIPS.map(t => `
     <article class="bcard xcard">
-      <img src="images/photos/${t.img}.webp" alt="" loading="lazy" style="object-position:${t.pos}">
+      <img src="/images/photos/${t.img}.webp" alt="" loading="lazy" style="object-position:${t.pos}">
       <div class="bcard__body">
         <div>
-          <div class="bcard__name">${t.name.replace("Ferry + ", "")}</div>
-          <span class="bcard__from">With return ferry, from</span>
-          <span class="bcard__price">${t.price ? rm(t.price) : "Price on request"}</span>
-          ${t.price ? '<span class="bcard__note">per adult</span>' : ""}
+          <div class="bcard__name">${tx(t.name.replace("Ferry + ", ""))}</div>
+          <span class="bcard__from">${tx("With return ferry, from")}</span>
+          <span class="bcard__price">${t.price ? rm(t.price) : tx("Price on request")}</span>
+          ${t.price ? `<span class="bcard__note">${tx("per adult")}</span>` : ""}
         </div>
         <div class="bcard__actions">
-          <button type="button" class="bbtn bbtn--solid" data-book="ground" data-id="${t.id}">Book Now</button>
-          <button type="button" class="bbtn bbtn--ghost" data-ginfo="${t.id}">More Info</button>
+          <button type="button" class="bbtn bbtn--solid" data-book="ground" data-id="${t.id}">${tx("Book Now")}</button>
+          <button type="button" class="bbtn bbtn--ghost" data-ginfo="${t.id}">${tx("More Info")}</button>
         </div>
       </div>
     </article>`).join("");
   $("xGround").classList.toggle("xtrack--fit", GROUND_TRIPS.length <= 3);   // few cards: fill the row on desktop
   $("xHotel").innerHTML = HOTEL_PACKAGES.map(p => `
     <article class="bcard xcard">
-      <img src="images/photos/${p.img || p.id + "-main"}.webp" alt="" loading="lazy" style="object-position:${p.pos || "50% 50%"}">
+      <img src="/images/photos/${p.img || p.id + "-main"}.webp" alt="" loading="lazy" style="object-position:${p.pos || "50% 50%"}">
       <div class="bcard__body">
         <div>
           <div class="bcard__name">${p.name}</div>
@@ -582,8 +610,8 @@ function renderExplore() {
           <span class="bcard__price">${hotelPrice(p.p2d1n)}</span>
         </div>
         <div class="bcard__actions">
-          <button type="button" class="bbtn bbtn--solid" data-book="hotel" data-id="${p.id}">Check availability</button>
-          <button type="button" class="bbtn bbtn--ghost" data-pinfo="${p.id}">More Info</button>
+          <button type="button" class="bbtn bbtn--solid" data-book="hotel" data-id="${p.id}">${tx("Check availability")}</button>
+          <button type="button" class="bbtn bbtn--ghost" data-pinfo="${p.id}">${tx("More Info")}</button>
         </div>
       </div>
     </article>`).join("");
@@ -630,18 +658,18 @@ const privateFerryLink = waLink("Hi Cucimato! I'd like to request a private ferr
 document.querySelectorAll("[data-sched]").forEach(el => {
   el.innerHTML = `
     <div class="sched__block">
-      <div class="sched__head"><strong>Departure</strong><small>Kuala Besut Jetty → Perhentian Island</small></div>
+      <div class="sched__head"><strong>${tx("Departure")}</strong><small>${tx("Kuala Besut Jetty")} ${ARR} ${tx("Perhentian Island")}</small></div>
       <div class="sched__grid">${slotsHTML(FERRY_SCHEDULE.depart)}</div>
     </div>
     <div class="sched__block sched__block--ret">
-      <div class="sched__head"><strong>Return</strong><small>Perhentian Island → Kuala Besut Jetty</small></div>
+      <div class="sched__head"><strong>${txc("Return", "back")}</strong><small>${tx("Perhentian Island")} ${ARR} ${tx("Kuala Besut Jetty")}</small></div>
       <div class="sched__grid">${slotsHTML(FERRY_SCHEDULE.ret)}</div>
     </div>
     <ul class="sched__notes">
-      <li>Subject to weather and traffic conditions.</li>
-      <li>Private ferry on request, <a href="${privateFerryLink}" target="_blank" rel="noopener">WhatsApp us</a>.</li>
-      <li>Please arrive 20 minutes before departure.</li>
-      <li>Season: ${SEASON.label}.</li>
+      <li>${tx("Subject to weather and traffic conditions.")}</li>
+      <li>${tx("Private ferry on request, <a>WhatsApp us</a>.").replace("<a>", `<a href="${privateFerryLink}" target="_blank" rel="noopener">`)}</li>
+      <li>${tx("Please arrive 20 minutes before departure.")}</li>
+      <li>${tx("Season: {season}.", { season: SEASON.label })}</li>
     </ul>`;
 });
 
@@ -658,6 +686,19 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") skipIntro(
 
 const nav = document.querySelector(".nav");
 const burger = $("burger");
+// Desktop menu: when the links, logo and language button don't fit on one line (long words in some
+// languages), use the burger menu instead. Measured with the full menu showing.
+function fitNav() {
+  if (matchMedia("(max-width: 1000px)").matches) { nav.classList.remove("nav--burger"); return; }
+  nav.classList.remove("nav--burger");
+  const inner = nav.querySelector(".nav__inner");
+  const used = [...inner.children].filter(c => getComputedStyle(c).display !== "none").reduce((w, c) => w + c.getBoundingClientRect().width, 0);
+  const brandOk = nav.querySelector(".brand").getBoundingClientRect().width > 40;
+  if (!brandOk || used + 60 > inner.clientWidth) nav.classList.add("nav--burger");
+}
+fitNav();
+addEventListener("resize", fitNav);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNav);
 burger.addEventListener("click", () => {
   const open = nav.classList.toggle("is-open");
   burger.setAttribute("aria-expanded", open);
@@ -667,6 +708,8 @@ $("navLinks").addEventListener("click", (e) => {
 });
 
 $("year").textContent = new Date().getFullYear();
+// Language menu keeps the part of the page you were on (#book-ferry etc.)
+document.querySelectorAll(".lang__menu a").forEach(a => a.addEventListener("click", () => { if (location.hash) a.href = a.getAttribute("href").split("#")[0] + location.hash; }));
 
 /* =========================================================
    Hero banner slider (2 slides, cross-fade, dots, swipe)
@@ -735,12 +778,12 @@ const playIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l1
 const gtrack = $("gtrack");
 gtrack.innerHTML = GALLERY.map((g, i) => `
   <button type="button" class="gslide${g.reel ? " gslide--reel" : ""}" data-g="${i}" style="--grade:${g.grade}"
-    aria-label="${i + 1} of ${GALLERY.length}: ${g.alt}">
-    <img src="${g.reel ? g.poster : `images/gallery/${g.src}.webp`}" alt="" loading="lazy" style="object-position:${g.pos}">
+    aria-label="${tx("{i} of {n}", { i: i + 1, n: GALLERY.length })}: ${tx(g.alt)}">
+    <img src="${g.reel ? g.poster : `/images/gallery/${g.src}.webp`}" alt="" loading="lazy" style="object-position:${g.pos}">
     ${g.reel ? `<span class="greel__play">${playIcon}</span>` : ""}
     <span class="gslide__cap">
-      <span class="gslide__text">${g.caption}</span>
-      <img class="gslide__logo" src="images/brand/cucimato-logo-white.webp" alt="" width="800" height="587">
+      <span class="gslide__text">${tx(g.caption)}</span>
+      <img class="gslide__logo" src="/images/brand/cucimato-logo-white.webp" alt="" width="800" height="587">
     </span>
   </button>`).join("");
 
@@ -780,7 +823,7 @@ function gOpen(i) {
   const g = GALLERY[i];
   $("gviewBody").innerHTML = g.reel
     ? `<iframe src="https://www.instagram.com/reel/${g.reel}/embed/" title="Instagram reel by @cucimatopulauperhentian" allowfullscreen loading="lazy"></iframe>`
-    : `<img src="images/gallery/${g.src}.webp" alt="${g.alt}" style="filter:${g.grade}">`;
+    : `<img src="/images/gallery/${g.src}.webp" alt="${tx(g.alt)}" style="filter:${g.grade}">`;
   gview.showModal();
   gStop();
 }
@@ -836,7 +879,7 @@ const REVIEWS = [
     text: "Terima kasih pada semua krew cucimato yang terlibat, saya mendapat pengalaman yang seronok sepanjang di perhentian. Thanks to boatman fendi for guiding me during snorkeling point where i can see shark in my eyes! Chalet yang selesa dan makanan yang sedap." },
 ];
 
-const starRow = (n) => `<span class="stars" aria-label="${n} out of 5 stars">${"★".repeat(Math.round(n))}${"☆".repeat(5 - Math.round(n))}</span>`;
+const starRow = (n) => `<span class="stars" aria-label="${tx("{n} out of 5 stars", { n })}">${"★".repeat(Math.round(n))}${"☆".repeat(5 - Math.round(n))}</span>`;
 (() => {
   const box = $("greviews");
   const ready = REVIEWS.filter(r => r.text.trim());
@@ -844,14 +887,14 @@ const starRow = (n) => `<span class="stars" aria-label="${n} out of 5 stars">${"
     <div class="greviews__bar">
       ${starRow(GOOGLE_RATING.score)}
       <strong>${GOOGLE_RATING.score}</strong>
-      <span>· ${GOOGLE_RATING.count} Google reviews</span>
-      <a href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">Read all on Google →</a>
+      <span>· ${tx("{n} Google reviews", { n: GOOGLE_RATING.count })}</span>
+      <a href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">${tx("Read all on Google →")}</a>
     </div>
     ${ready.length ? `<div class="greviews__list">${ready.map(r => `
       <figure class="rcard">
         ${r.stars ? starRow(r.stars) : ""}
         <blockquote>${r.text}</blockquote>
-        <figcaption><strong>${r.name}</strong><span>${r.when} · Google</span></figcaption>
+        <figcaption><strong>${r.name}</strong><span>${tx(r.when)} · Google</span></figcaption>
       </figure>`).join("")}</div>` : ""}`;
   box.hidden = false;
 })();
@@ -912,8 +955,8 @@ function bkPhone() {
 
 // Boat time dropdown (scrollable picker on phones)
 const timeSelect = (name, times) => `<select name="${name}" required>
-  <option value=""${bk[name] ? "" : " selected"} disabled>Select time</option>
-  ${times.map(t => `<option${t === bk[name] ? " selected" : ""}>${t}</option>`).join("")}</select>`;
+  <option value=""${bk[name] ? "" : " selected"} disabled>${tx("Select time")}</option>
+  ${times.map(t => `<option value="${t}"${t === bk[name] ? " selected" : ""}>${ltr(t)}</option>`).join("")}</select>`;
 
 // Depart times: same times as the Ferry Schedule tab
 const DEPART_TIMES = FERRY.departTimes;
@@ -924,12 +967,15 @@ const isoDate = (d) => d ? `${d.getFullYear()}-${String(d.getMonth() + 1).padSta
 const fromIso = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-function bkItem() {
-  if (bk.mode === "airport") { const a = bk.air; return { name: `Airport Transfer (${a.trip === "oneway" ? "One-way" : "Return"})`, img: "about-sea", pos: "50% 50%", sub: `${a.serviceName} transfer${a.vehicle ? ` (${a.vehicle})` : ""}: ${a.pick} → ${a.drop}${a.trip === "oneway" ? "" : " and back"}.` }; }
-  if (bk.mode === "hotel") { const p = HOTEL_PACKAGES.find(x => x.id === bk.id); return { name: p.name, img: p.img || `${p.id}-main`, pos: p.pos || "50% 50%", sub: "Rooms are confirmed with the resort before any payment." }; }
-  if (bk.mode === "ground") { const t = GROUND_TRIPS.find(x => x.id === bk.id); return { name: t.name, img: t.img, pos: t.pos, sub: "Return ferry from Kuala Besut Jetty, with snorkeling trip.", price: t.price }; }
-  if (bk.oneway) return { name: "Ferry Ticket (One-way)", img: "about-sea", pos: "50% 50%", sub: `One-way ferry: ${ROUTE[bk.toJetty ? "toJetty" : "toIsland"].join(" → ")}.` };
-  return { name: "Ferry Ticket", img: "about-sea", pos: "50% 50%", sub: "Return ferry: Kuala Besut Jetty ⇄ Perhentian Island." };
+function bkItem(en = false) {
+  const T = en ? fill : tx;
+  if (bk.mode === "airport") { const a = bk.air; return { name: T(a.trip === "oneway" ? "Airport Transfer (One-way)" : "Airport Transfer (Return)"), img: "about-sea", pos: "50% 50%",
+    sub: T(a.trip === "oneway" ? "{service} transfer{vehicle}: {pick} → {drop}." : "{service} transfer{vehicle}: {pick} → {drop} and back.",
+      { service: T(a.serviceName), vehicle: a.vehicle ? ` (${T(a.vehicle)})` : "", pick: T(a.pick), drop: T(a.drop) }) }; }
+  if (bk.mode === "hotel") { const p = HOTEL_PACKAGES.find(x => x.id === bk.id); return { name: p.name, img: p.img || `${p.id}-main`, pos: p.pos || "50% 50%", sub: T("Rooms are confirmed with the resort before any payment.") }; }
+  if (bk.mode === "ground") { const t = GROUND_TRIPS.find(x => x.id === bk.id); return { name: T(t.name), img: t.img, pos: t.pos, sub: T("Return ferry from Kuala Besut Jetty, with snorkeling trip."), price: t.price }; }
+  if (bk.oneway) return { name: T("Ferry Ticket (One-way)"), img: "about-sea", pos: "50% 50%", sub: T("One-way ferry: {route}.", { route: ROUTE[bk.toJetty ? "toJetty" : "toIsland"].map(x => T(x)).join(en ? " → " : ` ${ARR} `) }) };
+  return { name: T("Ferry Ticket"), img: "about-sea", pos: "50% 50%", sub: T("Return ferry: Kuala Besut Jetty ⇄ Perhentian Island.") };
 }
 
 function openBooking(mode, id = "") {
@@ -959,8 +1005,8 @@ function addonLines() {
   return FERRY_ADDONS.filter(a => bk.ferryAddons?.has(a.id)).flatMap(a => {
     const n = bk.ferryAddons.get(a.id);
     return [
-      ...(n.adults ? [[`${a.name} · ${rm(a.adult)} × ${n.adults} adult${n.adults > 1 ? "s" : ""}`, a.adult * n.adults]] : []),
-      ...(n.children ? [[`${a.name} · ${rm(a.child)} × ${n.children} child${n.children > 1 ? "ren" : ""}`, a.child * n.children]] : []),
+      ...(n.adults ? [[`${tx(a.name)} · ${rm(a.adult)} × ${paxText(n.adults, 0, true)}`, a.adult * n.adults]] : []),
+      ...(n.children ? [[`${tx(a.name)} · ${rm(a.child)} × ${paxText(0, n.children, true)}`, a.child * n.children]] : []),
     ];
   });
 }
@@ -969,32 +1015,32 @@ function ferryPrice() {
   if (bk.oneway) {
     const o = FERRY.oneWay;
     if (o.adult == null) return { lines: [], total: null };
-    return { lines: [[`${rm(o.adult)} × ${bk.adults} adult${bk.adults > 1 ? "s" : ""}`, bk.adults * o.adult], ...(bk.children && o.child != null ? [[`${rm(o.child)} × ${bk.children} child${bk.children > 1 ? "ren" : ""}`, bk.children * o.child]] : [])], total: bk.adults * o.adult + bk.children * (o.child ?? 0) };
+    return { lines: [[`${rm(o.adult)} × ${paxText(bk.adults, 0, true)}`, bk.adults * o.adult], ...(bk.children && o.child != null ? [[`${rm(o.child)} × ${paxText(0, bk.children, true)}`, bk.children * o.child]] : [])], total: bk.adults * o.adult + bk.children * (o.child ?? 0) };
   }
-  return { lines: [[`${rm(FERRY.adult)} × ${bk.adults} adult${bk.adults > 1 ? "s" : ""}`, bk.adults * FERRY.adult], ...(bk.children ? [[`${rm(FERRY.child)} × ${bk.children} child${bk.children > 1 ? "ren" : ""}`, bk.children * FERRY.child]] : [])], total: bk.adults * FERRY.adult + bk.children * FERRY.child };
+  return { lines: [[`${rm(FERRY.adult)} × ${paxText(bk.adults, 0, true)}`, bk.adults * FERRY.adult], ...(bk.children ? [[`${rm(FERRY.child)} × ${paxText(0, bk.children, true)}`, bk.children * FERRY.child]] : [])], total: bk.adults * FERRY.adult + bk.children * FERRY.child };
 }
 
 function bkPriceOther() {
   if (bk.mode === "ground") {
     const t = GROUND_TRIPS.find(x => x.id === bk.id), p = t.price, c = t.child;
     if (!p) return { lines: [], total: null };
-    if (c == null) return { lines: [[`${rm(p)} × ${bk.adults} adult${bk.adults > 1 ? "s" : ""}`, bk.adults * p]], total: bk.adults * p, childNote: bk.children > 0 };
+    if (c == null) return { lines: [[`${rm(p)} × ${paxText(bk.adults, 0, true)}`, bk.adults * p]], total: bk.adults * p, childNote: bk.children > 0 };
     const extra = addonLines();
-    return { lines: [[`${rm(p)} × ${bk.adults} adult${bk.adults > 1 ? "s" : ""}`, bk.adults * p], ...(bk.children ? [[`${rm(c)} × ${bk.children} child${bk.children > 1 ? "ren" : ""}`, bk.children * c]] : []), ...extra],
+    return { lines: [[`${rm(p)} × ${paxText(bk.adults, 0, true)}`, bk.adults * p], ...(bk.children ? [[`${rm(c)} × ${paxText(0, bk.children, true)}`, bk.children * c]] : []), ...extra],
       total: bk.adults * p + bk.children * c + extra.reduce((t, l) => t + l[1], 0) };
   }
   return null;
 }
 
 function bkSumHTML(price) {
-  if (!bk.adults && bk.mode !== "airport") return `<div class="muted"><span>Enter the number of guests to see the price</span></div>`;
+  if (!bk.adults && bk.mode !== "airport") return `<div class="muted"><span>${tx("Enter the number of guests to see the price")}</span></div>`;
   return `${price.lines.map(l => `<div><span>${l[0]}</span><span>${rm(l[1])}</span></div>`).join("")}
-    ${price.childNote ? `<div class="muted"><span>Children</span><span>In your invoice</span></div>` : ""}
+    ${price.childNote ? `<div class="muted"><span>${tx("Children")}</span><span>${tx("In your invoice")}</span></div>` : ""}
     ${price.total != null && payMode() && bk.promoApplied ? (promoShort(price.total)
-      ? `<div class="muted"><span>Promo ${esc(bk.promoApplied.code)}: min. spend ${rm(bk.promoApplied.minSpend)}</span><span>Not yet</span></div>`
-      : `<div class="bk__off"><span>Promo ${esc(bk.promoApplied.code)} (${esc(bk.promoApplied.label)})</span><span>−${rm(promoOff(price.total))}</span></div>`) : ""}
-    ${price.total != null && payMode() ? `<div><span>Transaction fee (${PAY.feePercent}%)</span><span>${rm(txnFee(Math.round((price.total - promoOff(price.total)) * 100) / 100))}</span></div>` : ""}
-    ${price.total != null ? `<div class="t"><span>${payMode() ? "Total to pay" : "Estimated total"}</span><span>${rm(payMode() ? payTotal(price.total) : price.total)}</span></div>` : `<div class="t"><span>Price</span><span>On request</span></div>`}`;
+      ? `<div class="muted"><span>${tx("Promo {code}: min. spend {min}", { code: esc(bk.promoApplied.code), min: rm(bk.promoApplied.minSpend) })}</span><span>${tx("Not yet")}</span></div>`
+      : `<div class="bk__off"><span>${tx("Promo {code}", { code: esc(bk.promoApplied.code) })} (${esc(tx(bk.promoApplied.label))})</span><span>−${rm(promoOff(price.total))}</span></div>`) : ""}
+    ${price.total != null && payMode() ? `<div><span>${tx("Transaction fee ({p}%)", { p: PAY.feePercent })}</span><span>${rm(txnFee(Math.round((price.total - promoOff(price.total)) * 100) / 100))}</span></div>` : ""}
+    ${price.total != null ? `<div class="t"><span>${tx(payMode() ? "Total to pay" : "Estimated total")}</span><span>${rm(payMode() ? payTotal(price.total) : price.total)}</span></div>` : `<div class="t"><span>${tx("Price")}</span><span>${tx("On request")}</span></div>`}`;
 }
 
 function renderBooking() {
@@ -1005,60 +1051,60 @@ function renderBooking() {
   // Guests are typed in (easier for big groups). Empty children = 0.
   const pax = (key, label, placeholder) => `<label class="bk__f">${label}<input type="number" name="${key}" inputmode="numeric" min="${key === "adults" ? 1 : 0}" max="99" value="${bk[key] || ""}" placeholder="${placeholder}"${key === "adults" ? " required" : ""}></label>`;
   $("bkBody").innerHTML = `
-    <div class="bk__hero" style="background-image:url(images/photos/${it.img}.webp);background-position:${it.pos}"></div>
+    <div class="bk__hero" style="background-image:url(/images/photos/${it.img}.webp);background-position:${it.pos}"></div>
     <form class="bk__in" id="bkForm" novalidate>
       <div>
-        <p class="bk__kicker">${hotel ? "Check availability" : "Book now"}</p>
+        <p class="bk__kicker">${tx(hotel ? "Check availability" : "Book now")}</p>
         <h3 class="bk__title" id="bkTitle">${esc(it.name)}</h3>
         <p class="bk__sub">${it.sub}</p>
       </div>
       ${bk.mode === "ferry" ? ferryTripSummary() + (payMode() && addonChoices().length ? ferryAddonPicker() + (planDays().length && bk.ferryAddons?.size ? `<div class="bk__snork" id="bkSnork">${snorkelNote()}</div>` : `<div id="bkSnork" hidden></div>`) : "") : bk.mode === "airport" ? airportTripSummary() : `<div class="bk__grid">
-        <label class="bk__f">${hotel ? "Check-in" : "Depart Date"}<input type="date" name="start" min="${min}" max="${max}" value="${bk.start}" required></label>
-        <label class="bk__f">${hotel ? "Check-out" : "Return Date"}<input type="date" name="end" min="${bk.start || min}" max="${max}" value="${bk.end}" required></label>
+        <label class="bk__f">${tx(hotel ? "Check-in" : "Depart Date")}<input type="date" name="start" min="${min}" max="${max}" value="${bk.start}" required></label>
+        <label class="bk__f">${tx(hotel ? "Check-out" : "Return Date")}<input type="date" name="end" min="${bk.start || min}" max="${max}" value="${bk.end}" required></label>
       </div>
       ${hotel ? "" : `<div>
         <div class="bk__grid">
-          <label class="bk__f">Depart Time${timeSelect("dep", bk.mode === "ground" ? groundDepartTimes() : DEPART_TIMES)}</label>
-          <label class="bk__f">Return Time${timeSelect("ret", bk.mode === "ground" ? groundReturnTimes() : FERRY.returnTimes)}</label>
+          <label class="bk__f">${tx("Depart Time")}${timeSelect("dep", bk.mode === "ground" ? groundDepartTimes() : DEPART_TIMES)}</label>
+          <label class="bk__f">${tx("Return Time")}${timeSelect("ret", bk.mode === "ground" ? groundReturnTimes() : FERRY.returnTimes)}</label>
         </div>
-        <small class="bk__hint">Times follow our ferry schedule. If anything changes, we'll WhatsApp you.</small></div>`}
-      <div class="bk__grid">${pax("adults", "Adults", "e.g. 2")}${pax("children", "Children (1–9 years)", "0")}</div>
+        <small class="bk__hint">${tx("Times follow our ferry schedule. If anything changes, we'll WhatsApp you.")}</small></div>`}
+      <div class="bk__grid">${pax("adults", tx("Adults"), tx("e.g. 2"))}${pax("children", tx("Children (1–9 years)"), "0")}</div>
       ${bk.mode === "ground" ? `<div class="bk__planbox"><div id="bkIncl">${includedRow()}</div>${payMode() ? `<div id="bkFAddonWrap" data-key="${addonChoices().map(a => a.id).join()}">${ferryAddonPicker()}</div>` : ""}<div class="bk__snork" id="bkSnork">${snorkelNote()}</div></div>` : ""}`}
-      ${hotel ? `<details class="bk__dd"><summary><span class="bk__ddlbl">Add-on activities (optional)</span><strong id="bkAddonVal">${addonSummary()}</strong></summary>
-        <div class="bk__ddlist">${ADDONS.map(a => `<label class="bk__ddopt"><input type="checkbox" data-bkaddon="${esc(a.value)}"${bk.addons.has(a.value) ? " checked" : ""}><span>${esc(a.label || a.value)}</span>${a.price ? `<small>+${rm(a.price)}${a.unit ? "/" + a.unit : ""}</small>` : ""}</label>`).join("")}</div></details>`
-        : bk.mode === "airport" ? "" : `<label class="bk__f">Where are you staying? (optional)<input type="text" name="stay" value="${esc(bk.stay)}" placeholder="Resort or hotel name" autocomplete="off"></label>`}
-      <div><p class="bk__lbl">Your details</p>
+      ${hotel ? `<details class="bk__dd"><summary><span class="bk__ddlbl">${tx("Add-on activities (optional)")}</span><strong id="bkAddonVal">${addonSummary()}</strong></summary>
+        <div class="bk__ddlist">${ADDONS.map(a => `<label class="bk__ddopt"><input type="checkbox" data-bkaddon="${esc(a.value)}"${bk.addons.has(a.value) ? " checked" : ""}><span>${esc(tx(a.label || a.value))}</span>${a.price ? `<small>+${rm(a.price)}${a.unit ? "/" + tx(a.unit) : ""}</small>` : ""}</label>`).join("")}</div></details>`
+        : bk.mode === "airport" ? "" : `<label class="bk__f">${tx("Where are you staying? (optional)")}<input type="text" name="stay" value="${esc(bk.stay)}" placeholder="${tx("Resort or hotel name")}" autocomplete="off"></label>`}
+      <div><p class="bk__lbl">${tx("Your details")}</p>
         <div class="bk__stack">
-          <label class="bk__f"><span class="sr-only">Full name</span><input type="text" name="name" value="${esc(bk.name)}" placeholder="Full name" autocomplete="name" required></label>
+          <label class="bk__f"><span class="sr-only">${tx("Full name")}</span><input type="text" name="name" value="${esc(bk.name)}" placeholder="${tx("Full name")}" autocomplete="name" required></label>
           <div class="bk__phone">
-            <label class="bk__f"><span class="sr-only">Country code</span><select name="cc" autocomplete="tel-country-code">${COUNTRY_CODES.map(([c, n]) => `<option value="${c}"${c === bk.cc ? " selected" : ""}>${n} ${c}</option>`).join("")}</select></label>
-            <label class="bk__f"><span class="sr-only">WhatsApp number</span><input type="tel" name="phone" value="${esc(bk.phone)}" placeholder="12 345 6789" autocomplete="tel-national" inputmode="tel" required></label>
+            <label class="bk__f"><span class="sr-only">${tx("Country code")}</span><select name="cc" autocomplete="tel-country-code">${COUNTRY_CODES.map(([c, n]) => `<option value="${c}"${c === bk.cc ? " selected" : ""}>${n} ${c}</option>`).join("")}</select></label>
+            <label class="bk__f"><span class="sr-only">${tx("WhatsApp number")}</span><input type="tel" name="phone" value="${esc(bk.phone)}" placeholder="12 345 6789" autocomplete="tel-national" inputmode="tel" required></label>
           </div>
-          <label class="bk__f"><span class="sr-only">Email</span><input type="email" name="email" value="${esc(bk.email)}" placeholder="Email" autocomplete="email" required></label>
+          <label class="bk__f"><span class="sr-only">${tx("Email")}</span><input type="email" name="email" value="${esc(bk.email)}" placeholder="${tx("Email")}" autocomplete="email" required></label>
           ${bk.mode === "airport" ? airportExtraFields() : ""}
         </div></div>
       ${payMode() && price?.total != null ? `<div class="bk__promo">
-        <label class="bk__f"><span class="sr-only">Promo code</span><input type="text" name="promoCode" value="${esc(bk.promoCode || "")}" placeholder="Promo code" autocomplete="off" autocapitalize="characters"${bk.promoApplied ? " readonly" : ""}></label>
-        ${bk.promoApplied ? `<button type="button" class="btn btn--outline btn--sm" data-promo="remove">Remove</button>` : `<button type="button" class="btn btn--outline btn--sm" data-promo="apply"${bk.promoBusy ? " disabled" : ""}>${bk.promoBusy ? "Checking…" : "Apply"}</button>`}
+        <label class="bk__f"><span class="sr-only">${tx("Promo code")}</span><input type="text" name="promoCode" value="${esc(bk.promoCode || "")}" placeholder="${tx("Promo code")}" autocomplete="off" autocapitalize="characters"${bk.promoApplied ? " readonly" : ""}></label>
+        ${bk.promoApplied ? `<button type="button" class="btn btn--outline btn--sm" data-promo="remove">${tx("Remove")}</button>` : `<button type="button" class="btn btn--outline btn--sm" data-promo="apply"${bk.promoBusy ? " disabled" : ""}>${tx(bk.promoBusy ? "Checking…" : "Apply")}</button>`}
         ${bk.promoMsg ? `<small class="bk__promomsg${bk.promoApplied ? " is-ok" : ""}">${esc(bk.promoMsg)}</small>` : ""}
       </div>` : ""}
       ${price ? `<div class="bk__sum" id="bkSum">${bkSumHTML(price)}</div>` : ""}
       ${bk.error ? `<p class="bk__err" role="alert">${bk.error}</p>` : ""}
-      <button type="submit" class="btn bk__go" ${bk.sending ? "disabled" : ""}>${bk.sending ? (payMode() ? "Opening secure payment…" : "Sending…") : hotel ? "Check availability" : payMode() && price?.total != null ? payLabel(price.total) : "Confirm booking"}</button>
-      <p class="bk__note">${hotel ? "No payment yet. We'll WhatsApp you once the room is confirmed." : payMode() ? `${PAY.test ? "<b>Test mode:</b> no real money is taken. " : ""}Secure payment by HitPay: FPX online banking, DuitNow QR, e-wallet or card. A ${PAY.feePercent}% transaction fee applies to every online payment. Your confirmation and e-ticket are emailed after payment. By paying you agree to our <a href="terms.html" target="_blank" rel="noopener">booking terms</a>.` : "Your invoice will be sent to your email and WhatsApp within 24 hours. A 50% deposit secures the booking."}</p>
+      <button type="submit" class="btn bk__go" ${bk.sending ? "disabled" : ""}>${bk.sending ? tx(payMode() ? "Opening secure payment…" : "Sending…") : hotel ? tx("Check availability") : payMode() && price?.total != null ? payLabel(price.total) : tx("Confirm booking")}</button>
+      <p class="bk__note">${hotel ? tx("No payment yet. We'll WhatsApp you once the room is confirmed.") : payMode() ? `${PAY.test ? tx("<b>Test mode:</b> no real money is taken.") + " " : ""}${tx("Secure payment by HitPay: FPX online banking, DuitNow QR, e-wallet or card. A {p}% transaction fee applies to every online payment. Your confirmation and e-ticket are emailed after payment. By paying you agree to our <a>booking terms</a>.", { p: PAY.feePercent }).replace("<a>", '<a href="/terms" target="_blank" rel="noopener">')}` : tx("Your invoice will be sent to your email and WhatsApp within 24 hours. A 50% deposit secures the booking.")}</p>
     </form>`;
 }
 
 // Snorkeling add-ons (Book a ferry, and a second island on Ferry + snorkeling packages): tick-list dropdown
 const ferryAddonSummary = () => {
-  const names = FERRY_ADDONS.filter(a => bk.ferryAddons?.has(a.id)).map(a => a.name.replace(" Snorkeling Trip", ""));
-  return names.length ? names.join(", ") + " snorkeling" : "Select a trip";
+  const names = FERRY_ADDONS.filter(a => bk.ferryAddons?.has(a.id)).map(a => tx(a.name.replace(" Snorkeling Trip", "")));
+  return names.length ? tx("{islands} snorkeling", { islands: names.join(tx(", ")) }) : tx("Select a trip");
 };
-const addonListHTML = () => addonChoices().map(a => `<label class="bk__ddopt"><input type="checkbox" data-bkfaddon="${a.id}"${bk.ferryAddons?.has(a.id) ? " checked" : ""}><span>${a.name}</span><small>Adult ${rm(a.adult)} · Child ${rm(a.child)}</small></label>`).join("");
+const addonListHTML = () => addonChoices().map(a => `<label class="bk__ddopt"><input type="checkbox" data-bkfaddon="${a.id}"${bk.ferryAddons?.has(a.id) ? " checked" : ""}><span>${tx(a.name)}</span><small>${tx("Adult")} ${rm(a.adult)} · ${tx("Child")} ${rm(a.child)}</small></label>`).join("");
 function ferryAddonPicker() {
   const ground = bk.mode === "ground";
   if (!addonChoices().length) return "";
-  return `<details class="bk__dd"><summary><span class="bk__ddlbl">${ground ? "Add another island's snorkeling (optional)" : "Add-on snorkeling trip (optional)"}</span><strong id="bkFAddonVal">${ferryAddonSummary()}</strong></summary>
+  return `<details class="bk__dd"><summary><span class="bk__ddlbl">${tx(ground ? "Add another island's snorkeling (optional)" : "Add-on snorkeling trip (optional)")}</span><strong id="bkFAddonVal">${ferryAddonSummary()}</strong></summary>
     <div class="bk__ddlist" id="bkFAddonList">${addonListHTML()}</div></details>
     <div id="bkFAddonPax">${ferryAddonPax()}</div>
     `;
@@ -1070,8 +1116,8 @@ function ferryAddonPax() {
     const cur = bk.ferryAddons.get(a.id);
     const box = (key, label, max) => `<label class="bk__f">${label}<input type="number" name="fa-${key}-${a.id}" inputmode="numeric" min="0" max="${max}" value="${cur[key]}"></label>`;
     const others = planTrips().filter(t => t.id !== a.id && t.day);
-    const day = !n ? "" : `<label class="bk__f">Snorkeling day${daySelect("sday-" + a.id, a.id, cur.day, n, others, days)}</label>`;
-    return `<div class="bk__fapax"><p class="bk__lbl">${a.name}</p><div class="bk__grid">${box("adults", "Adults", bk.adults)}${bk.children ? box("children", "Children (1–9 years)", bk.children) : ""}</div>${day}</div>`;
+    const day = !n ? "" : `<label class="bk__f">${tx("Snorkeling day")}${daySelect("sday-" + a.id, a.id, cur.day, n, others, days)}</label>`;
+    return `<div class="bk__fapax"><p class="bk__lbl">${tx(a.name)}</p><div class="bk__grid">${box("adults", tx("Adults"), bk.adults)}${bk.children ? box("children", tx("Children (1–9 years)"), bk.children) : ""}</div>${day}</div>`;
   }).join("");
 }
 const refreshFerryTotals = () => {
@@ -1081,22 +1127,22 @@ const refreshFerryTotals = () => {
 };
 // Pay button text. "Free" only when there is something to book and a promo takes it to RM0
 // (before guests are entered the total is RM0 too, which is not free).
-const payLabel = (total) => total > 0 && payTotal(total) === 0 ? "Confirm free booking" : total > 0 ? `Pay now · ${rm(payTotal(total))}` : "Pay now";
+const payLabel = (total) => total > 0 && payTotal(total) === 0 ? tx("Confirm free booking") : total > 0 ? tx("Pay now · {price}", { price: rm(payTotal(total)) }) : tx("Pay now");
 
 // Add-on dropdown label: "Select activities", or the chosen names
 function addonSummary() {
-  const names = ADDONS.filter(a => bk.addons.has(a.value)).map(a => a.label || a.value);
-  return names.length ? names.join(", ") : "Select activities";
+  const names = ADDONS.filter(a => bk.addons.has(a.value)).map(a => tx(a.label || a.value));
+  return names.length ? names.join(tx(", ")) : tx("Select activities");
 }
 
 // Book a Ferry: trip details were already chosen in the ferry panel, so only show them here
 function ferryTripSummary() {
-  const people = `${bk.adults} adult${bk.adults > 1 ? "s" : ""}${bk.children ? `, ${bk.children} child${bk.children > 1 ? "ren" : ""}` : ""}`;
+  const people = paxText(bk.adults, bk.children, true);
   return `<div class="bk__trip">
-    <div><small>Depart</small><strong>${shortDate(fromIso(bk.start))} · ${bk.dep}</strong></div>
-    ${bk.oneway ? `<div><small>Trip</small><strong>One-way, ${bk.toJetty ? "to Kuala Besut" : "to the island"}</strong></div>` : `<div><small>Return</small><strong>${shortDate(fromIso(bk.end))} · ${bk.ret}</strong></div>`}
-    <div><small>Passengers</small><strong>${people}</strong></div>
-    <button type="button" class="bk__change" data-bkclose>Change</button>
+    <div><small>${tx("Depart")}</small><strong>${shortDate(fromIso(bk.start))} · ${bk.dep}</strong></div>
+    ${bk.oneway ? `<div><small>${tx("Trip")}</small><strong>${tx(bk.toJetty ? "One-way, to Kuala Besut" : "One-way, to the island")}</strong></div>` : `<div><small>${txc("Return", "back")}</small><strong>${shortDate(fromIso(bk.end))} · ${bk.ret}</strong></div>`}
+    <div><small>${tx("Passengers")}</small><strong>${people}</strong></div>
+    <button type="button" class="bk__change" data-bkclose>${tx("Change")}</button>
   </div>`;
 }
 
@@ -1104,10 +1150,10 @@ function ferryTripSummary() {
 function airportTripSummary() {
   const a = bk.air;
   return `<div class="bk__trip">
-    <div><small>Pick-up</small><strong>${shortDate(fromIso(a.date))} · ${a.time}</strong></div>
-    ${a.trip === "oneway" ? `<div><small>Trip</small><strong>One-way, ${a.serviceName}</strong></div>` : `<div><small>Return pick-up</small><strong>${shortDate(fromIso(a.returnDate))} · ${a.returnTime}</strong></div>`}
-    <div><small>Passengers</small><strong>${paxLabel(a.adults, a.children)}</strong></div>
-    <button type="button" class="bk__change" data-bkclose>Change</button>
+    <div><small>${tx("Pick-up")}</small><strong>${shortDate(fromIso(a.date))} · ${a.time}</strong></div>
+    ${a.trip === "oneway" ? `<div><small>${tx("Trip")}</small><strong>${tx("One-way, {service}", { service: tx(a.serviceName) })}</strong></div>` : `<div><small>${tx("Return pick-up")}</small><strong>${shortDate(fromIso(a.returnDate))} · ${a.returnTime}</strong></div>`}
+    <div><small>${tx("Passengers")}</small><strong>${paxText(a.adults, a.children)}</strong></div>
+    <button type="button" class="bk__change" data-bkclose>${tx("Change")}</button>
   </div>`;
 }
 
@@ -1116,12 +1162,12 @@ const airArrives = (a) => a.trip === "return" || a.fromAirport;   // a leg start
 const airLeaves = (a) => a.trip === "return" || !a.fromAirport;   // a leg ends at the airport/city
 function airportExtraFields() {
   const a = bk.air;
-  if (!a.isAirport) return `<label class="bk__f">Hotel or address in ${esc(a.city)}<input type="text" name="address" value="${esc(bk.address || "")}" placeholder="Where we pick you up / drop you off" autocomplete="street-address" required></label>`;
+  if (!a.isAirport) return `<label class="bk__f">${tx("Hotel or address in {city}", { city: esc(a.city) })}<input type="text" name="address" value="${esc(bk.address || "")}" placeholder="${tx("Where we pick you up / drop you off")}" autocomplete="street-address" required></label>`;
   const flight = (key, label) => `<div><p class="bk__lbl">${label}</p><div class="bk__grid">
-      <label class="bk__f"><span class="sr-only">Flight number</span><input type="text" name="${key}Flight" value="${esc(bk[key + "Flight"] || "")}" placeholder="Flight number" autocomplete="off" autocapitalize="characters" required></label>
-      <label class="bk__f"><span class="sr-only">Airline</span><input type="text" name="${key}Airline" list="bkAirlines" value="${esc(bk[key + "Airline"] || "")}" placeholder="Airline" autocomplete="off" required></label>
-    </div><small class="bk__hint">e.g. AK6220 · AirAsia</small></div>`;
-  return `${airArrives(a) ? flight("arr", `Arrival flight · landing at ${esc(a.place)}`) : ""}${airLeaves(a) ? flight("dep", `Departure flight · from ${esc(a.place)}`) : ""}
+      <label class="bk__f"><span class="sr-only">${tx("Flight number")}</span><input type="text" name="${key}Flight" value="${esc(bk[key + "Flight"] || "")}" placeholder="${tx("Flight number")}" autocomplete="off" autocapitalize="characters" required></label>
+      <label class="bk__f"><span class="sr-only">${tx("Airline")}</span><input type="text" name="${key}Airline" list="bkAirlines" value="${esc(bk[key + "Airline"] || "")}" placeholder="${tx("Airline")}" autocomplete="off" required></label>
+    </div><small class="bk__hint">${tx("e.g. AK6220 · AirAsia")}</small></div>`;
+  return `${airArrives(a) ? flight("arr", tx("Arrival flight · landing at {place}", { place: esc(tx(a.place)) })) : ""}${airLeaves(a) ? flight("dep", tx("Departure flight · from {place}", { place: esc(tx(a.place)) })) : ""}
     <datalist id="bkAirlines">${AIRPORT.airlines.map(x => `<option value="${x}">`).join("")}</datalist>`;
 }
 
@@ -1131,57 +1177,59 @@ function openAirportBooking(details) { bk.air = details; openBooking("airport");
 function renderBookingDone(it) {
   const hotel = bk.mode === "hotel";
   const when = `${fmtDate(fromIso(bk.start))}${bk.end && bk.end !== bk.start ? " – " + fmtDate(fromIso(bk.end)) : ""}`;
-  const people = `${bk.adults} adult${bk.adults > 1 ? "s" : ""}${bk.children ? `, ${bk.children} child${bk.children > 1 ? "ren" : ""}` : ""}`;
-  const steps = hotel
+  const whenEn = `${fmtDateEn(fromIso(bk.start))}${bk.end && bk.end !== bk.start ? " – " + fmtDateEn(fromIso(bk.end)) : ""}`;
+  const people = paxText(bk.adults, bk.children, true);
+  const steps = (hotel
     ? [["ok", "Request received", "Just now"], ["now", "Checking room availability", "Usually within 24 hours"], ["", "Invoice and 50% deposit", "Sent by email and WhatsApp"], ["", "Booking confirmed", "Receipt after the deposit"]]
-    : [["ok", "Booking received", "Just now"], ["now", "Invoice on its way", "Within 24 hours, by email and WhatsApp"], ["", "Pay the 50% deposit", "Bank transfer, details in the invoice"], ["", "Booking confirmed", "Receipt after the deposit"]];
-  const msg = [`Hi Cucimato! I just ${hotel ? "sent an availability request" : "booked"} on your website.`, `${it.name}`, `Dates: ${when}`, `Guests: ${people}`, ...(hotel ? [] : bk.toJetty ? ["One-way to Kuala Besut Jetty", `Depart time (from the island): ${bk.dep}`] : [`Depart time: ${bk.dep}`, ...(bk.oneway ? ["One-way"] : [`Return time: ${bk.ret}`])]), `Name: ${bk.name}`].join("\n");
+    : [["ok", "Booking received", "Just now"], ["now", "Invoice on its way", "Within 24 hours, by email and WhatsApp"], ["", "Pay the 50% deposit", "Bank transfer, details in the invoice"], ["", "Booking confirmed", "Receipt after the deposit"]])
+    .map(([c, a, b]) => [c, tx(a), tx(b)]);
+  const msg = [`Hi Cucimato! I just ${hotel ? "sent an availability request" : "booked"} on your website.`, `${bkItem(true).name}`, `Dates: ${whenEn}`, `Guests: ${paxText(bk.adults, bk.children, true, true)}`, ...(hotel ? [] : bk.toJetty ? ["One-way to Kuala Besut Jetty", `Depart time (from the island): ${bk.dep}`] : [`Depart time: ${bk.dep}`, ...(bk.oneway ? ["One-way"] : [`Return time: ${bk.ret}`])]), `Name: ${bk.name}`].join("\n");
   $("bkBody").innerHTML = `
     <div class="bk__done">
       <div class="bk__tick" aria-hidden="true">✓</div>
-      <h3 class="bk__title" id="bkTitle" style="padding:0">${hotel ? "We're checking your room" : "Booking received"}</h3>
+      <h3 class="bk__title" id="bkTitle" style="padding:0">${tx(hotel ? "We're checking your room" : "Booking received")}</h3>
       <p class="bk__sub">${esc(it.name)} · ${when} · ${people}</p>
       <ul class="bk__tl">${steps.map(s => `<li><i class="${s[0]}">${s[0] === "ok" ? "✓" : ""}</i><div>${s[1]}<small>${s[2]}</small></div></li>`).join("")}</ul>
-      <a class="btn btn--wa" href="${waLink(msg)}" target="_blank" rel="noopener">Chat with us on WhatsApp</a>
-      <button type="button" class="btn btn--outline" data-bkclose>Done</button>
+      <a class="btn btn--wa" href="${waLink(msg)}" target="_blank" rel="noopener">${tx("Chat with us on WhatsApp")}</a>
+      <button type="button" class="btn btn--outline" data-bkclose>${tx("Done")}</button>
     </div>`;
 }
 
 function bkValidate() {
   if ((bk.mode === "ferry" || bk.mode === "ground") && bk.ferryAddons) {
-    for (const [id, n] of bk.ferryAddons) if (n.adults + n.children < 1) return `Enter how many people join the ${FERRY_ADDONS.find(a => a.id === id).name}, or untick it.`;
+    for (const [id, n] of bk.ferryAddons) if (n.adults + n.children < 1) return tx("Enter how many people join the {trip}, or untick it.", { trip: tx(FERRY_ADDONS.find(a => a.id === id).name) });
     const n = planDays().length;
     if (n) for (const t of planTrips()) {
-      const name = `${islandName(t.id)} snorkeling`;
-      if (!t.day) return `Please choose a day for the ${name}${bk.mode === "ferry" ? ", or change your boat times" : ""}.`;
-      if (t.day >= n) return `Snorkeling can't be on your last day. Please choose another day for the ${name}.`;
+      const name = tx("{island} snorkeling", { island: tx(islandName(t.id)) });
+      if (!t.day) return tx(bk.mode === "ferry" ? "Please choose a day for the {name}, or change your boat times." : "Please choose a day for the {name}.", { name });
+      if (t.day >= n) return tx("Snorkeling can't be on your last day. Please choose another day for the {name}.", { name });
       const why = dayProblem(t.id, t.day, n, planTrips().filter(o => o.id !== t.id && o.day));
-      if (why) return `The ${name} can't be on day ${t.day}: ${why}.`;
+      if (why) return tx("The {name} can't be on day {n}: {why}.", { name, n: t.day, why });
     }
   }
   if (bk.mode === "airport") {
     const a = bk.air, has = (k) => String(bk[k] || "").trim().length >= 2;
-    if (!a.isAirport && (bk.address || "").trim().length < 4) return `Please enter your hotel or address in ${a.city}.`;
-    if (a.isAirport && airArrives(a) && (!has("arrAirline") || !has("arrFlight"))) return "Please enter your arrival flight number and airline.";
-    if (a.isAirport && airLeaves(a) && (!has("depAirline") || !has("depFlight"))) return "Please enter your departure flight number and airline.";
+    if (!a.isAirport && (bk.address || "").trim().length < 4) return tx("Please enter your hotel or address in {city}.", { city: a.city });
+    if (a.isAirport && airArrives(a) && (!has("arrAirline") || !has("arrFlight"))) return tx("Please enter your arrival flight number and airline.");
+    if (a.isAirport && airLeaves(a) && (!has("depAirline") || !has("depFlight"))) return tx("Please enter your departure flight number and airline.");
   }
   if (bk.mode !== "airport") {
-  if (!bk.start || !bk.end) return "Please choose your dates.";
-  if (bk.end < bk.start) return "Your return date is before your departure date.";
-  if (bk.mode === "ground" && bk.end === bk.start) return "Packages need at least 1 night on the island (2D1N). Please choose a later return date.";
-  if (bk.mode === "ground" && bk.dep && !groundDepartTimes().includes(bk.dep)) return `Snorkeling on day 1 needs the ${joinOr(groundDepartTimes())} boat.`;
+  if (!bk.start || !bk.end) return tx("Please choose your dates.");
+  if (bk.end < bk.start) return tx("Your return date is before your departure date.");
+  if (bk.mode === "ground" && bk.end === bk.start) return tx("Packages need at least 1 night on the island (2D1N). Please choose a later return date.");
+  if (bk.mode === "ground" && bk.dep && !groundDepartTimes().includes(bk.dep)) return tx("Snorkeling on day 1 needs the {times} boat.", { times: joinOr(groundDepartTimes()) });
   if (!inSeason(fromIso(bk.start)) || !inSeason(fromIso(bk.end))) return OFF_SEASON_MSG;
-  if (bk.mode !== "hotel" && !bk.dep) return "Please choose your depart time.";
-  if (bk.mode !== "hotel" && !bk.oneway && !bk.ret) return "Please choose your return time.";
-  if (!bk.adults) return "Please enter the number of adults.";
-  if (bk.adults + bk.children > 99) return "For groups above 99 guests, please WhatsApp us.";
+  if (bk.mode !== "hotel" && !bk.dep) return tx("Please choose your depart time.");
+  if (bk.mode !== "hotel" && !bk.oneway && !bk.ret) return tx("Please choose your return time.");
+  if (!bk.adults) return tx("Please enter the number of adults.");
+  if (bk.adults + bk.children > 99) return tx("For groups above 99 guests, please WhatsApp us.");
   }
-  if (bk.name.trim().length < 2) return "Please enter your full name.";
+  if (bk.name.trim().length < 2) return tx("Please enter your full name.");
   const local = bkPhone().replace(/^\+\d+\s/, "");
-  if (local.length < 7 || local.length > 12) return "Please enter your WhatsApp number with the right country code.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(bk.email.trim())) return "Please enter a valid email for your invoice.";
+  if (local.length < 7 || local.length > 12) return tx("Please enter your WhatsApp number with the right country code.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(bk.email.trim())) return tx("Please enter a valid email for your invoice.");
   const total = bkPrice()?.total;
-  if (payMode() && total != null && promoShort(total)) return `The promo code ${esc(bk.promoApplied.code)} needs a minimum spend of ${rm(bk.promoApplied.minSpend)}. Add guests or trips, or remove the code.`;
+  if (payMode() && total != null && promoShort(total)) return tx("The promo code {code} needs a minimum spend of {min}. Add guests or trips, or remove the code.", { code: esc(bk.promoApplied.code), min: rm(bk.promoApplied.minSpend) });
   return "";
 }
 
@@ -1230,7 +1278,7 @@ async function startPayment() {
     const data = await res.json().catch(() => null);
     if (res.ok && data?.url) return data;
     if (!data || res.status === 503 || res.status === 404 || res.status === 405 || res.status === 501) return { unavailable: true };
-    return { error: data.error || "We couldn't start the payment." };
+    return { error: data.error ? tx(data.error) : tx("We couldn't start the payment.") };
   } catch { return { unavailable: true }; }
 }
 
@@ -1246,8 +1294,8 @@ async function bkSubmit() {
       return;
     }
     bk.sending = false;
-    if (pay.error) { bk.error = `${esc(pay.error)} Or <a href="${waLink(MSG_GENERAL)}" target="_blank" rel="noopener">WhatsApp us</a>.`; renderBooking(); return; }
-    if (bk.mode === "airport") { bk.error = `Online payment isn't available right now. <a href="${esc(bk.air.waHref)}" target="_blank" rel="noopener">Book on WhatsApp</a> instead.`; renderBooking(); return; }
+    if (pay.error) { bk.error = `${esc(pay.error)} ${tx("Or <a>WhatsApp us</a>.").replace("<a>", `<a href="${waLink(MSG_GENERAL)}" target="_blank" rel="noopener">`)}`; renderBooking(); return; }
+    if (bk.mode === "airport") { bk.error = tx("Online payment isn't available right now. <a>Book on WhatsApp</a> instead.").replace("<a>", `<a href="${esc(bk.air.waHref)}" target="_blank" rel="noopener">`); renderBooking(); return; }
     // ferry: fall through to the normal booking (invoice by email)
   }
   bk.sending = true; renderBooking();
@@ -1255,7 +1303,7 @@ async function bkSubmit() {
     await sendBookingForm();
     bk.done = true;
   } catch {
-    bk.error = `We couldn't send your ${bk.mode === "hotel" ? "request" : "booking"}. Please check your connection, or <a href="${waLink(MSG_GENERAL)}" target="_blank" rel="noopener">WhatsApp us</a>.`;
+    bk.error = tx(bk.mode === "hotel" ? "We couldn't send your request. Please check your connection, or <a>WhatsApp us</a>." : "We couldn't send your booking. Please check your connection, or <a>WhatsApp us</a>.").replace("<a>", `<a href="${waLink(MSG_GENERAL)}" target="_blank" rel="noopener">`);
   }
   bk.sending = false; renderBooking();
   bkSheet.scrollTop = 0;
@@ -1357,14 +1405,14 @@ bkSheet.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.n
 
 async function applyPromo() {
   const code = String(bk.promoCode || "").trim().toUpperCase();
-  if (!code) { bk.promoMsg = "Enter a promo code."; renderBooking(); return; }
+  if (!code) { bk.promoMsg = tx("Enter a promo code."); renderBooking(); return; }
   Object.assign(bk, { promoBusy: true, promoMsg: "" }); renderBooking();
   try {
     const res = await fetch(`/api/promo?code=${encodeURIComponent(code)}&type=${bk.mode === "airport" || bk.mode === "ground" ? bk.mode : "ferry"}`, { cache: "no-store" });
     const d = await res.json().catch(() => ({}));
-    if (res.ok && d.code) Object.assign(bk, { promoApplied: d, promoCode: d.code, promoMsg: `${d.code} applied: ${d.label}` });
-    else Object.assign(bk, { promoApplied: null, promoMsg: d.error || "This promo code isn't valid." });
-  } catch { Object.assign(bk, { promoApplied: null, promoMsg: "We couldn't check the promo code. Please try again." }); }
+    if (res.ok && d.code) Object.assign(bk, { promoApplied: d, promoCode: d.code, promoMsg: tx("{code} applied: {label}", { code: d.code, label: tx(d.label) }) });
+    else Object.assign(bk, { promoApplied: null, promoMsg: d.error ? tx(d.error) : tx("This promo code isn't valid.") });
+  } catch { Object.assign(bk, { promoApplied: null, promoMsg: tx("We couldn't check the promo code. Please try again.") }); }
   bk.promoBusy = false; renderBooking();
   bkSheet.querySelector(".bk__promo")?.scrollIntoView({ block: "center" });
 }
@@ -1396,21 +1444,21 @@ const AIRPORT = {
   maxPax: 30,
   airlines: ["AirAsia", "Malaysia Airlines", "Firefly", "Batik Air"],
 };
-const paxLabel = (a, c) => `${a} Adult${a > 1 ? "s" : ""}${c ? `, ${c} Child${c > 1 ? "ren" : ""}` : ""}`;
+const paxLabel = (a, c) => paxText(a, c, false, true);   // English (WhatsApp)
 
 // Price of one airport trip: { total, lines, vehicle } or { total: null, why } when it must go to WhatsApp
 function airportQuote(p, type, adults, children, ways) {
-  const n = adults + children, w = ways > 1 ? ` × ${ways} ways` : "";
+  const n = adults + children, w = ways > 1 ? ` × ${tx("{n} ways", { n: ways })}` : "";
   if (type === "shared") {
     if (!p.shared) return { total: null, why: "noshared" };
-    const lines = [[`${rm(p.shared.adult)} × ${adults} adult${adults > 1 ? "s" : ""}${w}`, p.shared.adult * adults * ways],
-      ...(children ? [[`${rm(p.shared.child)} × ${children} child${children > 1 ? "ren" : ""}${w}`, p.shared.child * children * ways]] : [])];
+    const lines = [[`${rm(p.shared.adult)} × ${paxText(adults, 0, true)}${w}`, p.shared.adult * adults * ways],
+      ...(children ? [[`${rm(p.shared.child)} × ${paxText(0, children, true)}${w}`, p.shared.child * children * ways]] : [])];
     return { total: lines.reduce((s, l) => s + l[1], 0), lines, vehicle: "" };
   }
   const v = AIRPORT.vehicles.findIndex(x => n <= x.max);
   if (v < 0) return { total: null, why: "big" };
   const one = p.private[v], vehicle = AIRPORT.vehicles[v].name;
-  return { total: one * ways, lines: [[`${vehicle} · ${rm(one)} per way${w}`, one * ways]], vehicle };
+  return { total: one * ways, lines: [[`${tx(vehicle)} · ${tx("{price} per way", { price: rm(one) })}${w}`, one * ways]], vehicle };
 }
 
 (() => {
@@ -1423,8 +1471,8 @@ function airportQuote(p, type, adults, children, ways) {
   let view = new Date(firstOpen.getFullYear(), firstOpen.getMonth(), 1);
 
   // ---------- route: the airport/city side is a dropdown ("Choose airport"), the jetty side is fixed ----------
-  const airportSelect = () => `<select id="aAirport" aria-label="Airport"><option value="" disabled${st.airport ? "" : " selected"}>Choose airport</option>${AIRPORT.places.map(a => `<option value="${a.code}"${a.code === st.airport ? " selected" : ""}>${a.short}</option>`).join("")}</select>`;
-  const jettyText = `<strong>${AIRPORT.jetty}</strong>`;
+  const airportSelect = () => `<select id="aAirport" aria-label="${tx("Airport")}"><option value="" disabled${st.airport ? "" : " selected"}>${tx("Choose airport")}</option>${AIRPORT.places.map(a => `<option value="${a.code}"${a.code === st.airport ? " selected" : ""}>${tx(a.short)}</option>`).join("")}</select>`;
+  const jettyText = `<strong>${tx(AIRPORT.jetty)}</strong>`;
   function drawRoute() {
     $("aPickSlot").innerHTML = st.fromAirport ? airportSelect() : jettyText;
     $("aDropSlot").innerHTML = st.fromAirport ? jettyText : airportSelect();
@@ -1438,8 +1486,8 @@ function airportQuote(p, type, adults, children, ways) {
     const a = ap();
     const list = a && !a.shared ? ["private"] : ["private", "shared"];
     if (!list.includes(st.type)) st.type = list.length === 1 ? list[0] : "";
-    typeSel.innerHTML = `<option value="" disabled${st.type ? "" : " selected"}>Select type</option>` +
-      list.map(t => `<option value="${t}"${t === st.type ? " selected" : ""}>${AIRPORT.typeLabel[t]}${a && list.length === 1 ? " (only option)" : ""}</option>`).join("");
+    typeSel.innerHTML = `<option value="" disabled${st.type ? "" : " selected"}>${tx("Select type")}</option>` +
+      list.map(t => `<option value="${t}"${t === st.type ? " selected" : ""}>${tx(AIRPORT.typeLabel[t])}${a && list.length === 1 ? ` (${tx("only option")})` : ""}</option>`).join("");
   }
 
   // ---------- times: same time boxes as Book a ferry; shared follows the van schedule ----------
@@ -1466,12 +1514,12 @@ function airportQuote(p, type, adults, children, ways) {
       const before = st.picking === "ret" && st.date && date < st.date;
       const off = offSeason(date);
       html += `<button type="button" class="cal__day${inRange ? " in-range" : ""}${off ? " is-off" : ""}" data-aday="${y}-${m}-${d}"
-        aria-label="${fmtDate(date)}${off ? " (off season)" : isStart ? " (pick-up)" : isEnd ? " (return)" : ""}"
+        aria-label="${fmtDate(date)}${off ? ` (${tx("off season")})` : isStart ? ` (${tx("pick-up")})` : isEnd ? ` (${tx("return")})` : ""}"
         aria-pressed="${isStart || isEnd}" ${off || (isBookable(date) && !before) ? "" : "disabled"}>${d}</button>`;
     }
-    const title = new Date(y, m, 1).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+    const title = new Date(y, m, 1).toLocaleDateString(LOCALE, { month: "long", year: "numeric" });
     return `<div class="fcal__month"><p>${title}</p>
-      <div class="cal__grid cal__dow" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+      ${dowHTML()}
       <div class="cal__grid">${html}</div></div>`;
   }
   function drawCal() {
@@ -1480,7 +1528,7 @@ function airportQuote(p, type, adults, children, ways) {
     $("aCalPrev").disabled = y === firstBookable.getFullYear() && m === firstBookable.getMonth();
     $("aCalNext").disabled = second.getFullYear() === lastBookable.getFullYear() && second.getMonth() === lastBookable.getMonth();
     $("aCalHint").classList.remove("is-off");
-    $("aCalHint").textContent = st.picking === "ret" ? "Now select your return date" : "Select your pick-up date";
+    $("aCalHint").textContent = tx(st.picking === "ret" ? "Now select your return date" : "Select your pick-up date");
   }
 
   // ---------- popovers ----------
@@ -1504,17 +1552,18 @@ function airportQuote(p, type, adults, children, ways) {
     $("aSwap").disabled = !ow; // return trips always start at the airport
 
     const [pick, drop] = a ? (st.fromAirport ? [a.name, AIRPORT.jetty] : [AIRPORT.jetty, a.name]) : (st.fromAirport ? ["Airport", AIRPORT.jetty] : [AIRPORT.jetty, "Airport"]);
-    $("aTimeLabel").textContent = st.fromAirport && !shared() && (!a || a.airport) ? "Estimated Pickup Time" : "Pick-up Time";
-    $("aRetTimeLabel").textContent = "Return pick-up";
-    $("aTimePopLbl").textContent = `${shared() ? "Shared van from" : "Pick-up at"} ${pick}`;
-    $("aRetTimePopLbl").textContent = `${shared() ? "Shared van from" : "Pick-up at"} ${AIRPORT.jetty}`;
+    const timeLabelEn = st.fromAirport && !shared() && (!a || a.airport) ? "Estimated Pickup Time" : "Pick-up Time";
+    $("aTimeLabel").textContent = tx(timeLabelEn);
+    $("aRetTimeLabel").textContent = tx("Return pick-up");
+    $("aTimePopLbl").textContent = tx(shared() ? "Shared van from {place}" : "Pick-up at {place}", { place: tx(pick) });
+    $("aRetTimePopLbl").textContent = tx(shared() ? "Shared van from {place}" : "Pick-up at {place}", { place: tx(AIRPORT.jetty) });
 
-    const show = (btn, val, value, empty) => { $(val).textContent = value || empty; $(btn).classList.toggle("is-empty", !value); };
+    const show = (btn, val, value, empty) => { $(val).textContent = value || tx(empty); $(btn).classList.toggle("is-empty", !value); };
     show("aDateBtn", "aDateVal", st.date && shortDate(st.date), "Select date");
     show("aRetDateBtn", "aRetDateVal", st.ret && shortDate(st.ret), "Select date");
     show("aTimeBtn", "aTimeVal", st.time, "Time");
     show("aRetTimeBtn", "aRetTimeVal", st.retTime, "Time");
-    show("aPaxBtn", "aPaxVal", st.adults && paxLabel(st.adults, st.children), "Enter number");
+    show("aPaxBtn", "aPaxVal", st.adults && paxText(st.adults, st.children), "Enter number");
     $("aAirport").closest(".afield").classList.toggle("is-empty", !st.airport);
     typeSel.closest(".afield").classList.toggle("is-empty", !typeSel.value);
 
@@ -1525,23 +1574,23 @@ function airportQuote(p, type, adults, children, ways) {
     // Note: same three lines as Book a ferry (price · ✓ perk · special request)
     const privFrom = Math.min(...(a ? [a] : AIRPORT.places).map(x => x.private[0]));
     const priceText = st.type === "private" || (a && !a.shared)
-      ? `Private from ${rm(privFrom)} per vehicle, per way`
-      : st.type === "shared" ? `Shared · Adult ${rm(AIRPORT.places[0].shared.adult)} · Child ${rm(AIRPORT.places[0].shared.child)} per way` : `Adult from ${rm(AIRPORT.places[0].shared.adult)} per way`;
+      ? tx("Private from {price} per vehicle, per way", { price: rm(privFrom) })
+      : st.type === "shared" ? tx("Shared · Adult {adult} · Child {child} per way", { adult: rm(AIRPORT.places[0].shared.adult), child: rm(AIRPORT.places[0].shared.child) }) : tx("Adult from {price} per way", { price: rm(AIRPORT.places[0].shared.adult) });
     const perk = shared()
-      ? (st.fromAirport ? "Shared van leaves at 8am, 11am and 3pm · min. 2 passengers" : "Shared van leaves the jetty at 9am, 1pm and 5pm · min. 2 passengers")
-      : a && !a.airport ? `We pick you up at your hotel or address in ${a.city}` : `Please book a flight that lands between ${AIRPORT.flightWindow}`;
-    note.innerHTML = `<span class="fnote__price">${ow ? "One-way" : "Return"} · ${priceText}</span>
+      ? tx(st.fromAirport ? "Shared van leaves at 8am, 11am and 3pm · min. 2 passengers" : "Shared van leaves the jetty at 9am, 1pm and 5pm · min. 2 passengers")
+      : a && !a.airport ? tx("We pick you up at your hotel or address in {city}", { city: a.city }) : tx("Please book a flight that lands between {window}", { window: tx(AIRPORT.flightWindow) });
+    note.innerHTML = `<span class="fnote__price">${tx(ow ? "One-way" : "Return")} · ${priceText}</span>
       <span class="fnote__perks">
         <span class="fnote__perk fnote__perk--tick"><i aria-hidden="true"></i>${perk}</span>
-        <span class="fnote__perk">Special request? <a href="${waLink(AIRPORT_REQUEST_MSG)}" target="_blank" rel="noopener">Chat with us on WhatsApp</a></span>
+        <span class="fnote__perk">${tx("Special request?")} <a href="${waLink(AIRPORT_REQUEST_MSG)}" target="_blank" rel="noopener">${tx("Chat with us on WhatsApp")}</a></span>
       </span>`;
 
     const missing = !st.airport ? "Choose airport" : !st.date ? "Select date" : !ow && !st.ret ? "Select return date" : !st.time ? "Select time" : !ow && !st.retTime ? "Select return time"
       : !st.type ? "Choose transfer type" : !st.adults ? "Enter passengers" : shared() && n < AIRPORT.sharedMin ? "Shared: min. 2 passengers" : "";
     go.setAttribute("aria-disabled", String(Boolean(missing)));
-    if (missing) { go.textContent = missing; go.removeAttribute("href"); return; }
+    if (missing) { go.textContent = tx(missing); go.removeAttribute("href"); return; }
     const total = q && q.total;
-    go.textContent = total == null ? "Book now" : `Book · ${rm(total)}`;
+    go.textContent = total == null ? tx("Book now") : tx("Book · {price}", { price: rm(total) });
     // priced trips are paid online in the booking sheet; others (e.g. more than 15 on private) go to WhatsApp
     go.dataset.pay = total == null ? "" : "1";
     payDetails = total == null ? null : { trip: ow ? "oneway" : "return", code: a.code, place: a.name, isAirport: a.airport, city: a.city || "",
@@ -1553,9 +1602,9 @@ function airportQuote(p, type, adults, children, ways) {
       `Service: ${svc} transfer${q && q.vehicle ? ` (${q.vehicle})` : ""}, ${ow ? "one-way" : "return"}`,
       `Pick-up: ${pick}`,
       `Drop-off: ${drop}`,
-      `Pick-up date: ${fmtDate(st.date)}`,
-      `${$("aTimeLabel").textContent}: ${st.time}`,
-      ...(ow ? [] : [`Return date: ${fmtDate(st.ret)} (${drop} → ${pick})`, `Return pick-up time: ${st.retTime}`]),
+      `Pick-up date: ${fmtDateEn(st.date)}`,
+      `${timeLabelEn}: ${st.time}`,
+      ...(ow ? [] : [`Return date: ${fmtDateEn(st.ret)} (${drop} → ${pick})`, `Return pick-up time: ${st.retTime}`]),
       `Passengers: ${paxLabel(st.adults, st.children)}`,
       ...(total == null ? [] : [`Price: ${rm(total)}`]),
     ].join("\n"));
@@ -1644,17 +1693,17 @@ const toSlot = (t) => { const [hm, ap] = t.split(" "); return { t: hm, ap }; };
 document.querySelectorAll("[data-asched]").forEach(el => {
   el.innerHTML = `
     <div class="sched__block sched__block--ret">
-      <div class="sched__head"><strong>To the jetty</strong><small>KBR Airport → Kuala Besut Jetty</small></div>
+      <div class="sched__head"><strong>${tx("To the jetty")}</strong><small>${tx("KBR Airport")} ${ARR} ${tx("Kuala Besut Jetty")}</small></div>
       <div class="sched__grid">${slotsHTML(AIRPORT.sharedTimes.fromPlace.map(toSlot))}</div>
     </div>
     <div class="sched__block sched__block--ret">
-      <div class="sched__head"><strong>From the jetty</strong><small>Kuala Besut Jetty → KBR Airport</small></div>
+      <div class="sched__head"><strong>${tx("From the jetty")}</strong><small>${tx("Kuala Besut Jetty")} ${ARR} ${tx("KBR Airport")}</small></div>
       <div class="sched__grid">${slotsHTML(AIRPORT.sharedTimes.fromJetty.map(toSlot))}</div>
     </div>
     <ul class="sched__notes">
-      <li>Shared trip times, about 1 hour on the road. Min. 2 passengers.</li>
-      <li>Private trip: pick-up any hour from 7am to 4pm, or 9am, 1pm, 5pm from the jetty.</li>
-      <li>Flight delayed? <a href="${waLink(AIRPORT_REQUEST_MSG)}" target="_blank" rel="noopener">WhatsApp us</a>.</li>
+      <li>${tx("Shared trip times, about 1 hour on the road. Min. 2 passengers.")}</li>
+      <li>${tx("Private trip: pick-up any hour from 7am to 4pm, or 9am, 1pm, 5pm from the jetty.")}</li>
+      <li>${tx("Flight delayed? <a>WhatsApp us</a>.").replace("<a>", `<a href="${waLink(AIRPORT_REQUEST_MSG)}" target="_blank" rel="noopener">`)}</li>
     </ul>`;
 });
 
@@ -1662,27 +1711,27 @@ document.querySelectorAll("[data-asched]").forEach(el => {
 document.querySelectorAll("[data-prices]").forEach(el => {
   const sh = AIRPORT.places.find(p => p.shared).shared;
   const rows = [["KBR Airport", "KBR"], ["TGG Airport", "TGG"]]
-    .map(([label, code]) => [label, AIRPORT.places.find(p => p.code === code).private]);
-  const sizes = ["1–4 pax", "5–8 pax", "9–12 pax", "13–15 pax"];
+    .map(([label, code]) => [tx(label), AIRPORT.places.find(p => p.code === code).private]);
+  const sizes = ["1–4 pax", "5–8 pax", "9–12 pax", "13–15 pax"].map(x => tx(x));
   el.innerHTML = `
     <div class="ptables">
       <div class="ptable">
-        <p class="ptable__title">Ferry ticket<small>Kuala Besut Jetty ⇄ Perhentian Island</small></p>
-        <table><thead><tr><th></th><th>Return</th><th>One-way</th></tr></thead><tbody>
-          <tr><th>Adult</th><td>${rm(FERRY.adult)}</td><td>${rm(FERRY.oneWay.adult)}</td></tr>
-          <tr><th>Child <span>1–9 yrs</span></th><td>${rm(FERRY.child)}</td><td>${rm(FERRY.oneWay.child)}</td></tr>
+        <p class="ptable__title">${tx("Ferry ticket")}<small>${tx("Kuala Besut Jetty")} ⇄ ${tx("Perhentian Island")}</small></p>
+        <table><thead><tr><th></th><th>${tx("Return")}</th><th>${tx("One-way")}</th></tr></thead><tbody>
+          <tr><th>${tx("Adult")}</th><td>${rm(FERRY.adult)}</td><td>${rm(FERRY.oneWay.adult)}</td></tr>
+          <tr><th>${tx("Child")} <span>${tx("1–9 yrs")}</span></th><td>${rm(FERRY.child)}</td><td>${rm(FERRY.oneWay.child)}</td></tr>
         </tbody></table>
       </div>
       <div class="ptable">
-        <p class="ptable__title">Shared airport transfer<small>KBR Airport ⇄ Kuala Besut Jetty · min. 2 pax</small></p>
-        <table><thead><tr><th></th><th>Per way</th><th>Return</th></tr></thead><tbody>
-          <tr><th>Adult</th><td>${rm(sh.adult)}</td><td>${rm(sh.adult * 2)}</td></tr>
-          <tr><th>Child <span>1–9 yrs</span></th><td>${rm(sh.child)}</td><td>${rm(sh.child * 2)}</td></tr>
+        <p class="ptable__title">${tx("Shared airport transfer")}<small>${tx("KBR Airport")} ⇄ ${tx("Kuala Besut Jetty")} · ${tx("min. 2 pax")}</small></p>
+        <table><thead><tr><th></th><th>${tx("Per way")}</th><th>${tx("Return")}</th></tr></thead><tbody>
+          <tr><th>${tx("Adult")}</th><td>${rm(sh.adult)}</td><td>${rm(sh.adult * 2)}</td></tr>
+          <tr><th>${tx("Child")} <span>${tx("1–9 yrs")}</span></th><td>${rm(sh.child)}</td><td>${rm(sh.child * 2)}</td></tr>
         </tbody></table>
-        <p class="ptable__note">Leaves at 8am, 11am, 3pm · from the jetty at 9am, 1pm, 5pm</p>
+        <p class="ptable__note">${tx("Leaves at 8am, 11am, 3pm · from the jetty at 9am, 1pm, 5pm")}</p>
       </div>
       <div class="ptable ptable--wide">
-        <p class="ptable__title">Private transfer<small>Per car or van, per way, to or from Kuala Besut Jetty</small></p>
+        <p class="ptable__title">${tx("Private transfer")}<small>${tx("Per car or van, per way, to or from Kuala Besut Jetty")}</small></p>
         <div class="ptable__scroll"><table><thead><tr><th></th>${sizes.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>
           ${rows.map(([label, prices]) => `<tr><th>${label}</th>${prices.map(v => `<td>${rm(v)}</td>`).join("")}</tr>`).join("")}
         </tbody></table></div>
@@ -1690,7 +1739,7 @@ document.querySelectorAll("[data-prices]").forEach(el => {
           ${prices.map((v, i) => `<tr><th>${sizes[i]}</th><td>${rm(v)}</td></tr>`).join("")}</tbody></table>`).join("")}</div>
       </div>
     </div>
-    <p class="ptable__note">Online payments add a ${PAY.feePercent}% transaction fee, shown before you pay.</p>`;
+    <p class="ptable__note">${tx("Online payments add a {p}% transaction fee, shown before you pay.", { p: PAY.feePercent })}</p>`;
 });
 
 /* Hero tab bar slides sideways on small screens: the chosen tab sits in the middle of the bar.
@@ -1702,24 +1751,26 @@ document.querySelectorAll("[data-prices]").forEach(el => {
   const centre = (smooth) => {
     const t = bar.querySelector('.htab[aria-selected="true"]');
     if (!t || !bar.classList.contains("is-sliding")) return;
-    const x = t.offsetLeft + t.offsetWidth / 2 - bar.clientWidth / 2;
+    const a = t.getBoundingClientRect(), b = bar.getBoundingClientRect();   // works for LTR and RTL (Arabic)
+    const x = bar.scrollLeft + (a.left + a.width / 2) - (b.left + b.width / 2);
     if (smooth) bar.scrollTo({ left: x, behavior: "smooth" }); else bar.scrollLeft = x;
   };
   const layout = () => {
-    bar.style.paddingLeft = bar.style.paddingRight = "";
+    bar.style.paddingInlineStart = bar.style.paddingInlineEnd = "";
     const sliding = bar.scrollWidth > bar.clientWidth + 1;
     bar.classList.toggle("is-sliding", sliding);
     if (sliding) {
       const all = tabs(), first = all[0], last = all[all.length - 1];
-      bar.style.paddingLeft = Math.max(6, (bar.clientWidth - first.offsetWidth) / 2) + "px";
-      bar.style.paddingRight = Math.max(6, (bar.clientWidth - last.offsetWidth) / 2) + "px";
+      bar.style.paddingInlineStart = Math.max(6, (bar.clientWidth - first.offsetWidth) / 2) + "px";
+      bar.style.paddingInlineEnd = Math.max(6, (bar.clientWidth - last.offsetWidth) / 2) + "px";
     }
     centre(false); edge();
   };
   // soft fades show there is more to slide on either side
   const edge = () => {
-    bar.classList.toggle("is-start", bar.scrollLeft <= 2);
-    bar.classList.toggle("is-end", bar.scrollLeft + bar.clientWidth >= bar.scrollWidth - 2);
+    const sl = Math.abs(bar.scrollLeft);   // RTL scrolls with negative values
+    bar.classList.toggle("is-start", sl <= 2);
+    bar.classList.toggle("is-end", sl + bar.clientWidth >= bar.scrollWidth - 2);
   };
   new MutationObserver(() => centre(true)).observe(bar, { subtree: true, attributes: true, attributeFilter: ["aria-selected"] });
   bar.addEventListener("scroll", edge, { passive: true });

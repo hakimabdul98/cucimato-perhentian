@@ -1,0 +1,3254 @@
+{
+ " or ": {
+  "ms": " atau ",
+  "ar": " أو ",
+  "fr": " ou ",
+  "it": " o "
+ },
+ ", ": {
+  "ms": ", ",
+  "ar": "، ",
+  "fr": ", ",
+  "it": ", "
+ },
+ "1 of 3": {
+  "ms": "1 daripada 3",
+  "ar": "1 من 3",
+  "fr": "1 sur 3",
+  "it": "1 di 3"
+ },
+ "10 years and above": {
+  "ms": "10 tahun ke atas",
+  "ar": "10 سنوات فأكثر",
+  "fr": "10 ans et plus",
+  "it": "Da 10 anni in su"
+ },
+ "12-seater van": {
+  "ms": "Van 12 tempat duduk",
+  "ar": "فان 12 مقعدًا",
+  "fr": "Van 12 places",
+  "it": "Van da 12 posti"
+ },
+ "13–15 pax": {
+  "ms": "13–15 orang",
+  "ar": "13–15 راكبًا",
+  "fr": "13 à 15 pers.",
+  "it": "13–15 pers."
+ },
+ "15-seater van": {
+  "ms": "Van 15 tempat duduk",
+  "ar": "فان 15 مقعدًا",
+  "fr": "Van 15 places",
+  "it": "Van da 15 posti"
+ },
+ "1–4 pax": {
+  "ms": "1–4 orang",
+  "ar": "1–4 ركاب",
+  "fr": "1 à 4 pers.",
+  "it": "1–4 pers."
+ },
+ "1–9 years old · leave empty if none": {
+  "ms": "1–9 tahun · biarkan kosong jika tiada",
+  "ar": "من 1 إلى 9 سنوات · اتركه فارغًا إن لم يوجد",
+  "fr": "1 à 9 ans · laisser vide s'il n'y en a pas",
+  "it": "1–9 anni · lascia vuoto se nessuno"
+ },
+ "1–9 yrs": {
+  "ms": "1–9 thn",
+  "ar": "1–9 سنوات",
+  "fr": "1 à 9 ans",
+  "it": "1–9 anni"
+ },
+ "2 days 1 night": {
+  "ms": "2 hari 1 malam",
+  "ar": "يومان وليلة",
+  "fr": "2 jours / 1 nuit",
+  "it": "2 giorni / 1 notte"
+ },
+ "2 days 1 night from": {
+  "ms": "2 hari 1 malam dari",
+  "ar": "يومان وليلة ابتداءً من",
+  "fr": "2 jours / 1 nuit à partir de",
+  "it": "2 giorni / 1 notte da"
+ },
+ "2 months ago": {
+  "ms": "2 bulan lalu",
+  "ar": "قبل شهرين",
+  "fr": "il y a 2 mois",
+  "it": "2 mesi fa"
+ },
+ "2 of 3": {
+  "ms": "2 daripada 3",
+  "ar": "2 من 3",
+  "fr": "2 sur 3",
+  "it": "2 di 3"
+ },
+ "2027 boat times and prices · Updated December 2026": {
+  "ms": "Waktu bot dan harga 2027 · Dikemas kini Disember 2026",
+  "ar": "مواعيد القوارب وأسعار 2027 · آخر تحديث ديسمبر 2026",
+  "fr": "Horaires et tarifs 2027 · Mis à jour en décembre 2026",
+  "it": "Orari e prezzi 2027 · Aggiornato a dicembre 2026"
+ },
+ "2D1N from": {
+  "ms": "2H1M dari",
+  "ar": "يومان وليلة ابتداءً من",
+  "fr": "2J/1N à partir de",
+  "it": "2G/1N da"
+ },
+ "2D1N: snorkeling on your arrival day. Take the {times} boat.": {
+  "ms": "2H1M: snorkeling pada hari ketibaan. Naik bot {times}.",
+  "ar": "يومان وليلة: الغطس في يوم وصولك. استقل قارب الساعة {times}.",
+  "fr": "2J/1N : snorkeling le jour de votre arrivée. Prenez le bateau de {times}.",
+  "it": "2G/1N: snorkeling il giorno dell'arrivo. Prendi la barca delle {times}."
+ },
+ "3 days 2 nights": {
+  "ms": "3 hari 2 malam",
+  "ar": "3 أيام وليلتان",
+  "fr": "3 jours / 2 nuits",
+  "it": "3 giorni / 2 notti"
+ },
+ "3 days 2 nights from": {
+  "ms": "3 hari 2 malam dari",
+  "ar": "3 أيام وليلتان ابتداءً من",
+  "fr": "3 jours / 2 nuits à partir de",
+  "it": "3 giorni / 2 notti da"
+ },
+ "3 of 3": {
+  "ms": "3 daripada 3",
+  "ar": "3 من 3",
+  "fr": "3 sur 3",
+  "it": "3 di 3"
+ },
+ "3D2N or longer: any day except your last day.": {
+  "ms": "3H2M atau lebih: mana-mana hari kecuali hari terakhir.",
+  "ar": "3 أيام وليلتان أو أكثر: أي يوم ما عدا يومك الأخير.",
+  "fr": "3J/2N ou plus : n'importe quel jour sauf le dernier.",
+  "it": "3G/2N o più: qualsiasi giorno tranne l'ultimo."
+ },
+ "3D2N or longer: you can add another island's snorkeling trip.": {
+  "ms": "3H2M atau lebih: anda boleh tambah trip snorkeling pulau lain.",
+  "ar": "3 أيام وليلتان أو أكثر: يمكنك إضافة رحلة غطس إلى جزيرة أخرى.",
+  "fr": "3J/2N ou plus : vous pouvez ajouter une sortie snorkeling vers une autre île.",
+  "it": "3G/2N o più: puoi aggiungere un'escursione di snorkeling su un'altra isola."
+ },
+ "4 Points Snorkeling Activity (Rawa Island, Serenggeh Island, Bird Temple & Romantic Beach)": {
+  "ms": "Aktiviti snorkeling 4 lokasi (Pulau Rawa, Pulau Serenggeh, Bird Temple & Romantic Beach)",
+  "ar": "غطس سطحي في 4 مواقع (جزيرة راوا، جزيرة سيرينغيه، Bird Temple وRomantic Beach)",
+  "fr": "Snorkeling sur 4 sites (île de Rawa, île de Serenggeh, Bird Temple et Romantic Beach)",
+  "it": "Snorkeling in 4 punti (isola di Rawa, isola di Serenggeh, Bird Temple e Romantic Beach)"
+ },
+ "4 months ago": {
+  "ms": "4 bulan lalu",
+  "ar": "قبل 4 أشهر",
+  "fr": "il y a 4 mois",
+  "it": "4 mesi fa"
+ },
+ "5 Points Snorkeling Activity (Turtle, Fish, Corals & Refreshing Water)": {
+  "ms": "Aktiviti snorkeling 5 lokasi (penyu, ikan, karang & air yang menyegarkan)",
+  "ar": "غطس سطحي في 5 مواقع (سلاحف، أسماك، شعاب مرجانية ومياه منعشة)",
+  "fr": "Snorkeling sur 5 sites (tortues, poissons, coraux et eau rafraîchissante)",
+  "it": "Snorkeling in 5 punti (tartarughe, pesci, coralli e acqua rinfrescante)"
+ },
+ "5 months ago": {
+  "ms": "5 bulan lalu",
+  "ar": "قبل 5 أشهر",
+  "fr": "il y a 5 mois",
+  "it": "5 mesi fa"
+ },
+ "5% off": {
+  "ms": "Potongan 5%",
+  "ar": "خصم 5%",
+  "fr": "5 % de réduction",
+  "it": "5% di sconto"
+ },
+ "5–8 pax": {
+  "ms": "5–8 orang",
+  "ar": "5–8 ركاب",
+  "fr": "5 à 8 pers.",
+  "it": "5–8 pers."
+ },
+ "7 Points Snorkeling Activity (Turtle, Fish, Redang Island, Lang Tengah Island)": {
+  "ms": "Aktiviti snorkeling 7 lokasi (penyu, ikan, Pulau Redang, Pulau Lang Tengah)",
+  "ar": "غطس سطحي في 7 مواقع (سلاحف، أسماك، جزيرة ريدانغ، جزيرة لانغ تنغاه)",
+  "fr": "Snorkeling sur 7 sites (tortues, poissons, île de Redang, île de Lang Tengah)",
+  "it": "Snorkeling in 7 punti (tartarughe, pesci, isola di Redang, isola di Lang Tengah)"
+ },
+ "7am and 4pm": {
+  "ms": "7am dan 4pm",
+  "ar": "7am و4pm",
+  "fr": "7am et 4pm",
+  "it": "7am e le 4pm"
+ },
+ "8-seater van": {
+  "ms": "Van 8 tempat duduk",
+  "ar": "فان 8 مقاعد",
+  "fr": "Van 8 places",
+  "it": "Van da 8 posti"
+ },
+ "9–12 pax": {
+  "ms": "9–12 orang",
+  "ar": "9–12 راكبًا",
+  "fr": "9 à 12 pers.",
+  "it": "9–12 pers."
+ },
+ "<a href=\"/\">Cucimato Perhentian Island</a> · Jalan Pasar Lama, Kampung Kuala Besut, 22300 Besut, Terengganu · <a href=\"/ferry-kuala-besut-perhentian\">Perhentian ferry guide</a> · <a href=\"/terms\">Terms</a>": {
+  "ms": "<a href=\"/\">Cucimato Perhentian Island</a> · Jalan Pasar Lama, Kampung Kuala Besut, 22300 Besut, Terengganu · <a href=\"/ferry-kuala-besut-perhentian\">Panduan feri Perhentian</a> · <a href=\"/terms\">Terma</a>",
+  "ar": "<a href=\"/\">Cucimato Perhentian Island</a> · Jalan Pasar Lama, Kampung Kuala Besut, 22300 Besut, Terengganu · <a href=\"/ferry-kuala-besut-perhentian\">دليل عبّارة برهنتيان</a> · <a href=\"/terms\">الشروط</a>",
+  "fr": "<a href=\"/\">Cucimato Perhentian Island</a> · Jalan Pasar Lama, Kampung Kuala Besut, 22300 Besut, Terengganu · <a href=\"/ferry-kuala-besut-perhentian\">Guide du ferry pour Perhentian</a> · <a href=\"/terms\">Conditions</a>",
+  "it": "<a href=\"/\">Cucimato Perhentian Island</a> · Jalan Pasar Lama, Kampung Kuala Besut, 22300 Besut, Terengganu · <a href=\"/ferry-kuala-besut-perhentian\">Guida al traghetto per Perhentian</a> · <a href=\"/terms\">Termini</a>"
+ },
+ "<a href=\"/\">Cucimato Perhentian Island</a> · Jalan Pasar Lama, Kampung Kuala Besut, 22300 Besut, Terengganu · <a href=\"/kuala-besut-jetty\">Kuala Besut Jetty guide</a> · <a href=\"/terms\">Terms</a>": {
+  "ms": "<a href=\"/\">Cucimato Perhentian Island</a> · Jalan Pasar Lama, Kampung Kuala Besut, 22300 Besut, Terengganu · <a href=\"/kuala-besut-jetty\">Panduan Jeti Kuala Besut</a> · <a href=\"/terms\">Terma</a>",
+  "ar": "<a href=\"/\">Cucimato Perhentian Island</a> · Jalan Pasar Lama, Kampung Kuala Besut, 22300 Besut, Terengganu · <a href=\"/kuala-besut-jetty\">دليل رصيف كوالا بسوت</a> · <a href=\"/terms\">الشروط</a>",
+  "fr": "<a href=\"/\">Cucimato Perhentian Island</a> · Jalan Pasar Lama, Kampung Kuala Besut, 22300 Besut, Terengganu · <a href=\"/kuala-besut-jetty\">Guide de la jetée de Kuala Besut</a> · <a href=\"/terms\">Conditions</a>",
+  "it": "<a href=\"/\">Cucimato Perhentian Island</a> · Jalan Pasar Lama, Kampung Kuala Besut, 22300 Besut, Terengganu · <a href=\"/kuala-besut-jetty\">Guida al molo di Kuala Besut</a> · <a href=\"/terms\">Termini</a>"
+ },
+ "<a href=\"/#airport-transfer\">Book an airport transfer</a>": {
+  "ms": "<a href=\"/#airport-transfer\">Tempah transfer lapangan terbang</a>",
+  "ar": "<a href=\"/#airport-transfer\">احجز النقل من المطار</a>",
+  "fr": "<a href=\"/#airport-transfer\">Réserver un transfert aéroport</a>",
+  "it": "<a href=\"/#airport-transfer\">Prenota un transfer aeroportuale</a>"
+ },
+ "<a href=\"/#ground-packages\">See the snorkeling trips</a>": {
+  "ms": "<a href=\"/#ground-packages\">Lihat trip snorkeling</a>",
+  "ar": "<a href=\"/#ground-packages\">شاهد رحلات الغطس السطحي</a>",
+  "fr": "<a href=\"/#ground-packages\">Voir les sorties snorkeling</a>",
+  "it": "<a href=\"/#ground-packages\">Vedi le escursioni di snorkeling</a>"
+ },
+ "<a>WhatsApp us</a> to arrange your snorkeling.": {
+  "ms": "<a>WhatsApp kami</a> untuk mengatur snorkeling anda.",
+  "ar": "<a>راسلنا عبر واتساب</a> لترتيب رحلة الغطس.",
+  "fr": "<a>Écrivez-nous sur WhatsApp</a> pour organiser votre snorkeling.",
+  "it": "<a>Scrivici su WhatsApp</a> per organizzare lo snorkeling."
+ },
+ "<b>Contact:</b> <a href=\"https://wa.me/60192094669\" rel=\"noopener\" target=\"_blank\">WhatsApp +60 19 209 4669</a>, <a href=\"mailto:info@cucimatoperhentianisland.my\">info@cucimatoperhentianisland.my</a>": {
+  "ms": "<b>Hubungi:</b> <a href=\"https://wa.me/60192094669\" rel=\"noopener\" target=\"_blank\">WhatsApp +60 19 209 4669</a>, <a href=\"mailto:info@cucimatoperhentianisland.my\">info@cucimatoperhentianisland.my</a>",
+  "ar": "<b>التواصل:</b> <a href=\"https://wa.me/60192094669\" rel=\"noopener\" target=\"_blank\">واتساب <span dir=\"ltr\">+60 19 209 4669</span></a>، <a href=\"mailto:info@cucimatoperhentianisland.my\">info@cucimatoperhentianisland.my</a>",
+  "fr": "<b>Contact :</b> <a href=\"https://wa.me/60192094669\" rel=\"noopener\" target=\"_blank\">WhatsApp +60 19 209 4669</a>, <a href=\"mailto:info@cucimatoperhentianisland.my\">info@cucimatoperhentianisland.my</a>",
+  "it": "<b>Contatti:</b> <a href=\"https://wa.me/60192094669\" rel=\"noopener\" target=\"_blank\">WhatsApp +60 19 209 4669</a>, <a href=\"mailto:info@cucimatoperhentianisland.my\">info@cucimatoperhentianisland.my</a>"
+ },
+ "<b>Jetty:</b> Kuala Besut Jetty, Kuala Besut, 22300 Besut, Terengganu, Malaysia.": {
+  "ms": "<b>Jeti:</b> Jeti Kuala Besut, Kuala Besut, 22300 Besut, Terengganu, Malaysia.",
+  "ar": "<b>الرصيف:</b> رصيف كوالا بسوت، كوالا بسوت، 22300 بسوت، ترنغانو، ماليزيا.",
+  "fr": "<b>Jetée :</b> jetée de Kuala Besut, Kuala Besut, 22300 Besut, Terengganu, Malaisie.",
+  "it": "<b>Molo:</b> molo di Kuala Besut, Kuala Besut, 22300 Besut, Terengganu, Malesia."
+ },
+ "<b>Not included:</b> the marine park conservation fee and the jetty fee. You pay these yourself at Kuala Besut Jetty.": {
+  "ms": "<b>Tidak termasuk:</b> yuran pemuliharaan taman laut dan yuran jeti. Anda bayar sendiri di Jeti Kuala Besut.",
+  "ar": "<b>غير مشمول:</b> رسوم الحفاظ على المتنزه البحري ورسوم الرصيف. تدفعها بنفسك في رصيف كوالا بسوت.",
+  "fr": "<b>Non inclus :</b> la taxe de conservation du parc marin et la taxe de jetée. Vous les réglez vous-même à la jetée de Kuala Besut.",
+  "it": "<b>Non incluso:</b> la tassa di conservazione del parco marino e la tassa del molo. Le paghi direttamente al molo di Kuala Besut."
+ },
+ "<b>Our counter:</b> Jalan Pasar Lama, Kampung Kuala Besut. Open 8:00 AM – 5:00 PM daily, 15 February to 15 October 2027.": {
+  "ms": "<b>Kaunter kami:</b> Jalan Pasar Lama, Kampung Kuala Besut. Dibuka 8:00 AM – 5:00 PM setiap hari, 15 Februari hingga 15 Oktober 2027.",
+  "ar": "<b>مكتبنا:</b> Jalan Pasar Lama, Kampung Kuala Besut. مفتوح يوميًا 8:00 AM – 5:00 PM، من 15 فبراير إلى 15 أكتوبر 2027.",
+  "fr": "<b>Notre comptoir :</b> Jalan Pasar Lama, Kampung Kuala Besut. Ouvert tous les jours de 8:00 AM à 5:00 PM, du 15 février au 15 octobre 2027.",
+  "it": "<b>Il nostro sportello:</b> Jalan Pasar Lama, Kampung Kuala Besut. Aperto tutti i giorni 8:00 AM – 5:00 PM, dal 15 febbraio al 15 ottobre 2027."
+ },
+ "<b>Test mode:</b> no real money is taken.": {
+  "ms": "<b>Mod ujian:</b> tiada wang sebenar diambil.",
+  "ar": "<b>وضع الاختبار:</b> لن يُخصم أي مبلغ حقيقي.",
+  "fr": "<b>Mode test :</b> aucun argent réel n'est prélevé.",
+  "it": "<b>Modalità di prova:</b> nessun addebito reale."
+ },
+ "A return ticket is RM80 per adult and RM50 per child (1–9 years). One-way is RM40 per adult and RM25 per child. The marine park conservation fee and jetty fee are not included and are paid at Kuala Besut Jetty.": {
+  "ms": "Tiket pergi-balik RM80 seorang dewasa dan RM50 seorang kanak-kanak (1–9 tahun). Sehala RM40 seorang dewasa dan RM25 seorang kanak-kanak. Yuran pemuliharaan taman laut dan yuran jeti tidak termasuk dan dibayar di Jeti Kuala Besut.",
+  "ar": "تذكرة الذهاب والعودة 80 رنغيت للبالغ و50 رنغيت للطفل (1–9 سنوات). وتذكرة الذهاب فقط 40 رنغيت للبالغ و25 رنغيت للطفل. رسوم الحفاظ على المتنزه البحري ورسوم الرصيف غير مشمولة وتُدفع في رصيف كوالا بسوت.",
+  "fr": "Un billet aller-retour coûte 80 RM par adulte et 50 RM par enfant (1 à 9 ans). L'aller simple coûte 40 RM par adulte et 25 RM par enfant. La taxe de conservation du parc marin et la taxe de jetée ne sont pas incluses et se paient à la jetée de Kuala Besut.",
+  "it": "Il biglietto di andata e ritorno costa 80 RM per adulto e 50 RM per bambino (1–9 anni). La sola andata costa 40 RM per adulto e 25 RM per bambino. La tassa di conservazione del parco marino e la tassa del molo non sono incluse e si pagano al molo di Kuala Besut."
+ },
+ "About Us": {
+  "ms": "Tentang Kami",
+  "ar": "من نحن",
+  "fr": "À propos",
+  "it": "Chi siamo"
+ },
+ "Action Camera Rental": {
+  "ms": "Sewa Kamera Aksi",
+  "ar": "استئجار كاميرا أكشن",
+  "fr": "Location de caméra d'action",
+  "it": "Noleggio action camera"
+ },
+ "Add a snorkeling trip": {
+  "ms": "Tambah trip snorkeling",
+  "ar": "أضف رحلة غطس سطحي",
+  "fr": "Ajouter une sortie snorkeling",
+  "it": "Aggiungi un'escursione di snorkeling"
+ },
+ "Add another island's snorkeling (optional)": {
+  "ms": "Tambah snorkeling pulau lain (pilihan)",
+  "ar": "أضف غطسًا في جزيرة أخرى (اختياري)",
+  "fr": "Ajouter le snorkeling d'une autre île (facultatif)",
+  "it": "Aggiungi lo snorkeling su un'altra isola (facoltativo)"
+ },
+ "Add-on activities (optional)": {
+  "ms": "Aktiviti tambahan (pilihan)",
+  "ar": "أنشطة إضافية (اختياري)",
+  "fr": "Activités en supplément (facultatif)",
+  "it": "Attività extra (facoltative)"
+ },
+ "Add-on snorkeling is for stays of 3D2N or longer.": {
+  "ms": "Snorkeling tambahan untuk penginapan 3H2M atau lebih.",
+  "ar": "الغطس الإضافي متاح للإقامات من 3 أيام وليلتين أو أكثر.",
+  "fr": "Le snorkeling en supplément est réservé aux séjours de 3J/2N ou plus.",
+  "it": "Lo snorkeling extra è per soggiorni di 3G/2N o più."
+ },
+ "Add-on snorkeling trip (optional)": {
+  "ms": "Trip snorkeling tambahan (pilihan)",
+  "ar": "رحلة غطس إضافية (اختياري)",
+  "fr": "Sortie snorkeling en supplément (facultatif)",
+  "it": "Escursione di snorkeling extra (facoltativa)"
+ },
+ "Adult": {
+  "ms": "Dewasa",
+  "ar": "بالغ",
+  "fr": "Adulte",
+  "it": "Adulto"
+ },
+ "Adult (10+)": {
+  "ms": "Dewasa (10+)",
+  "ar": "بالغ (+10)",
+  "fr": "Adulte (10 ans et +)",
+  "it": "Adulto (10+)"
+ },
+ "Adult from {price} per way": {
+  "ms": "Dewasa dari {price} sehala",
+  "ar": "البالغ ابتداءً من {price} للاتجاه الواحد",
+  "fr": "Adulte à partir de {price} par trajet",
+  "it": "Adulto da {price} a tratta"
+ },
+ "Adults": {
+  "ms": "Dewasa",
+  "ar": "البالغون",
+  "fr": "Adultes",
+  "it": "Adulti"
+ },
+ "Aerial view of a Perhentian Island bay with boats heading to the jetty": {
+  "ms": "Pemandangan udara teluk Pulau Perhentian dengan bot menuju ke jeti",
+  "ar": "منظر جوي لخليج في جزيرة برهنتيان وقوارب تتجه نحو الرصيف",
+  "fr": "Vue aérienne d'une baie de l'île de Perhentian avec des bateaux se dirigeant vers la jetée",
+  "it": "Vista aerea di una baia dell'isola di Perhentian con barche dirette al molo"
+ },
+ "Airline": {
+  "ms": "Syarikat penerbangan",
+  "ar": "شركة الطيران",
+  "fr": "Compagnie aérienne",
+  "it": "Compagnia aerea"
+ },
+ "Airport": {
+  "ms": "Lapangan terbang",
+  "ar": "المطار",
+  "fr": "Aéroport",
+  "it": "Aeroporto"
+ },
+ "Airport Transfer": {
+  "ms": "Transfer Lapangan Terbang",
+  "ar": "النقل من المطار",
+  "fr": "Transfert aéroport",
+  "it": "Transfer aeroportuale"
+ },
+ "Airport Transfer (One-way)": {
+  "ms": "Transfer Lapangan Terbang (Sehala)",
+  "ar": "النقل من المطار (ذهاب فقط)",
+  "fr": "Transfert aéroport (aller simple)",
+  "it": "Transfer aeroportuale (solo andata)"
+ },
+ "Airport Transfer (Return)": {
+  "ms": "Transfer Lapangan Terbang (Pergi-balik)",
+  "ar": "النقل من المطار (ذهاب وعودة)",
+  "fr": "Transfert aéroport (aller-retour)",
+  "it": "Transfer aeroportuale (andata e ritorno)"
+ },
+ "Airport Transfer Schedule": {
+  "ms": "Jadual Transfer Lapangan Terbang",
+  "ar": "جدول النقل من المطار",
+  "fr": "Horaires des transferts aéroport",
+  "it": "Orari dei transfer aeroportuali"
+ },
+ "Another question? <a href=\"https://wa.me/60192094669\" rel=\"noopener\" target=\"_blank\">WhatsApp us</a> at +60 19 209 4669.": {
+  "ms": "Ada soalan lain? <a href=\"https://wa.me/60192094669\" rel=\"noopener\" target=\"_blank\">WhatsApp kami</a> di +60 19 209 4669.",
+  "ar": "لديك سؤال آخر؟ <a href=\"https://wa.me/60192094669\" rel=\"noopener\" target=\"_blank\">راسلنا عبر واتساب</a> على الرقم <span dir=\"ltr\">+60 19 209 4669</span>.",
+  "fr": "Une autre question ? <a href=\"https://wa.me/60192094669\" rel=\"noopener\" target=\"_blank\">Écrivez-nous sur WhatsApp</a> au +60 19 209 4669.",
+  "it": "Altre domande? <a href=\"https://wa.me/60192094669\" rel=\"noopener\" target=\"_blank\">Scrivici su WhatsApp</a> al +60 19 209 4669."
+ },
+ "Apply": {
+  "ms": "Guna",
+  "ar": "تطبيق",
+  "fr": "Appliquer",
+  "it": "Applica"
+ },
+ "Arrival flight · landing at {place}": {
+  "ms": "Penerbangan tiba · mendarat di {place}",
+  "ar": "رحلة الوصول · الهبوط في {place}",
+  "fr": "Vol d'arrivée · atterrissage à {place}",
+  "it": "Volo di arrivo · atterraggio a {place}"
+ },
+ "Ask us": {
+  "ms": "Tanya kami",
+  "ar": "اسألنا",
+  "fr": "Une question ?",
+  "it": "Chiedici"
+ },
+ "Ask us on WhatsApp": {
+  "ms": "Tanya kami di WhatsApp",
+  "ar": "اسألنا عبر واتساب",
+  "fr": "Posez-nous vos questions sur WhatsApp",
+  "it": "Chiedici su WhatsApp"
+ },
+ "At the jetty": {
+  "ms": "Di jeti",
+  "ar": "عند الرصيف",
+  "fr": "À la jetée",
+  "it": "Al molo"
+ },
+ "Bank transfer, details in the invoice": {
+  "ms": "Pindahan bank, butiran dalam invois",
+  "ar": "تحويل بنكي، والتفاصيل في الفاتورة",
+  "fr": "Virement bancaire, détails sur la facture",
+  "it": "Bonifico bancario, dettagli nella fattura"
+ },
+ "Be at Kuala Besut Jetty at least <b>20 minutes</b> before your boat, with your e-ticket.": {
+  "ms": "Berada di Jeti Kuala Besut sekurang-kurangnya <b>20 minit</b> sebelum bot anda, bersama e-tiket anda.",
+  "ar": "كن في رصيف كوالا بسوت قبل موعد قاربك بـ<b>20 دقيقة</b> على الأقل، ومعك تذكرتك الإلكترونية.",
+  "fr": "Soyez à la jetée de Kuala Besut au moins <b>20 minutes</b> avant votre bateau, avec votre billet électronique.",
+  "it": "Sii al molo di Kuala Besut almeno <b>20 minuti</b> prima della barca, con il biglietto elettronico."
+ },
+ "Beach": {
+  "ms": "Pantai",
+  "ar": "شاطئ",
+  "fr": "Plage",
+  "it": "Spiaggia"
+ },
+ "Beachfront": {
+  "ms": "Tepi Pantai",
+  "ar": "على الشاطئ",
+  "fr": "Front de mer",
+  "it": "Fronte spiaggia"
+ },
+ "Beachfront accommodation": {
+  "ms": "Penginapan tepi pantai",
+  "ar": "إقامة على الشاطئ",
+  "fr": "Hébergement en bord de plage",
+  "it": "Alloggio fronte spiaggia"
+ },
+ "Blacktip reef shark": {
+  "ms": "Jerung sirip hitam",
+  "ar": "قرش الشعاب ذو الطرف الأسود",
+  "fr": "Requin à pointes noires",
+  "it": "Squalo pinna nera"
+ },
+ "Blacktip reef shark swimming over coral with snorkelers above": {
+  "ms": "Jerung sirip hitam berenang di atas karang dengan penyelam snorkel di atasnya",
+  "ar": "قرش الشعاب ذو الطرف الأسود يسبح فوق المرجان وفوقه غطاسون",
+  "fr": "Requin à pointes noires nageant au-dessus du corail, avec des nageurs au-dessus",
+  "it": "Squalo pinna nera che nuota sopra il corallo con persone che fanno snorkeling sopra"
+ },
+ "Boat times": {
+  "ms": "Waktu bot",
+  "ar": "مواعيد القوارب",
+  "fr": "Horaires des bateaux",
+  "it": "Orari delle barche"
+ },
+ "Boat times to Perhentian Island": {
+  "ms": "Waktu bot ke Pulau Perhentian",
+  "ar": "مواعيد القوارب إلى جزيرة برهنتيان",
+  "fr": "Horaires des bateaux pour l'île de Perhentian",
+  "it": "Orari delle barche per l'isola di Perhentian"
+ },
+ "Boat times, ticket prices and how to book the speedboat from Kuala Besut Jetty to Perhentian Island.": {
+  "ms": "Waktu bot, harga tiket dan cara menempah bot laju dari Jeti Kuala Besut ke Pulau Perhentian.",
+  "ar": "مواعيد القوارب وأسعار التذاكر وطريقة حجز القارب السريع من رصيف كوالا بسوت إلى جزيرة برهنتيان.",
+  "fr": "Horaires, prix des billets et réservation du bateau rapide de la jetée de Kuala Besut à l'île de Perhentian.",
+  "it": "Orari, prezzi dei biglietti e come prenotare il motoscafo dal molo di Kuala Besut all'isola di Perhentian."
+ },
+ "Boats only run when it is safe. If the weather or sea changes the schedule, we tell you on WhatsApp and move you to the next available boat.": {
+  "ms": "Bot hanya beroperasi apabila selamat. Jika cuaca atau keadaan laut mengubah jadual, kami akan memaklumkan anda di WhatsApp dan memindahkan anda ke bot seterusnya yang ada.",
+  "ar": "لا تعمل القوارب إلا عندما يكون الوضع آمنًا. إذا غيّر الطقس أو حالة البحر الجدول، نبلغك عبر واتساب وننقلك إلى أول قارب متاح.",
+  "fr": "Les bateaux ne partent que si la sécurité le permet. Si la météo ou l'état de la mer modifie les horaires, nous vous prévenons sur WhatsApp et vous plaçons sur le prochain bateau disponible.",
+  "it": "Le barche partono solo quando è sicuro. Se il meteo o il mare cambiano gli orari, ti avvisiamo su WhatsApp e ti spostiamo sulla prima barca disponibile."
+ },
+ "Boats to Perhentian Island leave Kuala Besut Jetty every hour from 8:00 AM to 5:00 PM, so the last scheduled boat is at 5:00 PM. Boats back to Kuala Besut leave Perhentian Island at 8:00 AM, 12:00 PM and 4:00 PM.": {
+  "ms": "Bot ke Pulau Perhentian bertolak dari Jeti Kuala Besut setiap jam dari 8:00 AM hingga 5:00 PM, jadi bot terakhir mengikut jadual ialah pada 5:00 PM. Bot balik ke Kuala Besut bertolak dari Pulau Perhentian pada 8:00 AM, 12:00 PM dan 4:00 PM.",
+  "ar": "تغادر القوارب إلى جزيرة برهنتيان رصيفَ كوالا بسوت كل ساعة من 8:00 AM إلى 5:00 PM، لذا فإن آخر قارب مجدول في الساعة 5:00 PM. وتغادر قوارب العودة إلى كوالا بسوت جزيرةَ برهنتيان في 8:00 AM و12:00 PM و4:00 PM.",
+  "fr": "Les bateaux pour l'île de Perhentian quittent la jetée de Kuala Besut toutes les heures de 8:00 AM à 5:00 PM : le dernier bateau prévu part donc à 5:00 PM. Les bateaux de retour vers Kuala Besut quittent l'île de Perhentian à 8:00 AM, 12:00 PM et 4:00 PM.",
+  "it": "Le barche per l'isola di Perhentian lasciano il molo di Kuala Besut ogni ora dalle 8:00 AM alle 5:00 PM, quindi l'ultima barca in programma parte alle 5:00 PM. Le barche di ritorno a Kuala Besut lasciano l'isola di Perhentian alle 8:00 AM, 12:00 PM e 4:00 PM."
+ },
+ "Book Airport Transfer": {
+  "ms": "Tempah Transfer Lapangan Terbang",
+  "ar": "احجز النقل من المطار",
+  "fr": "Réserver un transfert aéroport",
+  "it": "Prenota il transfer aeroportuale"
+ },
+ "Book Ferry Ticket": {
+  "ms": "Tempah Tiket Feri",
+  "ar": "احجز تذكرة العبّارة",
+  "fr": "Réserver un billet de ferry",
+  "it": "Prenota il traghetto"
+ },
+ "Book Now": {
+  "ms": "Tempah Sekarang",
+  "ar": "احجز الآن",
+  "fr": "Réserver",
+  "it": "Prenota ora"
+ },
+ "Book Perhentian Island ferry tickets from Kuala Besut, snorkeling trips to Perhentian, Rawa and Redang, and airport transfers. Pay online and get your e-ticket by email.": {
+  "ms": "Tempah tiket feri Pulau Perhentian dari Kuala Besut, trip snorkeling ke Perhentian, Rawa dan Redang, serta transfer lapangan terbang. Bayar dalam talian dan terima e-tiket melalui e-mel.",
+  "ar": "احجز تذاكر العبّارة إلى جزيرة برهنتيان من كوالا بسوت، ورحلات الغطس السطحي إلى برهنتيان وراوا وريدانغ، والنقل من المطار. ادفع عبر الإنترنت واستلم تذكرتك الإلكترونية بالبريد الإلكتروني.",
+  "fr": "Réservez vos billets de ferry pour l'île de Perhentian depuis Kuala Besut, vos sorties snorkeling à Perhentian, Rawa et Redang, et vos transferts aéroport. Payez en ligne et recevez votre billet électronique par e-mail.",
+  "it": "Prenota i biglietti del traghetto per l'isola di Perhentian da Kuala Besut, le escursioni di snorkeling a Perhentian, Rawa e Redang e i transfer aeroportuali. Paga online e ricevi il biglietto elettronico via email."
+ },
+ "Book a ferry": {
+  "ms": "Tempah feri",
+  "ar": "احجز العبّارة",
+  "fr": "Réserver un ferry",
+  "it": "Prenota il traghetto"
+ },
+ "Book now": {
+  "ms": "Tempah sekarang",
+  "ar": "احجز الآن",
+  "fr": "Réserver",
+  "it": "Prenota ora"
+ },
+ "Book online & get your e-ticket": {
+  "ms": "Tempah dalam talian & terima e-tiket",
+  "ar": "احجز عبر الإنترنت واحصل على تذكرتك الإلكترونية",
+  "fr": "Réservez en ligne et recevez votre billet électronique",
+  "it": "Prenota online e ricevi il biglietto elettronico"
+ },
+ "Book your ferry ticket": {
+  "ms": "Tempah tiket feri anda",
+  "ar": "احجز تذكرة العبّارة",
+  "fr": "Réservez votre billet de ferry",
+  "it": "Prenota il biglietto del traghetto"
+ },
+ "Book · {price}": {
+  "ms": "Tempah · {price}",
+  "ar": "احجز · {price}",
+  "fr": "Réserver · {price}",
+  "it": "Prenota · {price}"
+ },
+ "Booking confirmed": {
+  "ms": "Tempahan disahkan",
+  "ar": "تم تأكيد الحجز",
+  "fr": "Réservation confirmée",
+  "it": "Prenotazione confermata"
+ },
+ "Booking received": {
+  "ms": "Tempahan diterima",
+  "ar": "تم استلام الحجز",
+  "fr": "Réservation reçue",
+  "it": "Prenotazione ricevuta"
+ },
+ "Breadcrumb": {
+  "ms": "Laluan navigasi",
+  "ar": "مسار التنقل",
+  "fr": "Fil d'Ariane",
+  "it": "Percorso"
+ },
+ "By private car or van only: from RM200 per vehicle, per way.": {
+  "ms": "Dengan kereta atau van persendirian sahaja: dari RM200 sebuah kenderaan, sehala.",
+  "ar": "بسيارة أو فان خاص فقط: ابتداءً من 200 رنغيت للمركبة، للاتجاه الواحد.",
+  "fr": "Uniquement en voiture ou van privé : à partir de 200 RM par véhicule et par trajet.",
+  "it": "Solo con auto o van privato: da 200 RM a veicolo, a tratta."
+ },
+ "Can I add a snorkeling trip to my Perhentian ferry ticket?": {
+  "ms": "Boleh saya tambah trip snorkeling pada tiket feri Perhentian saya?",
+  "ar": "هل يمكنني إضافة رحلة غطس سطحي إلى تذكرة العبّارة إلى برهنتيان؟",
+  "fr": "Puis-je ajouter une sortie snorkeling à mon billet de ferry pour Perhentian ?",
+  "it": "Posso aggiungere un'escursione di snorkeling al biglietto del traghetto per Perhentian?"
+ },
+ "Can I add a snorkeling trip?": {
+  "ms": "Boleh saya tambah trip snorkeling?",
+  "ar": "هل يمكنني إضافة رحلة غطس سطحي؟",
+  "fr": "Puis-je ajouter une sortie snorkeling ?",
+  "it": "Posso aggiungere un'escursione di snorkeling?"
+ },
+ "Can I get a refund on a Perhentian ferry ticket?": {
+  "ms": "Boleh saya dapat bayaran balik untuk tiket feri Perhentian?",
+  "ar": "هل يمكنني استرداد ثمن تذكرة العبّارة إلى برهنتيان؟",
+  "fr": "Puis-je être remboursé d'un billet de ferry pour Perhentian ?",
+  "it": "Posso avere il rimborso di un biglietto del traghetto per Perhentian?"
+ },
+ "Can I get a refund?": {
+  "ms": "Boleh saya dapat bayaran balik?",
+  "ar": "هل يمكنني استرداد المبلغ؟",
+  "fr": "Puis-je être remboursé ?",
+  "it": "Posso avere un rimborso?"
+ },
+ "Car (1–4 pax)": {
+  "ms": "Kereta (1–4 orang)",
+  "ar": "سيارة (1–4 ركاب)",
+  "fr": "Voiture (1 à 4 pers.)",
+  "it": "Auto (1–4 persone)"
+ },
+ "Car (1–4 people)": {
+  "ms": "Kereta (1–4 orang)",
+  "ar": "سيارة (1–4 أشخاص)",
+  "fr": "Voiture (1 à 4 pers.)",
+  "it": "Auto (1–4 persone)"
+ },
+ "Change": {
+  "ms": "Tukar",
+  "ar": "تغيير",
+  "fr": "Modifier",
+  "it": "Modifica"
+ },
+ "Chat with us on WhatsApp": {
+  "ms": "Berbual dengan kami di WhatsApp",
+  "ar": "تحدّث معنا عبر واتساب",
+  "fr": "Écrivez-nous sur WhatsApp",
+  "it": "Scrivici su WhatsApp"
+ },
+ "Check availability": {
+  "ms": "Semak kekosongan",
+  "ar": "تحقق من التوفر",
+  "fr": "Vérifier la disponibilité",
+  "it": "Verifica disponibilità"
+ },
+ "Check-in": {
+  "ms": "Daftar masuk",
+  "ar": "تسجيل الوصول",
+  "fr": "Arrivée",
+  "it": "Check-in"
+ },
+ "Check-out": {
+  "ms": "Daftar keluar",
+  "ar": "تسجيل المغادرة",
+  "fr": "Départ",
+  "it": "Check-out"
+ },
+ "Checking room availability": {
+  "ms": "Menyemak kekosongan bilik",
+  "ar": "جارٍ التحقق من توفر الغرف",
+  "fr": "Vérification de la disponibilité",
+  "it": "Verifica della disponibilità"
+ },
+ "Checking…": {
+  "ms": "Menyemak…",
+  "ar": "جارٍ التحقق…",
+  "fr": "Vérification…",
+  "it": "Verifica in corso…"
+ },
+ "Child": {
+  "ms": "Kanak-kanak",
+  "ar": "طفل",
+  "fr": "Enfant",
+  "it": "Bambino"
+ },
+ "Child (1–9 years)": {
+  "ms": "Kanak-kanak (1–9 tahun)",
+  "ar": "طفل (1–9 سنوات)",
+  "fr": "Enfant (1 à 9 ans)",
+  "it": "Bambino (1–9 anni)"
+ },
+ "Child (1–9)": {
+  "ms": "Kanak-kanak (1–9)",
+  "ar": "طفل (1–9)",
+  "fr": "Enfant (1 à 9 ans)",
+  "it": "Bambino (1–9)"
+ },
+ "Children": {
+  "ms": "Kanak-kanak",
+  "ar": "الأطفال",
+  "fr": "Enfants",
+  "it": "Bambini"
+ },
+ "Children (1–9 years)": {
+  "ms": "Kanak-kanak (1–9 tahun)",
+  "ar": "الأطفال (1–9 سنوات)",
+  "fr": "Enfants (1 à 9 ans)",
+  "it": "Bambini (1–9 anni)"
+ },
+ "Choose a day": {
+  "ms": "Pilih hari",
+  "ar": "اختر يومًا",
+  "fr": "Choisir un jour",
+  "it": "Scegli un giorno"
+ },
+ "Choose airport": {
+  "ms": "Pilih lapangan terbang",
+  "ar": "اختر المطار",
+  "fr": "Choisir l'aéroport",
+  "it": "Scegli l'aeroporto"
+ },
+ "Choose slide": {
+  "ms": "Pilih slaid",
+  "ar": "اختر الشريحة",
+  "fr": "Choisir la diapositive",
+  "it": "Scegli la slide"
+ },
+ "Choose transfer type": {
+  "ms": "Pilih jenis transfer",
+  "ar": "اختر نوع النقل",
+  "fr": "Choisir le type de transfert",
+  "it": "Scegli il tipo di transfer"
+ },
+ "Choose your dates": {
+  "ms": "Pilih tarikh anda",
+  "ar": "اختر تواريخك",
+  "fr": "Choisissez vos dates",
+  "it": "Scegli le date"
+ },
+ "Choose your dates (at least 1 night) to plan the snorkeling day.": {
+  "ms": "Pilih tarikh anda (sekurang-kurangnya 1 malam) untuk merancang hari snorkeling.",
+  "ar": "اختر تواريخك (ليلة واحدة على الأقل) لتحديد يوم الغطس.",
+  "fr": "Choisissez vos dates (au moins 1 nuit) pour planifier le jour du snorkeling.",
+  "it": "Scegli le date (almeno 1 notte) per pianificare il giorno dello snorkeling."
+ },
+ "Close": {
+  "ms": "Tutup",
+  "ar": "إغلاق",
+  "fr": "Fermer",
+  "it": "Chiudi"
+ },
+ "Clownfish hiding in a sea anemone on the coral reef": {
+  "ms": "Ikan badut bersembunyi dalam buran di terumbu karang",
+  "ar": "سمكة مهرج تختبئ في شقائق النعمان البحرية على الشعاب المرجانية",
+  "fr": "Poisson-clown caché dans une anémone sur le récif corallien",
+  "it": "Pesce pagliaccio nascosto in un'anemone sulla barriera corallina"
+ },
+ "Clownfish in the coral": {
+  "ms": "Ikan badut di terumbu karang",
+  "ar": "سمكة المهرج بين المرجان",
+  "fr": "Poisson-clown dans le corail",
+  "it": "Pesce pagliaccio nel corallo"
+ },
+ "Comfy accommodation at sunset view spot": {
+  "ms": "Penginapan selesa di lokasi pemandangan matahari terbenam",
+  "ar": "إقامة مريحة في موقع مطل على الغروب",
+  "fr": "Hébergement confortable avec vue sur le coucher de soleil",
+  "it": "Alloggio confortevole con vista sul tramonto"
+ },
+ "Coming soon": {
+  "ms": "Akan datang",
+  "ar": "قريبًا",
+  "fr": "Bientôt disponible",
+  "it": "Prossimamente"
+ },
+ "Confirm booking": {
+  "ms": "Sahkan tempahan",
+  "ar": "تأكيد الحجز",
+  "fr": "Confirmer la réservation",
+  "it": "Conferma la prenotazione"
+ },
+ "Confirm free booking": {
+  "ms": "Sahkan tempahan percuma",
+  "ar": "تأكيد الحجز المجاني",
+  "fr": "Confirmer la réservation gratuite",
+  "it": "Conferma la prenotazione gratuita"
+ },
+ "Contact Us": {
+  "ms": "Hubungi Kami",
+  "ar": "تواصل معنا",
+  "fr": "Contactez-nous",
+  "it": "Contattaci"
+ },
+ "Country code": {
+  "ms": "Kod negara",
+  "ar": "رمز الدولة",
+  "fr": "Indicatif du pays",
+  "it": "Prefisso internazionale"
+ },
+ "Crystal clear water": {
+  "ms": "Air jernih",
+  "ar": "مياه صافية كالبلور",
+  "fr": "Eau cristalline",
+  "it": "Acqua cristallina"
+ },
+ "Cucimato Perhentian Island, home": {
+  "ms": "Cucimato Perhentian Island, laman utama",
+  "ar": "Cucimato Perhentian Island، الصفحة الرئيسية",
+  "fr": "Cucimato Perhentian Island, accueil",
+  "it": "Cucimato Perhentian Island, home"
+ },
+ "Cucimato Perhentian Island: ferry tickets from Kuala Besut Jetty to Pulau Perhentian, snorkeling trips and airport transfers": {
+  "ms": "Cucimato Perhentian Island: tiket feri dari Jeti Kuala Besut ke Pulau Perhentian, trip snorkeling dan transfer lapangan terbang",
+  "ar": "Cucimato Perhentian Island: تذاكر العبّارة من رصيف كوالا بسوت إلى جزيرة برهنتيان، ورحلات الغطس السطحي، والنقل من المطار",
+  "fr": "Cucimato Perhentian Island : billets de ferry de la jetée de Kuala Besut à Pulau Perhentian, sorties snorkeling et transferts aéroport",
+  "it": "Cucimato Perhentian Island: biglietti del traghetto dal molo di Kuala Besut a Pulau Perhentian, escursioni di snorkeling e transfer aeroportuali"
+ },
+ "Cucimato began with RM50 and a stranger's kindness. In 2018 I went to the island with just RM50. A man named Ameer looked after me, fed me every meal and never let me pay. I went home with that RM50 untouched, and a promise to pass his kindness on. Today Ameer is my co-founder. A trip to Phuket later showed us that great service doesn't need a high price. So we live by one motto:": {
+  "ms": "Cucimato bermula dengan RM50 dan kebaikan seorang yang tidak dikenali. Pada 2018 saya ke pulau dengan hanya RM50. Seorang lelaki bernama Ameer menjaga saya, memberi saya makan setiap hidangan dan tidak pernah membenarkan saya membayar. Saya pulang dengan RM50 itu tanpa terusik, dan janji untuk meneruskan kebaikannya. Hari ini Ameer ialah pengasas bersama saya. Perjalanan ke Phuket kemudiannya menunjukkan kepada kami bahawa servis yang hebat tidak perlukan harga yang tinggi. Jadi kami berpegang pada satu moto:",
+  "ar": "بدأت Cucimato بخمسين رنغيت ولطفِ شخصٍ غريب. في عام 2018 ذهبت إلى الجزيرة ومعي 50 رنغيت فقط. اعتنى بي رجل اسمه أمير، وقدّم لي كل وجبة ولم يسمح لي أن أدفع شيئًا. عدت إلى بيتي والخمسون رنغيت كما هي، ومعي وعد بأن أردّ لطفه للآخرين. اليوم أمير هو شريكي المؤسس. ثم علّمتنا رحلة إلى بوكيت أن الخدمة الرائعة لا تحتاج إلى سعر مرتفع. لذلك نعيش بشعار واحد:",
+  "fr": "Cucimato est né avec 50 RM et la gentillesse d'un inconnu. En 2018, je suis allé sur l'île avec seulement 50 RM. Un homme nommé Ameer a pris soin de moi, m'a offert chaque repas et ne m'a jamais laissé payer. Je suis rentré avec ces 50 RM intacts, et la promesse de transmettre sa gentillesse. Aujourd'hui, Ameer est mon cofondateur. Un voyage à Phuket nous a ensuite montré qu'un excellent service n'a pas besoin d'un prix élevé. Nous vivons donc selon une devise :",
+  "it": "Cucimato è nato con 50 RM e la gentilezza di uno sconosciuto. Nel 2018 sono andato sull'isola con soli 50 RM. Un uomo di nome Ameer si è preso cura di me, mi ha offerto ogni pasto e non mi ha mai lasciato pagare. Sono tornato a casa con quei 50 RM intatti e la promessa di restituire la sua gentilezza. Oggi Ameer è il mio cofondatore. Un viaggio a Phuket ci ha poi insegnato che un ottimo servizio non ha bisogno di un prezzo alto. Così viviamo secondo un motto:"
+ },
+ "Cucimato runs a shared van from Kota Bharu Airport (KBR) to Kuala Besut Jetty for RM35 per adult and RM30 per child, per way (minimum 2 passengers). It leaves the airport at 8:00 AM, 11:00 AM and 3:00 PM. Private transfers are RM130 for a car (1–4 people), RM215 for an 8-seater, RM265 for a 12-seater and RM315 for a 15-seater van, per vehicle, per way.": {
+  "ms": "Cucimato menyediakan van kongsi dari Lapangan Terbang Kota Bharu (KBR) ke Jeti Kuala Besut pada harga RM35 seorang dewasa dan RM30 seorang kanak-kanak, sehala (minimum 2 penumpang). Van bertolak dari lapangan terbang pada 8:00 AM, 11:00 AM dan 3:00 PM. Transfer persendirian ialah RM130 untuk kereta (1–4 orang), RM215 untuk van 8 tempat duduk, RM265 untuk van 12 tempat duduk dan RM315 untuk van 15 tempat duduk, sebuah kenderaan, sehala.",
+  "ar": "توفّر Cucimato فانًا مشتركًا من مطار كوتا بارو (KBR) إلى رصيف كوالا بسوت بسعر 35 رنغيت للبالغ و30 رنغيت للطفل، للاتجاه الواحد (حد أدنى راكبان). يغادر المطار في 8:00 AM و11:00 AM و3:00 PM. أسعار النقل الخاص 130 رنغيت للسيارة (1–4 أشخاص)، و215 رنغيت لفان 8 مقاعد، و265 رنغيت لفان 12 مقعدًا، و315 رنغيت لفان 15 مقعدًا، لكل مركبة وللاتجاه الواحد.",
+  "fr": "Cucimato propose une navette partagée de l'aéroport de Kota Bharu (KBR) à la jetée de Kuala Besut pour 35 RM par adulte et 30 RM par enfant, par trajet (minimum 2 passagers). Départs de l'aéroport à 8:00 AM, 11:00 AM et 3:00 PM. Les transferts privés coûtent 130 RM en voiture (1 à 4 personnes), 215 RM en van 8 places, 265 RM en van 12 places et 315 RM en van 15 places, par véhicule et par trajet.",
+  "it": "Cucimato offre una navetta condivisa dall'aeroporto di Kota Bharu (KBR) al molo di Kuala Besut a 35 RM per adulto e 30 RM per bambino, a tratta (minimo 2 passeggeri). Parte dall'aeroporto alle 8:00 AM, 11:00 AM e 3:00 PM. I transfer privati costano 130 RM in auto (1–4 persone), 215 RM in van da 8 posti, 265 RM in van da 12 posti e 315 RM in van da 15 posti, a veicolo e a tratta."
+ },
+ "Cucimato takes ferry bookings for the season from 15 February to 15 October 2027, from one day before your trip. Book online and your e-ticket is sent by email.": {
+  "ms": "Cucimato menerima tempahan feri untuk musim 15 Februari hingga 15 Oktober 2027, paling lewat sehari sebelum perjalanan anda. Tempah dalam talian dan e-tiket anda dihantar melalui e-mel.",
+  "ar": "تقبل Cucimato حجوزات العبّارة لموسم من 15 فبراير إلى 15 أكتوبر 2027، حتى اليوم السابق لرحلتك. احجز عبر الإنترنت وستصلك التذكرة الإلكترونية بالبريد الإلكتروني.",
+  "fr": "Cucimato prend les réservations de ferry pour la saison du 15 février au 15 octobre 2027, jusqu'à la veille de votre voyage. Réservez en ligne et votre billet électronique vous est envoyé par e-mail.",
+  "it": "Cucimato accetta prenotazioni del traghetto per la stagione dal 15 febbraio al 15 ottobre 2027, fino al giorno prima del viaggio. Prenota online e il biglietto elettronico ti arriva via email."
+ },
+ "Cucimato trips": {
+  "ms": "Trip Cucimato",
+  "ar": "رحلات Cucimato",
+  "fr": "Les sorties Cucimato",
+  "it": "Le escursioni Cucimato"
+ },
+ "Cucimato, back to top": {
+  "ms": "Cucimato, kembali ke atas",
+  "ar": "Cucimato، العودة إلى الأعلى",
+  "fr": "Cucimato, retour en haut",
+  "it": "Cucimato, torna su"
+ },
+ "Cultures": {
+  "ms": "Budaya",
+  "ar": "ثقافات",
+  "fr": "Culture",
+  "it": "Cultura"
+ },
+ "Day {n}": {
+  "ms": "Hari {n}",
+  "ar": "اليوم {n}",
+  "fr": "Jour {n}",
+  "it": "Giorno {n}"
+ },
+ "Depart": {
+  "ms": "Pergi",
+  "ar": "الذهاب",
+  "fr": "Aller",
+  "it": "Andata"
+ },
+ "Depart Date": {
+  "ms": "Tarikh Pergi",
+  "ar": "تاريخ الذهاب",
+  "fr": "Date de départ",
+  "it": "Data di partenza"
+ },
+ "Depart Time": {
+  "ms": "Masa Pergi",
+  "ar": "وقت الذهاب",
+  "fr": "Heure de départ",
+  "it": "Orario di partenza"
+ },
+ "Depart time": {
+  "ms": "Masa pergi",
+  "ar": "وقت الذهاب",
+  "fr": "Heure de départ",
+  "it": "Orario di partenza"
+ },
+ "Departure": {
+  "ms": "Bertolak",
+  "ar": "المغادرة",
+  "fr": "Départ",
+  "it": "Partenza"
+ },
+ "Departure flight · from {place}": {
+  "ms": "Penerbangan berlepas · dari {place}",
+  "ar": "رحلة المغادرة · من {place}",
+  "fr": "Vol de départ · depuis {place}",
+  "it": "Volo di partenza · da {place}"
+ },
+ "Direction": {
+  "ms": "Arah",
+  "ar": "الاتجاه",
+  "fr": "Sens",
+  "it": "Direzione"
+ },
+ "Discover Snorkeling Paradise <span>on Perhentian Island</span>": {
+  "ms": "Terokai Syurga Snorkeling <span>di Pulau Perhentian</span>",
+  "ar": "اكتشف جنة الغطس السطحي <span>في جزيرة برهنتيان</span>",
+  "fr": "Découvrez le paradis du snorkeling <span>sur l'île de Perhentian</span>",
+  "it": "Scopri il paradiso dello snorkeling <span>sull'isola di Perhentian</span>"
+ },
+ "Discovery Scuba Diving": {
+  "ms": "Selam Skuba Percubaan",
+  "ar": "تجربة الغوص بالسكوبا",
+  "fr": "Baptême de plongée",
+  "it": "Battesimo subacqueo"
+ },
+ "Done": {
+  "ms": "Selesai",
+  "ar": "تم",
+  "fr": "Terminé",
+  "it": "Fatto"
+ },
+ "Drop-off Point": {
+  "ms": "Lokasi Hantar",
+  "ar": "نقطة الوصول",
+  "fr": "Lieu de dépose",
+  "it": "Punto di arrivo"
+ },
+ "Early bird deal: first 100 online bookings get 5% off with code EARLYBIRD. Book a ferry": {
+  "ms": "Tawaran awal: 100 tempahan dalam talian pertama dapat potongan 5% dengan kod EARLYBIRD. Tempah feri",
+  "ar": "عرض الحجز المبكر: أول 100 حجز عبر الإنترنت يحصل على خصم 5% بالرمز EARLYBIRD. احجز العبّارة",
+  "fr": "Offre early bird : les 100 premières réservations en ligne ont 5 % de réduction avec le code EARLYBIRD. Réserver un ferry",
+  "it": "Offerta early bird: le prime 100 prenotazioni online hanno il 5% di sconto con il codice EARLYBIRD. Prenota il traghetto"
+ },
+ "Email": {
+  "ms": "E-mel",
+  "ar": "البريد الإلكتروني",
+  "fr": "E-mail",
+  "it": "Email"
+ },
+ "Enter a promo code.": {
+  "ms": "Masukkan kod promo.",
+  "ar": "أدخل رمز الخصم.",
+  "fr": "Saisissez un code promo.",
+  "it": "Inserisci un codice promozionale."
+ },
+ "Enter how many people join the {trip}, or untick it.": {
+  "ms": "Masukkan bilangan orang yang menyertai {trip}, atau nyahtanda.",
+  "ar": "أدخل عدد الأشخاص المشاركين في {trip}، أو ألغِ تحديدها.",
+  "fr": "Indiquez combien de personnes participent à : {trip}, ou décochez-la.",
+  "it": "Indica quante persone partecipano a: {trip}, oppure togli la spunta."
+ },
+ "Enter number": {
+  "ms": "Masukkan bilangan",
+  "ar": "أدخل العدد",
+  "fr": "Saisir le nombre",
+  "it": "Inserisci il numero"
+ },
+ "Enter passengers": {
+  "ms": "Masukkan penumpang",
+  "ar": "أدخل عدد الركاب",
+  "fr": "Saisir les passagers",
+  "it": "Inserisci i passeggeri"
+ },
+ "Enter the number of adults and children, and where you are staying.": {
+  "ms": "Masukkan bilangan dewasa dan kanak-kanak, serta tempat penginapan anda.",
+  "ar": "أدخل عدد البالغين والأطفال ومكان إقامتك.",
+  "fr": "Indiquez le nombre d'adultes et d'enfants, ainsi que votre lieu d'hébergement.",
+  "it": "Inserisci il numero di adulti e bambini e dove alloggi."
+ },
+ "Enter the number of guests to see the price": {
+  "ms": "Masukkan bilangan tetamu untuk melihat harga",
+  "ar": "أدخل عدد الضيوف لمعرفة السعر",
+  "fr": "Saisissez le nombre de voyageurs pour voir le prix",
+  "it": "Inserisci il numero di ospiti per vedere il prezzo"
+ },
+ "Equipment provided": {
+  "ms": "Peralatan disediakan",
+  "ar": "المعدات متوفرة",
+  "fr": "Équipement fourni",
+  "it": "Attrezzatura inclusa"
+ },
+ "Estimated Pickup Time": {
+  "ms": "Anggaran Masa Ambil",
+  "ar": "الوقت التقريبي للانطلاق",
+  "fr": "Heure de prise en charge estimée",
+  "it": "Orario di partenza stimato"
+ },
+ "Estimated total": {
+  "ms": "Anggaran jumlah",
+  "ar": "الإجمالي التقديري",
+  "fr": "Total estimé",
+  "it": "Totale stimato"
+ },
+ "Every ferry + snorkeling trip includes the return ferry, a snorkeling guide and equipment. Minimum stay 2D1N; you book your own resort or hotel.": {
+  "ms": "Setiap trip feri + snorkeling termasuk feri pergi-balik, pemandu snorkeling dan peralatan. Penginapan minimum 2H1M; anda tempah resort atau hotel sendiri.",
+  "ar": "تشمل كل رحلة عبّارة + غطس سطحي عبّارة الذهاب والعودة ومرشد الغطس والمعدات. الحد الأدنى للإقامة يومان وليلة، وتحجز المنتجع أو الفندق بنفسك.",
+  "fr": "Chaque sortie ferry + snorkeling comprend le ferry aller-retour, un guide de snorkeling et l'équipement. Séjour minimum 2J/1N ; vous réservez vous-même votre resort ou hôtel.",
+  "it": "Ogni escursione traghetto + snorkeling include il traghetto andata e ritorno, una guida e l'attrezzatura. Soggiorno minimo 2G/1N; resort o hotel da prenotare a parte."
+ },
+ "Every hour from 8:00 AM to 5:00 PM from Kuala Besut Jetty. Boats back leave Perhentian Island at 8:00 AM, 12:00 PM and 4:00 PM. Times can change with the weather.": {
+  "ms": "Setiap jam dari 8:00 AM hingga 5:00 PM dari Jeti Kuala Besut. Bot balik bertolak dari Pulau Perhentian pada 8:00 AM, 12:00 PM dan 4:00 PM. Waktu boleh berubah mengikut cuaca.",
+  "ar": "كل ساعة من 8:00 AM إلى 5:00 PM من رصيف كوالا بسوت. وتغادر قوارب العودة جزيرة برهنتيان في 8:00 AM و12:00 PM و4:00 PM. قد تتغير المواعيد حسب الطقس.",
+  "fr": "Toutes les heures de 8:00 AM à 5:00 PM depuis la jetée de Kuala Besut. Les bateaux de retour quittent l'île de Perhentian à 8:00 AM, 12:00 PM et 4:00 PM. Les horaires peuvent changer selon la météo.",
+  "it": "Ogni ora dalle 8:00 AM alle 5:00 PM dal molo di Kuala Besut. Le barche di ritorno lasciano l'isola di Perhentian alle 8:00 AM, 12:00 PM e 4:00 PM. Gli orari possono cambiare con il meteo."
+ },
+ "Explore our top packages": {
+  "ms": "Terokai pakej pilihan kami",
+  "ar": "اكتشف أفضل باقاتنا",
+  "fr": "Découvrez nos meilleurs forfaits",
+  "it": "Scopri i nostri pacchetti migliori"
+ },
+ "FPX, DuitNow QR, e-wallet, credit card, debit card": {
+  "ms": "FPX, DuitNow QR, e-dompet, kad kredit, kad debit",
+  "ar": "FPX، DuitNow QR، المحفظة الإلكترونية، بطاقة ائتمان، بطاقة خصم",
+  "fr": "FPX, DuitNow QR, portefeuille électronique, carte de crédit, carte de débit",
+  "it": "FPX, DuitNow QR, e-wallet, carta di credito, carta di debito"
+ },
+ "Ferry & Airport Transfer Prices": {
+  "ms": "Harga Feri & Transfer Lapangan Terbang",
+  "ar": "أسعار العبّارة والنقل من المطار",
+  "fr": "Tarifs ferry et transferts aéroport",
+  "it": "Prezzi di traghetto e transfer aeroportuali"
+ },
+ "Ferry + Perhentian Island Snorkeling Trip": {
+  "ms": "Feri + Trip Snorkeling Pulau Perhentian",
+  "ar": "العبّارة + رحلة غطس سطحي في جزيرة برهنتيان",
+  "fr": "Ferry + sortie snorkeling à l'île de Perhentian",
+  "it": "Traghetto + escursione di snorkeling all'isola di Perhentian"
+ },
+ "Ferry + Perhentian Island snorkeling (5 points: turtle, fish, corals)": {
+  "ms": "Feri + snorkeling Pulau Perhentian (5 lokasi: penyu, ikan, karang)",
+  "ar": "العبّارة + الغطس في جزيرة برهنتيان (5 مواقع: سلاحف، أسماك، شعاب مرجانية)",
+  "fr": "Ferry + snorkeling à l'île de Perhentian (5 sites : tortues, poissons, coraux)",
+  "it": "Traghetto + snorkeling all'isola di Perhentian (5 punti: tartarughe, pesci, coralli)"
+ },
+ "Ferry + Perhentian Island snorkeling trip (adult)": {
+  "ms": "Feri + trip snorkeling Pulau Perhentian (dewasa)",
+  "ar": "العبّارة + رحلة غطس سطحي في جزيرة برهنتيان (بالغ)",
+  "fr": "Ferry + sortie snorkeling à l'île de Perhentian (adulte)",
+  "it": "Traghetto + escursione di snorkeling all'isola di Perhentian (adulto)"
+ },
+ "Ferry + Rawa Island Snorkeling Trip": {
+  "ms": "Feri + Trip Snorkeling Pulau Rawa",
+  "ar": "العبّارة + رحلة غطس سطحي في جزيرة راوا",
+  "fr": "Ferry + sortie snorkeling à l'île de Rawa",
+  "it": "Traghetto + escursione di snorkeling all'isola di Rawa"
+ },
+ "Ferry + Rawa Island snorkeling (4 points: Rawa Island, Serenggeh Island, Bird Temple, Romantic Beach)": {
+  "ms": "Feri + snorkeling Pulau Rawa (4 lokasi: Pulau Rawa, Pulau Serenggeh, Bird Temple, Romantic Beach)",
+  "ar": "العبّارة + الغطس في جزيرة راوا (4 مواقع: جزيرة راوا، جزيرة سيرينغيه، Bird Temple، Romantic Beach)",
+  "fr": "Ferry + snorkeling à l'île de Rawa (4 sites : île de Rawa, île de Serenggeh, Bird Temple, Romantic Beach)",
+  "it": "Traghetto + snorkeling all'isola di Rawa (4 punti: isola di Rawa, isola di Serenggeh, Bird Temple, Romantic Beach)"
+ },
+ "Ferry + Rawa Island snorkeling trip (adult)": {
+  "ms": "Feri + trip snorkeling Pulau Rawa (dewasa)",
+  "ar": "العبّارة + رحلة غطس سطحي في جزيرة راوا (بالغ)",
+  "fr": "Ferry + sortie snorkeling à l'île de Rawa (adulte)",
+  "it": "Traghetto + escursione di snorkeling all'isola di Rawa (adulto)"
+ },
+ "Ferry + Redang Island Snorkeling Trip": {
+  "ms": "Feri + Trip Snorkeling Pulau Redang",
+  "ar": "العبّارة + رحلة غطس سطحي في جزيرة ريدانغ",
+  "fr": "Ferry + sortie snorkeling à l'île de Redang",
+  "it": "Traghetto + escursione di snorkeling all'isola di Redang"
+ },
+ "Ferry + Redang Island snorkeling (7 points: turtle, fish, Redang Island, Lang Tengah Island)": {
+  "ms": "Feri + snorkeling Pulau Redang (7 lokasi: penyu, ikan, Pulau Redang, Pulau Lang Tengah)",
+  "ar": "العبّارة + الغطس في جزيرة ريدانغ (7 مواقع: سلاحف، أسماك، جزيرة ريدانغ، جزيرة لانغ تنغاه)",
+  "fr": "Ferry + snorkeling à l'île de Redang (7 sites : tortues, poissons, île de Redang, île de Lang Tengah)",
+  "it": "Traghetto + snorkeling all'isola di Redang (7 punti: tartarughe, pesci, isola di Redang, isola di Lang Tengah)"
+ },
+ "Ferry + Redang Island snorkeling trip (adult)": {
+  "ms": "Feri + trip snorkeling Pulau Redang (dewasa)",
+  "ar": "العبّارة + رحلة غطس سطحي في جزيرة ريدانغ (بالغ)",
+  "fr": "Ferry + sortie snorkeling à l'île de Redang (adulte)",
+  "it": "Traghetto + escursione di snorkeling all'isola di Redang (adulto)"
+ },
+ "Ferry Info": {
+  "ms": "Info Feri",
+  "ar": "معلومات العبّارة",
+  "fr": "Infos ferry",
+  "it": "Info traghetto"
+ },
+ "Ferry Schedule": {
+  "ms": "Jadual Feri",
+  "ar": "جدول العبّارة",
+  "fr": "Horaires du ferry",
+  "it": "Orari del traghetto"
+ },
+ "Ferry Ticket": {
+  "ms": "Tiket Feri",
+  "ar": "تذكرة العبّارة",
+  "fr": "Billet de ferry",
+  "it": "Biglietto del traghetto"
+ },
+ "Ferry Ticket (One-way)": {
+  "ms": "Tiket Feri (Sehala)",
+  "ar": "تذكرة العبّارة (ذهاب فقط)",
+  "fr": "Billet de ferry (aller simple)",
+  "it": "Biglietto del traghetto (solo andata)"
+ },
+ "Ferry ticket": {
+  "ms": "Tiket feri",
+  "ar": "تذكرة العبّارة",
+  "fr": "Billet de ferry",
+  "it": "Biglietto del traghetto"
+ },
+ "Ferry tickets are non-refundable once confirmed, but you can ask to change the date, subject to availability. Please tell us at least 14 days before your travel date. See our <a href=\"/terms\">terms</a>.": {
+  "ms": "Tiket feri tidak boleh dikembalikan wang setelah disahkan, tetapi anda boleh meminta untuk menukar tarikh, tertakluk kepada kekosongan. Sila maklumkan kami sekurang-kurangnya 14 hari sebelum tarikh perjalanan. Lihat <a href=\"/terms\">terma</a> kami (dalam Bahasa Inggeris).",
+  "ar": "تذاكر العبّارة غير قابلة للاسترداد بعد تأكيدها، لكن يمكنك طلب تغيير التاريخ حسب التوفر. يرجى إبلاغنا قبل موعد رحلتك بـ14 يومًا على الأقل. راجع <a href=\"/terms\">الشروط</a> (باللغة الإنجليزية).",
+  "fr": "Les billets de ferry ne sont pas remboursables une fois confirmés, mais vous pouvez demander à changer de date, selon les disponibilités. Prévenez-nous au moins 14 jours avant votre voyage. Voir nos <a href=\"/terms\">conditions</a> (en anglais).",
+  "it": "I biglietti del traghetto non sono rimborsabili una volta confermati, ma puoi chiedere di cambiare data, in base alla disponibilità. Avvisaci almeno 14 giorni prima del viaggio. Vedi i nostri <a href=\"/terms\">termini</a> (in inglese)."
+ },
+ "Ferry tickets are non-refundable once the booking is confirmed, but you can ask to change the date, subject to availability. Tell us about any change at least 14 days before your travel date.": {
+  "ms": "Tiket feri tidak boleh dikembalikan wang setelah tempahan disahkan, tetapi anda boleh meminta untuk menukar tarikh, tertakluk kepada kekosongan. Maklumkan sebarang perubahan sekurang-kurangnya 14 hari sebelum tarikh perjalanan.",
+  "ar": "تذاكر العبّارة غير قابلة للاسترداد بعد تأكيد الحجز، لكن يمكنك طلب تغيير التاريخ حسب التوفر. أبلغنا بأي تغيير قبل موعد رحلتك بـ14 يومًا على الأقل.",
+  "fr": "Les billets de ferry ne sont pas remboursables une fois la réservation confirmée, mais vous pouvez demander à changer de date, selon les disponibilités. Prévenez-nous de tout changement au moins 14 jours avant votre voyage.",
+  "it": "I biglietti del traghetto non sono rimborsabili una volta confermata la prenotazione, ma puoi chiedere di cambiare data, in base alla disponibilità. Comunicaci ogni modifica almeno 14 giorni prima del viaggio."
+ },
+ "Ferry: Kuala Besut to Perhentian": {
+  "ms": "Feri: Kuala Besut ke Perhentian",
+  "ar": "العبّارة: من كوالا بسوت إلى برهنتيان",
+  "fr": "Ferry : de Kuala Besut à Perhentian",
+  "it": "Traghetto: da Kuala Besut a Perhentian"
+ },
+ "Ferry: Kuala Besut to Perhentian Island": {
+  "ms": "Feri: Kuala Besut ke Pulau Perhentian",
+  "ar": "العبّارة: من كوالا بسوت إلى جزيرة برهنتيان",
+  "fr": "Ferry : de Kuala Besut à l'île de Perhentian",
+  "it": "Traghetto: da Kuala Besut all'isola di Perhentian"
+ },
+ "Fireshow": {
+  "ms": "Pertunjukan Api",
+  "ar": "عرض النار",
+  "fr": "Spectacle de feu",
+  "it": "Spettacolo del fuoco"
+ },
+ "Fishing Trip": {
+  "ms": "Trip Memancing",
+  "ar": "رحلة صيد",
+  "fr": "Sortie pêche",
+  "it": "Battuta di pesca"
+ },
+ "Flight delayed? <a>WhatsApp us</a>.": {
+  "ms": "Penerbangan lewat? <a>WhatsApp kami</a>.",
+  "ar": "تأخرت رحلتك؟ <a>راسلنا عبر واتساب</a>.",
+  "fr": "Vol retardé ? <a>Écrivez-nous sur WhatsApp</a>.",
+  "it": "Volo in ritardo? <a>Scrivici su WhatsApp</a>."
+ },
+ "Flight number": {
+  "ms": "Nombor penerbangan",
+  "ar": "رقم الرحلة الجوية",
+  "fr": "Numéro de vol",
+  "it": "Numero del volo"
+ },
+ "Floating together": {
+  "ms": "Terapung bersama",
+  "ar": "نطفو معًا",
+  "fr": "Flotter ensemble",
+  "it": "Galleggiare insieme"
+ },
+ "Follow Us": {
+  "ms": "Ikuti Kami",
+  "ar": "تابعنا",
+  "fr": "Suivez-nous",
+  "it": "Seguici"
+ },
+ "For groups above 99 guests, please WhatsApp us.": {
+  "ms": "Untuk kumpulan melebihi 99 orang, sila WhatsApp kami.",
+  "ar": "للمجموعات التي تزيد على 99 شخصًا، يرجى مراسلتنا عبر واتساب.",
+  "fr": "Pour les groupes de plus de 99 personnes, écrivez-nous sur WhatsApp.",
+  "it": "Per gruppi di oltre 99 persone, scrivici su WhatsApp."
+ },
+ "For the season from 15 February to 15 October 2027, from one day before your trip.": {
+  "ms": "Untuk musim 15 Februari hingga 15 Oktober 2027, paling lewat sehari sebelum perjalanan anda.",
+  "ar": "لموسم من 15 فبراير إلى 15 أكتوبر 2027، حتى اليوم السابق لرحلتك.",
+  "fr": "Pour la saison du 15 février au 15 octobre 2027, jusqu'à la veille de votre voyage.",
+  "it": "Per la stagione dal 15 febbraio al 15 ottobre 2027, fino al giorno prima del viaggio."
+ },
+ "Free breakfast buffet": {
+  "ms": "Sarapan bufet percuma",
+  "ar": "بوفيه إفطار مجاني",
+  "fr": "Petit-déjeuner buffet offert",
+  "it": "Colazione a buffet inclusa"
+ },
+ "Free gift": {
+  "ms": "Hadiah percuma",
+  "ar": "هدية مجانية",
+  "fr": "Cadeau offert",
+  "it": "Omaggio"
+ },
+ "Free lunch": {
+  "ms": "Makan tengah hari percuma",
+  "ar": "غداء مجاني",
+  "fr": "Déjeuner offert",
+  "it": "Pranzo incluso"
+ },
+ "Friends in life jackets standing in clear shallow water": {
+  "ms": "Sahabat berjaket keselamatan berdiri di air cetek yang jernih",
+  "ar": "أصدقاء يرتدون سترات النجاة يقفون في مياه ضحلة صافية",
+  "fr": "Des amis en gilet de sauvetage debout dans une eau claire et peu profonde",
+  "it": "Amici con il giubbotto di salvataggio in acque basse e limpide"
+ },
+ "From": {
+  "ms": "Dari",
+  "ar": "من",
+  "fr": "De",
+  "it": "Da"
+ },
+ "From Kota Bharu Airport (KBR)": {
+  "ms": "Dari Lapangan Terbang Kota Bharu (KBR)",
+  "ar": "من مطار كوتا بارو (KBR)",
+  "fr": "Depuis l'aéroport de Kota Bharu (KBR)",
+  "it": "Dall'aeroporto di Kota Bharu (KBR)"
+ },
+ "From Kuala Terengganu Airport (TGG)": {
+  "ms": "Dari Lapangan Terbang Kuala Terengganu (TGG)",
+  "ar": "من مطار كوالا ترنغانو (TGG)",
+  "fr": "Depuis l'aéroport de Kuala Terengganu (TGG)",
+  "it": "Dall'aeroporto di Kuala Terengganu (TGG)"
+ },
+ "From Kuala Terengganu Airport (TGG) Cucimato offers private transfers only: RM200 for a car (1–4 people), RM275 for an 8-seater, RM325 for a 12-seater and RM375 for a 15-seater van, per vehicle, per way.": {
+  "ms": "Dari Lapangan Terbang Kuala Terengganu (TGG), Cucimato menawarkan transfer persendirian sahaja: RM200 untuk kereta (1–4 orang), RM275 untuk van 8 tempat duduk, RM325 untuk van 12 tempat duduk dan RM375 untuk van 15 tempat duduk, sebuah kenderaan, sehala.",
+  "ar": "من مطار كوالا ترنغانو (TGG) تقدّم Cucimato النقل الخاص فقط: 200 رنغيت للسيارة (1–4 أشخاص)، و275 رنغيت لفان 8 مقاعد، و325 رنغيت لفان 12 مقعدًا، و375 رنغيت لفان 15 مقعدًا، لكل مركبة وللاتجاه الواحد.",
+  "fr": "Depuis l'aéroport de Kuala Terengganu (TGG), Cucimato propose uniquement des transferts privés : 200 RM en voiture (1 à 4 personnes), 275 RM en van 8 places, 325 RM en van 12 places et 375 RM en van 15 places, par véhicule et par trajet.",
+  "it": "Dall'aeroporto di Kuala Terengganu (TGG) Cucimato offre solo transfer privati: 200 RM in auto (1–4 persone), 275 RM in van da 8 posti, 325 RM in van da 12 posti e 375 RM in van da 15 posti, a veicolo e a tratta."
+ },
+ "From the jetty": {
+  "ms": "Dari jeti",
+  "ar": "من الرصيف",
+  "fr": "Depuis la jetée",
+  "it": "Dal molo"
+ },
+ "Full name": {
+  "ms": "Nama penuh",
+  "ar": "الاسم الكامل",
+  "fr": "Nom complet",
+  "it": "Nome e cognome"
+ },
+ "Gallery": {
+  "ms": "Galeri",
+  "ar": "معرض الصور",
+  "fr": "Galerie",
+  "it": "Galleria"
+ },
+ "Gallery viewer": {
+  "ms": "Paparan galeri",
+  "ar": "عارض الصور",
+  "fr": "Visionneuse de la galerie",
+  "it": "Visualizzatore della galleria"
+ },
+ "Getting to Kuala Besut Jetty": {
+  "ms": "Cara ke Jeti Kuala Besut",
+  "ar": "الوصول إلى رصيف كوالا بسوت",
+  "fr": "Se rendre à la jetée de Kuala Besut",
+  "it": "Come arrivare al molo di Kuala Besut"
+ },
+ "Getting to the jetty and catching your boat to Perhentian Island · Updated December 2026": {
+  "ms": "Cara ke jeti dan menaiki bot ke Pulau Perhentian · Dikemas kini Disember 2026",
+  "ar": "الوصول إلى الرصيف واللحاق بقاربك إلى جزيرة برهنتيان · آخر تحديث ديسمبر 2026",
+  "fr": "Rejoindre la jetée et prendre votre bateau pour l'île de Perhentian · Mis à jour en décembre 2026",
+  "it": "Come arrivare al molo e prendere la barca per l'isola di Perhentian · Aggiornato a dicembre 2026"
+ },
+ "Green sea turtle resting on the sandy seabed": {
+  "ms": "Penyu agar berehat di dasar laut berpasir",
+  "ar": "سلحفاة بحرية خضراء تستريح على قاع البحر الرملي",
+  "fr": "Tortue verte se reposant sur le fond sablonneux",
+  "it": "Tartaruga verde che riposa sul fondale sabbioso"
+ },
+ "Group floating hand in hand in a circle in turquoise water": {
+  "ms": "Kumpulan terapung berpegangan tangan dalam bulatan di air biru",
+  "ar": "مجموعة تطفو متشابكة الأيدي في دائرة وسط مياه فيروزية",
+  "fr": "Groupe flottant main dans la main en cercle dans une eau turquoise",
+  "it": "Gruppo che galleggia mano nella mano in cerchio nell'acqua turchese"
+ },
+ "Group photo at Lata Air Berani, Perhentian Island": {
+  "ms": "Foto berkumpulan di Lata Air Berani, Pulau Perhentian",
+  "ar": "صورة جماعية في لاتا آير براني، جزيرة برهنتيان",
+  "fr": "Photo de groupe à Lata Air Berani, île de Perhentian",
+  "it": "Foto di gruppo a Lata Air Berani, isola di Perhentian"
+ },
+ "Group sitting on the beach watching the sunset": {
+  "ms": "Kumpulan duduk di pantai menikmati matahari terbenam",
+  "ar": "مجموعة تجلس على الشاطئ تشاهد الغروب",
+  "fr": "Groupe assis sur la plage regardant le coucher de soleil",
+  "it": "Gruppo seduto sulla spiaggia a guardare il tramonto"
+ },
+ "Guest in a straw hat at a viewpoint above the turquoise sea": {
+  "ms": "Tetamu bertopi jerami di tempat tinjauan di atas laut biru",
+  "ar": "ضيفة بقبعة من القش عند نقطة مطلة على البحر الفيروزي",
+  "fr": "Visiteuse au chapeau de paille sur un point de vue au-dessus de la mer turquoise",
+  "it": "Ospite con cappello di paglia su un belvedere sopra il mare turchese"
+ },
+ "Guests gathered at the jetty before the boat ride": {
+  "ms": "Tetamu berkumpul di jeti sebelum menaiki bot",
+  "ar": "ضيوف مجتمعون عند الرصيف قبل ركوب القارب",
+  "fr": "Voyageurs réunis sur la jetée avant la traversée",
+  "it": "Ospiti riuniti al molo prima della traversata"
+ },
+ "Guide · Snorkeling · Ferry": {
+  "ms": "Pemandu · Snorkeling · Feri",
+  "ar": "مرشد · غطس سطحي · عبّارة",
+  "fr": "Guide · Snorkeling · Ferry",
+  "it": "Guida · Snorkeling · Traghetto"
+ },
+ "Guide · {type} · Snorkeling · Sea transfer": {
+  "ms": "Pemandu · {type} · Snorkeling · Pengangkutan laut",
+  "ar": "مرشد · {type} · غطس سطحي · نقل بحري",
+  "fr": "Guide · {type} · Snorkeling · Transfert en bateau",
+  "it": "Guida · {type} · Snorkeling · Trasferimento in barca"
+ },
+ "Highlights": {
+  "ms": "Sorotan",
+  "ar": "أبرز العروض",
+  "fr": "À la une",
+  "it": "In evidenza"
+ },
+ "Home": {
+  "ms": "Utama",
+  "ar": "الرئيسية",
+  "fr": "Accueil",
+  "it": "Home"
+ },
+ "Honeymoon": {
+  "ms": "Bulan Madu",
+  "ar": "شهر العسل",
+  "fr": "Lune de miel",
+  "it": "Luna di miele"
+ },
+ "Hotel + Packages": {
+  "ms": "Hotel + Pakej",
+  "ar": "فنادق + باقات",
+  "fr": "Hôtels + forfaits",
+  "it": "Hotel + pacchetti"
+ },
+ "Hotel or address in {city}": {
+  "ms": "Hotel atau alamat di {city}",
+  "ar": "الفندق أو العنوان في {city}",
+  "fr": "Hôtel ou adresse à {city}",
+  "it": "Hotel o indirizzo a {city}"
+ },
+ "How do I get from Kota Bharu Airport to Kuala Besut Jetty?": {
+  "ms": "Bagaimana saya ke Jeti Kuala Besut dari Lapangan Terbang Kota Bharu?",
+  "ar": "كيف أصل من مطار كوتا بارو إلى رصيف كوالا بسوت؟",
+  "fr": "Comment aller de l'aéroport de Kota Bharu à la jetée de Kuala Besut ?",
+  "it": "Come arrivo al molo di Kuala Besut dall'aeroporto di Kota Bharu?"
+ },
+ "How do I get from Kota Bharu Airport to the jetty?": {
+  "ms": "Bagaimana saya ke jeti dari Lapangan Terbang Kota Bharu?",
+  "ar": "كيف أصل من مطار كوتا بارو إلى الرصيف؟",
+  "fr": "Comment aller de l'aéroport de Kota Bharu à la jetée ?",
+  "it": "Come arrivo al molo dall'aeroporto di Kota Bharu?"
+ },
+ "How do I get from Kuala Terengganu Airport to Kuala Besut Jetty?": {
+  "ms": "Bagaimana saya ke Jeti Kuala Besut dari Lapangan Terbang Kuala Terengganu?",
+  "ar": "كيف أصل من مطار كوالا ترنغانو إلى رصيف كوالا بسوت؟",
+  "fr": "Comment aller de l'aéroport de Kuala Terengganu à la jetée de Kuala Besut ?",
+  "it": "Come arrivo al molo di Kuala Besut dall'aeroporto di Kuala Terengganu?"
+ },
+ "How do I get from Kuala Terengganu Airport to the jetty?": {
+  "ms": "Bagaimana saya ke jeti dari Lapangan Terbang Kuala Terengganu?",
+  "ar": "كيف أصل من مطار كوالا ترنغانو إلى الرصيف؟",
+  "fr": "Comment aller de l'aéroport de Kuala Terengganu à la jetée ?",
+  "it": "Come arrivo al molo dall'aeroporto di Kuala Terengganu?"
+ },
+ "How much is the ferry from Kuala Besut to Perhentian Island?": {
+  "ms": "Berapakah harga feri dari Kuala Besut ke Pulau Perhentian?",
+  "ar": "كم سعر العبّارة من كوالا بسوت إلى جزيرة برهنتيان؟",
+  "fr": "Combien coûte le ferry de Kuala Besut à l'île de Perhentian ?",
+  "it": "Quanto costa il traghetto da Kuala Besut all'isola di Perhentian?"
+ },
+ "How to book your ferry ticket": {
+  "ms": "Cara menempah tiket feri",
+  "ar": "كيف تحجز تذكرة العبّارة",
+  "fr": "Comment réserver votre billet de ferry",
+  "it": "Come prenotare il biglietto del traghetto"
+ },
+ "How to get to Kuala Besut Jetty from KBR and TGG airports, and what to know before your boat to Perhentian Island.": {
+  "ms": "Cara ke Jeti Kuala Besut dari lapangan terbang KBR dan TGG, dan perkara yang perlu diketahui sebelum menaiki bot ke Pulau Perhentian.",
+  "ar": "كيفية الوصول إلى رصيف كوالا بسوت من مطاري KBR وTGG، وما يجب معرفته قبل قاربك إلى جزيرة برهنتيان.",
+  "fr": "Comment rejoindre la jetée de Kuala Besut depuis les aéroports KBR et TGG, et ce qu'il faut savoir avant votre bateau pour l'île de Perhentian.",
+  "it": "Come arrivare al molo di Kuala Besut dagli aeroporti KBR e TGG e cosa sapere prima della barca per l'isola di Perhentian."
+ },
+ "In Kuala Besut, 22300 Besut, Terengganu. It is where the speedboats to Perhentian Island leave from. Our counter is on Jalan Pasar Lama, Kampung Kuala Besut.": {
+  "ms": "Di Kuala Besut, 22300 Besut, Terengganu. Di sinilah bot laju ke Pulau Perhentian bertolak. Kaunter kami di Jalan Pasar Lama, Kampung Kuala Besut.",
+  "ar": "في كوالا بسوت، 22300 بسوت، ترنغانو. ومنه تنطلق القوارب السريعة إلى جزيرة برهنتيان. مكتبنا في Jalan Pasar Lama, Kampung Kuala Besut.",
+  "fr": "À Kuala Besut, 22300 Besut, Terengganu. C'est de là que partent les bateaux rapides pour l'île de Perhentian. Notre comptoir se trouve Jalan Pasar Lama, Kampung Kuala Besut.",
+  "it": "A Kuala Besut, 22300 Besut, Terengganu. Da qui partono i motoscafi per l'isola di Perhentian. Il nostro sportello è in Jalan Pasar Lama, Kampung Kuala Besut."
+ },
+ "In your invoice": {
+  "ms": "Dalam invois anda",
+  "ar": "في فاتورتك",
+  "fr": "Sur votre facture",
+  "it": "Nella fattura"
+ },
+ "Invoice and 50% deposit": {
+  "ms": "Invois dan deposit 50%",
+  "ar": "الفاتورة وعربون 50%",
+  "fr": "Facture et acompte de 50 %",
+  "it": "Fattura e acconto del 50%"
+ },
+ "Invoice on its way": {
+  "ms": "Invois sedang dihantar",
+  "ar": "الفاتورة في الطريق",
+  "fr": "Facture en route",
+  "it": "Fattura in arrivo"
+ },
+ "Island views": {
+  "ms": "Pemandangan pulau",
+  "ar": "إطلالات الجزيرة",
+  "fr": "Vues sur l'île",
+  "it": "Panorami dell'isola"
+ },
+ "Just now": {
+  "ms": "Baru sahaja",
+  "ar": "الآن",
+  "fr": "À l'instant",
+  "it": "Proprio ora"
+ },
+ "KBR Airport": {
+  "ms": "Lapangan Terbang KBR",
+  "ar": "مطار KBR",
+  "fr": "Aéroport KBR",
+  "it": "Aeroporto KBR"
+ },
+ "KBR Airport → Kuala Besut Jetty": {
+  "ms": "Lapangan Terbang KBR → Jeti Kuala Besut",
+  "ar": "مطار KBR ← رصيف كوالا بسوت",
+  "fr": "Aéroport KBR → jetée de Kuala Besut",
+  "it": "Aeroporto KBR → molo di Kuala Besut"
+ },
+ "Kindly <a>WhatsApp us</a> for snorkeling arrangement.": {
+  "ms": "Sila <a>WhatsApp kami</a> untuk urusan snorkeling.",
+  "ar": "يرجى <a>مراسلتنا عبر واتساب</a> لترتيب رحلة الغطس.",
+  "fr": "Merci de <a>nous écrire sur WhatsApp</a> pour organiser le snorkeling.",
+  "it": "Per organizzare lo snorkeling, <a>scrivici su WhatsApp</a>."
+ },
+ "Kota Bharu Airport (KBR)": {
+  "ms": "Lapangan Terbang Kota Bharu (KBR)",
+  "ar": "مطار كوتا بارو (KBR)",
+  "fr": "Aéroport de Kota Bharu (KBR)",
+  "it": "Aeroporto di Kota Bharu (KBR)"
+ },
+ "Kuala Besut Jetty": {
+  "ms": "Jeti Kuala Besut",
+  "ar": "رصيف كوالا بسوت",
+  "fr": "Jetée de Kuala Besut",
+  "it": "Molo di Kuala Besut"
+ },
+ "Kuala Besut Jetty (Jeti Kuala Besut) in Besut, Terengganu, is where the speedboats to Perhentian Island leave from. Cucimato is a local agent here, running since 2018: we sell ferry tickets, ferry + snorkeling trips and airport transfers to the jetty.": {
+  "ms": "Jeti Kuala Besut di Besut, Terengganu, ialah tempat bot laju ke Pulau Perhentian bertolak. Cucimato ialah ejen tempatan di sini sejak 2018: kami menjual tiket feri, trip feri + snorkeling dan transfer lapangan terbang ke jeti.",
+  "ar": "رصيف كوالا بسوت (Jeti Kuala Besut) في بسوت، ترنغانو، هو المكان الذي تنطلق منه القوارب السريعة إلى جزيرة برهنتيان. Cucimato وكيل محلي هنا منذ عام 2018: نبيع تذاكر العبّارة، ورحلات العبّارة مع الغطس السطحي، والنقل من المطار إلى الرصيف.",
+  "fr": "C'est de la jetée de Kuala Besut (Jeti Kuala Besut), à Besut (Terengganu), que partent les bateaux rapides pour l'île de Perhentian. Cucimato est une agence locale installée ici depuis 2018 : nous vendons des billets de ferry, des sorties ferry + snorkeling et des transferts de l'aéroport à la jetée.",
+  "it": "Dal molo di Kuala Besut (Jeti Kuala Besut), a Besut (Terengganu), partono i motoscafi per l'isola di Perhentian. Cucimato è un'agenzia locale qui dal 2018: vendiamo biglietti del traghetto, escursioni traghetto + snorkeling e transfer dall'aeroporto al molo."
+ },
+ "Kuala Besut Jetty (Jeti Kuala Besut), the boat jetty for Perhentian Island: how to get there from Kota Bharu (KBR) and Kuala Terengganu (TGG) airports, van times and prices, what to pay at the jetty and boat times.": {
+  "ms": "Jeti Kuala Besut, jeti bot ke Pulau Perhentian: cara ke sana dari lapangan terbang Kota Bharu (KBR) dan Kuala Terengganu (TGG), waktu dan harga van, bayaran di jeti dan waktu bot.",
+  "ar": "رصيف كوالا بسوت (Jeti Kuala Besut)، رصيف القوارب إلى جزيرة برهنتيان: كيفية الوصول إليه من مطاري كوتا بارو (KBR) وكوالا ترنغانو (TGG)، ومواعيد الفانات وأسعارها، وما تدفعه عند الرصيف، ومواعيد القوارب.",
+  "fr": "La jetée de Kuala Besut (Jeti Kuala Besut), point de départ des bateaux pour l'île de Perhentian : comment s'y rendre depuis les aéroports de Kota Bharu (KBR) et de Kuala Terengganu (TGG), horaires et prix des vans, ce qu'il faut payer à la jetée et horaires des bateaux.",
+  "it": "Il molo di Kuala Besut (Jeti Kuala Besut), da cui partono le barche per l'isola di Perhentian: come arrivarci dagli aeroporti di Kota Bharu (KBR) e Kuala Terengganu (TGG), orari e prezzi dei van, cosa pagare al molo e orari delle barche."
+ },
+ "Kuala Besut Jetty Guide: Getting There & Boats to Perhentian": {
+  "ms": "Panduan Jeti Kuala Besut: Cara ke Sana & Bot ke Perhentian",
+  "ar": "دليل رصيف كوالا بسوت: كيفية الوصول والقوارب إلى برهنتيان",
+  "fr": "Guide de la jetée de Kuala Besut : s'y rendre et bateaux pour Perhentian",
+  "it": "Guida al molo di Kuala Besut: come arrivare e barche per Perhentian"
+ },
+ "Kuala Besut Jetty Guide: Getting There & Boats to Perhentian | Cucimato": {
+  "ms": "Panduan Jeti Kuala Besut: Cara ke Sana & Bot ke Perhentian | Cucimato",
+  "ar": "دليل رصيف كوالا بسوت: كيفية الوصول والقوارب إلى برهنتيان | Cucimato",
+  "fr": "Guide de la jetée de Kuala Besut : s'y rendre et bateaux pour Perhentian | Cucimato",
+  "it": "Guida al molo di Kuala Besut: come arrivare e barche per Perhentian | Cucimato"
+ },
+ "Kuala Besut Jetty guide": {
+  "ms": "Panduan Jeti Kuala Besut",
+  "ar": "دليل رصيف كوالا بسوت",
+  "fr": "Guide de la jetée de Kuala Besut",
+  "it": "Guida al molo di Kuala Besut"
+ },
+ "Kuala Besut Jetty is in Kuala Besut, 22300 Besut, Terengganu, Malaysia. It is where the speedboats to Perhentian Island leave from. Cucimato's counter is on Jalan Pasar Lama, Kampung Kuala Besut, open 8:00 AM to 5:00 PM daily in season.": {
+  "ms": "Jeti Kuala Besut terletak di Kuala Besut, 22300 Besut, Terengganu, Malaysia. Di sinilah bot laju ke Pulau Perhentian bertolak. Kaunter Cucimato di Jalan Pasar Lama, Kampung Kuala Besut, dibuka 8:00 AM hingga 5:00 PM setiap hari semasa musim.",
+  "ar": "يقع رصيف كوالا بسوت في كوالا بسوت، 22300 بسوت، ترنغانو، ماليزيا. ومنه تنطلق القوارب السريعة إلى جزيرة برهنتيان. مكتب Cucimato في Jalan Pasar Lama, Kampung Kuala Besut، ويفتح يوميًا من 8:00 AM إلى 5:00 PM خلال الموسم.",
+  "fr": "La jetée de Kuala Besut se trouve à Kuala Besut, 22300 Besut, Terengganu, Malaisie. C'est de là que partent les bateaux rapides pour l'île de Perhentian. Le comptoir Cucimato se trouve Jalan Pasar Lama, Kampung Kuala Besut, ouvert tous les jours de 8:00 AM à 5:00 PM en saison.",
+  "it": "Il molo di Kuala Besut si trova a Kuala Besut, 22300 Besut, Terengganu, Malesia. Da qui partono i motoscafi per l'isola di Perhentian. Lo sportello Cucimato è in Jalan Pasar Lama, Kampung Kuala Besut, aperto tutti i giorni dalle 8:00 AM alle 5:00 PM durante la stagione."
+ },
+ "Kuala Besut Jetty → KBR Airport": {
+  "ms": "Jeti Kuala Besut → Lapangan Terbang KBR",
+  "ar": "رصيف كوالا بسوت ← مطار KBR",
+  "fr": "Jetée de Kuala Besut → aéroport KBR",
+  "it": "Molo di Kuala Besut → aeroporto KBR"
+ },
+ "Kuala Besut Jetty → Perhentian Island": {
+  "ms": "Jeti Kuala Besut → Pulau Perhentian",
+  "ar": "رصيف كوالا بسوت ← جزيرة برهنتيان",
+  "fr": "Jetée de Kuala Besut → île de Perhentian",
+  "it": "Molo di Kuala Besut → isola di Perhentian"
+ },
+ "Kuala Besut Jetty, Besut, Terengganu. Please arrive at least 20 minutes before your boat.": {
+  "ms": "Jeti Kuala Besut, Besut, Terengganu. Sila tiba sekurang-kurangnya 20 minit sebelum bot anda.",
+  "ar": "رصيف كوالا بسوت، بسوت، ترنغانو. يرجى الحضور قبل موعد قاربك بعشرين دقيقة على الأقل.",
+  "fr": "Jetée de Kuala Besut, Besut, Terengganu. Merci d'arriver au moins 20 minutes avant votre bateau.",
+  "it": "Molo di Kuala Besut, Besut, Terengganu. Arriva almeno 20 minuti prima della barca."
+ },
+ "Kuala Terengganu Airport (TGG)": {
+  "ms": "Lapangan Terbang Kuala Terengganu (TGG)",
+  "ar": "مطار كوالا ترنغانو (TGG)",
+  "fr": "Aéroport de Kuala Terengganu (TGG)",
+  "it": "Aeroporto di Kuala Terengganu (TGG)"
+ },
+ "Language": {
+  "ms": "Bahasa",
+  "ar": "اللغة",
+  "fr": "Langue",
+  "it": "Lingua"
+ },
+ "Lata Air Berani, Perhentian Island": {
+  "ms": "Lata Air Berani, Pulau Perhentian",
+  "ar": "لاتا آير براني، جزيرة برهنتيان",
+  "fr": "Lata Air Berani, île de Perhentian",
+  "it": "Lata Air Berani, isola di Perhentian"
+ },
+ "Leaves at": {
+  "ms": "Bertolak pada",
+  "ar": "يغادر في",
+  "fr": "Départs à",
+  "it": "Partenze alle"
+ },
+ "Leaves at 8am, 11am, 3pm · from the jetty at 9am, 1pm, 5pm": {
+  "ms": "Bertolak pada 8am, 11am, 3pm · dari jeti pada 9am, 1pm, 5pm",
+  "ar": "يغادر في 8am و11am و3pm · ومن الرصيف في 9am و1pm و5pm",
+  "fr": "Départs à 8am, 11am, 3pm · depuis la jetée à 9am, 1pm, 5pm",
+  "it": "Partenze alle 8am, 11am, 3pm · dal molo alle 9am, 1pm, 5pm"
+ },
+ "Local travel agent at Kuala Besut Jetty, Terengganu, since 2018. Speedboat ferry tickets between Kuala Besut Jetty and Perhentian Island, ferry + snorkeling trips to Perhentian, Rawa and Redang, and airport transfers from Kota Bharu (KBR) and Kuala Terengganu (TGG).": {
+  "ms": "Ejen pelancongan tempatan di Jeti Kuala Besut, Terengganu, sejak 2018. Tiket feri bot laju antara Jeti Kuala Besut dan Pulau Perhentian, trip feri + snorkeling ke Perhentian, Rawa dan Redang, serta transfer lapangan terbang dari Kota Bharu (KBR) dan Kuala Terengganu (TGG).",
+  "ar": "وكيل سفر محلي في رصيف كوالا بسوت، ترنغانو، منذ عام 2018. تذاكر القارب السريع بين رصيف كوالا بسوت وجزيرة برهنتيان، ورحلات العبّارة مع الغطس السطحي إلى برهنتيان وراوا وريدانغ، والنقل من مطاري كوتا بارو (KBR) وكوالا ترنغانو (TGG).",
+  "fr": "Agence de voyages locale à la jetée de Kuala Besut, Terengganu, depuis 2018. Billets de ferry en bateau rapide entre la jetée de Kuala Besut et l'île de Perhentian, sorties ferry + snorkeling à Perhentian, Rawa et Redang, et transferts depuis les aéroports de Kota Bharu (KBR) et de Kuala Terengganu (TGG).",
+  "it": "Agenzia di viaggi locale al molo di Kuala Besut, Terengganu, dal 2018. Biglietti del traghetto in motoscafo tra il molo di Kuala Besut e l'isola di Perhentian, escursioni traghetto + snorkeling a Perhentian, Rawa e Redang e transfer dagli aeroporti di Kota Bharu (KBR) e Kuala Terengganu (TGG)."
+ },
+ "Menu": {
+  "ms": "Menu",
+  "ar": "القائمة",
+  "fr": "Menu",
+  "it": "Menu"
+ },
+ "Minimum stay 2D1N": {
+  "ms": "Penginapan minimum 2H1M",
+  "ar": "الحد الأدنى للإقامة يومان وليلة",
+  "fr": "Séjour minimum 2J/1N",
+  "it": "Soggiorno minimo 2G/1N"
+ },
+ "More Info": {
+  "ms": "Maklumat Lanjut",
+  "ar": "مزيد من المعلومات",
+  "fr": "Plus d'infos",
+  "it": "Più info"
+ },
+ "More hotel packages": {
+  "ms": "Lagi pakej hotel",
+  "ar": "المزيد من باقات الفنادق",
+  "fr": "Plus de forfaits hôtel",
+  "it": "Altri pacchetti hotel"
+ },
+ "More snorkeling experiences": {
+  "ms": "Lagi pengalaman snorkeling",
+  "ar": "المزيد من تجارب الغطس",
+  "fr": "Plus d'expériences snorkeling",
+  "it": "Altre esperienze di snorkeling"
+ },
+ "Next month": {
+  "ms": "Bulan seterusnya",
+  "ar": "الشهر التالي",
+  "fr": "Mois suivant",
+  "it": "Mese successivo"
+ },
+ "Next photo": {
+  "ms": "Foto seterusnya",
+  "ar": "الصورة التالية",
+  "fr": "Photo suivante",
+  "it": "Foto successiva"
+ },
+ "No payment yet. We'll WhatsApp you once the room is confirmed.": {
+  "ms": "Tiada bayaran lagi. Kami akan WhatsApp anda sebaik sahaja bilik disahkan.",
+  "ar": "لا دفع الآن. سنراسلك عبر واتساب بمجرد تأكيد الغرفة.",
+  "fr": "Aucun paiement pour l'instant. Nous vous écrivons sur WhatsApp dès que la chambre est confirmée.",
+  "it": "Nessun pagamento per ora. Ti scriviamo su WhatsApp appena la camera è confermata."
+ },
+ "Not yet": {
+  "ms": "Belum lagi",
+  "ar": "ليس بعد",
+  "fr": "Pas encore",
+  "it": "Non ancora"
+ },
+ "Now select your return date": {
+  "ms": "Sekarang pilih tarikh balik",
+  "ar": "الآن اختر تاريخ العودة",
+  "fr": "Choisissez maintenant votre date de retour",
+  "it": "Ora scegli la data di ritorno"
+ },
+ "Number of adults": {
+  "ms": "Bilangan dewasa",
+  "ar": "عدد البالغين",
+  "fr": "Nombre d'adultes",
+  "it": "Numero di adulti"
+ },
+ "Number of children": {
+  "ms": "Bilangan kanak-kanak",
+  "ar": "عدد الأطفال",
+  "fr": "Nombre d'enfants",
+  "it": "Numero di bambini"
+ },
+ "Off season. We take bookings for {season} only.": {
+  "ms": "Luar musim. Kami terima tempahan untuk {season} sahaja.",
+  "ar": "خارج الموسم. نقبل الحجوزات للفترة {season} فقط.",
+  "fr": "Hors saison. Nous acceptons les réservations uniquement pour la période du {season}.",
+  "it": "Fuori stagione. Accettiamo prenotazioni solo per il periodo {season}."
+ },
+ "On a 2D1N stay the snorkeling is on your arrival day: take the 8:00 or 9:00 AM boat (8:00 AM for Redang).": {
+  "ms": "Untuk penginapan 2H1M, snorkeling pada hari ketibaan: naik bot 8:00 atau 9:00 AM (8:00 AM untuk Redang).",
+  "ar": "في إقامة يومين وليلة يكون الغطس في يوم وصولك: استقل قارب 8:00 أو 9:00 AM (8:00 AM لرحلة ريدانغ).",
+  "fr": "Pour un séjour 2J/1N, le snorkeling a lieu le jour de l'arrivée : prenez le bateau de 8:00 ou 9:00 AM (8:00 AM pour Redang).",
+  "it": "Con un soggiorno 2G/1N lo snorkeling è il giorno dell'arrivo: prendi la barca delle 8:00 o delle 9:00 AM (8:00 AM per Redang)."
+ },
+ "On request": {
+  "ms": "Atas permintaan",
+  "ar": "عند الطلب",
+  "fr": "Sur demande",
+  "it": "Su richiesta"
+ },
+ "One snorkeling trip per day, never on your last day.": {
+  "ms": "Satu trip snorkeling sehari, tidak pada hari terakhir anda.",
+  "ar": "رحلة غطس واحدة في اليوم، وليس في يومك الأخير أبدًا.",
+  "fr": "Une sortie snorkeling par jour, jamais le dernier jour.",
+  "it": "Un'escursione di snorkeling al giorno, mai l'ultimo giorno."
+ },
+ "One snorkeling trip per day.": {
+  "ms": "Satu trip snorkeling sehari.",
+  "ar": "رحلة غطس واحدة في اليوم.",
+  "fr": "Une sortie snorkeling par jour.",
+  "it": "Un'escursione di snorkeling al giorno."
+ },
+ "One-way": {
+  "ms": "Sehala",
+  "ar": "ذهاب فقط",
+  "fr": "Aller simple",
+  "it": "Solo andata"
+ },
+ "One-way ferry": {
+  "ms": "Feri sehala",
+  "ar": "عبّارة ذهاب فقط",
+  "fr": "Ferry aller simple",
+  "it": "Traghetto solo andata"
+ },
+ "One-way ferry ticket, Kuala Besut Jetty – Perhentian Island (adult)": {
+  "ms": "Tiket feri sehala, Jeti Kuala Besut – Pulau Perhentian (dewasa)",
+  "ar": "تذكرة عبّارة ذهاب فقط، رصيف كوالا بسوت – جزيرة برهنتيان (بالغ)",
+  "fr": "Billet de ferry aller simple, jetée de Kuala Besut – île de Perhentian (adulte)",
+  "it": "Biglietto del traghetto solo andata, molo di Kuala Besut – isola di Perhentian (adulto)"
+ },
+ "One-way ferry: {route}.": {
+  "ms": "Feri sehala: {route}.",
+  "ar": "عبّارة ذهاب فقط: {route}.",
+  "fr": "Ferry aller simple : {route}.",
+  "it": "Traghetto solo andata: {route}."
+ },
+ "One-way, to Kuala Besut": {
+  "ms": "Sehala, ke Kuala Besut",
+  "ar": "ذهاب فقط، إلى كوالا بسوت",
+  "fr": "Aller simple, vers Kuala Besut",
+  "it": "Solo andata, verso Kuala Besut"
+ },
+ "One-way, to the island": {
+  "ms": "Sehala, ke pulau",
+  "ar": "ذهاب فقط، إلى الجزيرة",
+  "fr": "Aller simple, vers l'île",
+  "it": "Solo andata, verso l'isola"
+ },
+ "One-way, {service}": {
+  "ms": "Sehala, {service}",
+  "ar": "ذهاب فقط، {service}",
+  "fr": "Aller simple, {service}",
+  "it": "Solo andata, {service}"
+ },
+ "Online payment isn't available right now. <a>Book on WhatsApp</a> instead.": {
+  "ms": "Pembayaran dalam talian tidak tersedia sekarang. <a>Tempah melalui WhatsApp</a>.",
+  "ar": "الدفع عبر الإنترنت غير متاح حاليًا. <a>احجز عبر واتساب</a> بدلًا من ذلك.",
+  "fr": "Le paiement en ligne n'est pas disponible pour le moment. <a>Réservez sur WhatsApp</a>.",
+  "it": "Il pagamento online non è disponibile al momento. <a>Prenota su WhatsApp</a>."
+ },
+ "Online payments add a {p}% transaction fee, shown before you pay.": {
+  "ms": "Bayaran dalam talian dikenakan caj transaksi {p}%, ditunjukkan sebelum anda membayar.",
+  "ar": "تُضاف رسوم معاملة بنسبة {p}% على المدفوعات عبر الإنترنت، وتظهر قبل الدفع.",
+  "fr": "Les paiements en ligne comprennent des frais de transaction de {p} %, affichés avant le paiement.",
+  "it": "Ai pagamenti online si aggiunge una commissione di transazione del {p}%, mostrata prima di pagare."
+ },
+ "Online payments have a 4% transaction fee, shown before you pay.": {
+  "ms": "Bayaran dalam talian dikenakan caj transaksi 4%, ditunjukkan sebelum anda membayar.",
+  "ar": "تُطبَّق رسوم معاملة بنسبة 4% على المدفوعات عبر الإنترنت، وتظهر قبل الدفع.",
+  "fr": "Les paiements en ligne comprennent des frais de transaction de 4 %, affichés avant le paiement.",
+  "it": "I pagamenti online prevedono una commissione di transazione del 4%, mostrata prima di pagare."
+ },
+ "Open <a href=\"/#book-ferry\">Book a ferry</a> and choose return or one-way.": {
+  "ms": "Buka <a href=\"/#book-ferry\">Tempah feri</a> dan pilih pergi-balik atau sehala.",
+  "ar": "افتح <a href=\"/#book-ferry\">احجز العبّارة</a> واختر ذهاب وعودة أو ذهاب فقط.",
+  "fr": "Ouvrez <a href=\"/#book-ferry\">Réserver un ferry</a> et choisissez aller-retour ou aller simple.",
+  "it": "Apri <a href=\"/#book-ferry\">Prenota il traghetto</a> e scegli andata e ritorno o solo andata."
+ },
+ "Opening secure payment…": {
+  "ms": "Membuka pembayaran selamat…",
+  "ar": "جارٍ فتح صفحة الدفع الآمن…",
+  "fr": "Ouverture du paiement sécurisé…",
+  "it": "Apertura del pagamento sicuro…"
+ },
+ "Or <a>WhatsApp us</a>.": {
+  "ms": "Atau <a>WhatsApp kami</a>.",
+  "ar": "أو <a>راسلنا عبر واتساب</a>.",
+  "fr": "Ou <a>écrivez-nous sur WhatsApp</a>.",
+  "it": "Oppure <a>scrivici su WhatsApp</a>."
+ },
+ "Our Service": {
+  "ms": "Servis Kami",
+  "ar": "خدماتنا",
+  "fr": "Nos services",
+  "it": "I nostri servizi"
+ },
+ "Our shared van is RM35 per adult and RM30 per child, per way (minimum 2 passengers), leaving the airport at 8:00 AM, 11:00 AM and 3:00 PM. A private car is RM130 per way.": {
+  "ms": "Van kongsi kami RM35 seorang dewasa dan RM30 seorang kanak-kanak, sehala (minimum 2 penumpang), bertolak dari lapangan terbang pada 8:00 AM, 11:00 AM dan 3:00 PM. Kereta persendirian RM130 sehala.",
+  "ar": "سعر الفان المشترك 35 رنغيت للبالغ و30 رنغيت للطفل، للاتجاه الواحد (حد أدنى راكبان)، ويغادر المطار في 8:00 AM و11:00 AM و3:00 PM. والسيارة الخاصة 130 رنغيت للاتجاه الواحد.",
+  "fr": "Notre navette partagée coûte 35 RM par adulte et 30 RM par enfant, par trajet (minimum 2 passagers), avec départs de l'aéroport à 8:00 AM, 11:00 AM et 3:00 PM. Une voiture privée coûte 130 RM par trajet.",
+  "it": "La nostra navetta condivisa costa 35 RM per adulto e 30 RM per bambino, a tratta (minimo 2 passeggeri), con partenze dall'aeroporto alle 8:00 AM, 11:00 AM e 3:00 PM. Un'auto privata costa 130 RM a tratta."
+ },
+ "Packages need at least 1 night on the island (2D1N). Please choose a later return date.": {
+  "ms": "Pakej memerlukan sekurang-kurangnya 1 malam di pulau (2H1M). Sila pilih tarikh balik yang lebih lewat.",
+  "ar": "تتطلب الباقات ليلة واحدة على الأقل في الجزيرة (يومان وليلة). يرجى اختيار تاريخ عودة لاحق.",
+  "fr": "Les forfaits exigent au moins 1 nuit sur l'île (2J/1N). Veuillez choisir une date de retour plus tardive.",
+  "it": "I pacchetti richiedono almeno 1 notte sull'isola (2G/1N). Scegli una data di ritorno successiva."
+ },
+ "Passengers": {
+  "ms": "Penumpang",
+  "ar": "الركاب",
+  "fr": "Passagers",
+  "it": "Passeggeri"
+ },
+ "Pay now": {
+  "ms": "Bayar sekarang",
+  "ar": "ادفع الآن",
+  "fr": "Payer",
+  "it": "Paga ora"
+ },
+ "Pay now · {price}": {
+  "ms": "Bayar sekarang · {price}",
+  "ar": "ادفع الآن · {price}",
+  "fr": "Payer · {price}",
+  "it": "Paga ora · {price}"
+ },
+ "Pay online by FPX, DuitNow QR, e-wallet or card.": {
+  "ms": "Bayar dalam talian melalui FPX, DuitNow QR, e-dompet atau kad.",
+  "ar": "ادفع عبر الإنترنت باستخدام FPX أو DuitNow QR أو المحفظة الإلكترونية أو البطاقة.",
+  "fr": "Payez en ligne par FPX, DuitNow QR, portefeuille électronique ou carte.",
+  "it": "Paga online con FPX, DuitNow QR, e-wallet o carta."
+ },
+ "Pay the 50% deposit": {
+  "ms": "Bayar deposit 50%",
+  "ar": "ادفع عربون 50%",
+  "fr": "Réglez l'acompte de 50 %",
+  "it": "Paga l'acconto del 50%"
+ },
+ "Pay the <b>marine park conservation fee</b> and the <b>jetty fee</b> at the jetty. They are not included in our tickets or packages.": {
+  "ms": "Bayar <b>yuran pemuliharaan taman laut</b> dan <b>yuran jeti</b> di jeti. Yuran ini tidak termasuk dalam tiket atau pakej kami.",
+  "ar": "ادفع <b>رسوم الحفاظ على المتنزه البحري</b> و<b>رسوم الرصيف</b> عند الرصيف. هذه الرسوم غير مشمولة في تذاكرنا أو باقاتنا.",
+  "fr": "Réglez la <b>taxe de conservation du parc marin</b> et la <b>taxe de jetée</b> sur place. Elles ne sont pas incluses dans nos billets ni nos forfaits.",
+  "it": "Paga la <b>tassa di conservazione del parco marino</b> e la <b>tassa del molo</b> sul posto. Non sono incluse nei nostri biglietti o pacchetti."
+ },
+ "Per car or van, per way, to or from Kuala Besut Jetty": {
+  "ms": "Sebuah kereta atau van, sehala, ke atau dari Jeti Kuala Besut",
+  "ar": "لكل سيارة أو فان، للاتجاه الواحد، من رصيف كوالا بسوت أو إليه",
+  "fr": "Par voiture ou van, par trajet, vers ou depuis la jetée de Kuala Besut",
+  "it": "A auto o van, a tratta, da o per il molo di Kuala Besut"
+ },
+ "Per way": {
+  "ms": "Sehala",
+  "ar": "للاتجاه الواحد",
+  "fr": "Par trajet",
+  "it": "A tratta"
+ },
+ "Perhentian Island": {
+  "ms": "Pulau Perhentian",
+  "ar": "جزيرة برهنتيان",
+  "fr": "Île de Perhentian",
+  "it": "Isola di Perhentian"
+ },
+ "Perhentian Island Ferry from Kuala Besut Jetty: 2027 Times & Prices": {
+  "ms": "Feri ke Pulau Perhentian dari Jeti Kuala Besut: Waktu & Harga 2027",
+  "ar": "العبّارة إلى جزيرة برهنتيان من رصيف كوالا بسوت: المواعيد والأسعار 2027",
+  "fr": "Ferry pour l'île de Perhentian depuis la jetée de Kuala Besut : horaires et tarifs 2027",
+  "it": "Traghetto per l'isola di Perhentian dal molo di Kuala Besut: orari e prezzi 2027"
+ },
+ "Perhentian Island Ferry from Kuala Besut Jetty: 2027 Times & Prices | Cucimato": {
+  "ms": "Feri ke Pulau Perhentian dari Jeti Kuala Besut: Waktu & Harga 2027 | Cucimato",
+  "ar": "العبّارة إلى جزيرة برهنتيان من رصيف كوالا بسوت: المواعيد والأسعار 2027 | Cucimato",
+  "fr": "Ferry pour l'île de Perhentian depuis la jetée de Kuala Besut : horaires et tarifs 2027 | Cucimato",
+  "it": "Traghetto per l'isola di Perhentian dal molo di Kuala Besut: orari e prezzi 2027 | Cucimato"
+ },
+ "Perhentian Island Snorkeling Trip": {
+  "ms": "Trip Snorkeling Pulau Perhentian",
+  "ar": "رحلة غطس سطحي في جزيرة برهنتيان",
+  "fr": "Sortie snorkeling à l'île de Perhentian",
+  "it": "Escursione di snorkeling all'isola di Perhentian"
+ },
+ "Perhentian Island ferry from Kuala Besut Jetty": {
+  "ms": "Feri Pulau Perhentian dari Jeti Kuala Besut",
+  "ar": "العبّارة إلى جزيرة برهنتيان من رصيف كوالا بسوت",
+  "fr": "Ferry pour l'île de Perhentian depuis la jetée de Kuala Besut",
+  "it": "Traghetto per l'isola di Perhentian dal molo di Kuala Besut"
+ },
+ "Perhentian Island from above": {
+  "ms": "Pulau Perhentian dari udara",
+  "ar": "جزيرة برهنتيان من الأعلى",
+  "fr": "L'île de Perhentian vue du ciel",
+  "it": "L'isola di Perhentian dall'alto"
+ },
+ "Perhentian Island from above with the words First 100 early birds, save 5% on Perhentian, promo code EARLYBIRD": {
+  "ms": "Pulau Perhentian dari udara dengan tulisan First 100 early birds, save 5% on Perhentian, kod promo EARLYBIRD",
+  "ar": "جزيرة برهنتيان من الأعلى مع عبارة First 100 early birds, save 5% on Perhentian، رمز الخصم EARLYBIRD",
+  "fr": "L'île de Perhentian vue du ciel avec les mots First 100 early birds, save 5% on Perhentian, code promo EARLYBIRD",
+  "it": "L'isola di Perhentian dall'alto con la scritta First 100 early birds, save 5% on Perhentian, codice promo EARLYBIRD"
+ },
+ "Perhentian Island | Ferry & Snorkeling Trips": {
+  "ms": "Pulau Perhentian | Feri & Trip Snorkeling",
+  "ar": "جزيرة برهنتيان | العبّارة ورحلات الغطس السطحي",
+  "fr": "Île de Perhentian | Ferry et sorties snorkeling",
+  "it": "Isola di Perhentian | Traghetto ed escursioni di snorkeling"
+ },
+ "Perhentian Island → Kuala Besut Jetty": {
+  "ms": "Pulau Perhentian → Jeti Kuala Besut",
+  "ar": "جزيرة برهنتيان ← رصيف كوالا بسوت",
+  "fr": "Île de Perhentian → jetée de Kuala Besut",
+  "it": "Isola di Perhentian → molo di Kuala Besut"
+ },
+ "Perhentian Islands": {
+  "ms": "Kepulauan Perhentian",
+  "ar": "جزر برهنتيان",
+  "fr": "Îles Perhentian",
+  "it": "Isole Perhentian"
+ },
+ "Pick your dates, then your boat to the island and your boat back.": {
+  "ms": "Pilih tarikh anda, kemudian bot ke pulau dan bot balik.",
+  "ar": "اختر تواريخك، ثم قارب الذهاب إلى الجزيرة وقارب العودة.",
+  "fr": "Choisissez vos dates, puis votre bateau vers l'île et votre bateau de retour.",
+  "it": "Scegli le date, poi la barca per l'isola e quella di ritorno."
+ },
+ "Pick-up": {
+  "ms": "Ambil",
+  "ar": "الانطلاق",
+  "fr": "Prise en charge",
+  "it": "Partenza"
+ },
+ "Pick-up Date": {
+  "ms": "Tarikh Ambil",
+  "ar": "تاريخ الانطلاق",
+  "fr": "Date de prise en charge",
+  "it": "Data di partenza"
+ },
+ "Pick-up Point": {
+  "ms": "Lokasi Ambil",
+  "ar": "نقطة الانطلاق",
+  "fr": "Lieu de prise en charge",
+  "it": "Punto di partenza"
+ },
+ "Pick-up Time": {
+  "ms": "Masa Ambil",
+  "ar": "وقت الانطلاق",
+  "fr": "Heure de prise en charge",
+  "it": "Orario di partenza"
+ },
+ "Pick-up at {place}": {
+  "ms": "Diambil di {place}",
+  "ar": "الانطلاق من {place}",
+  "fr": "Prise en charge à {place}",
+  "it": "Partenza da {place}"
+ },
+ "Pick-up time": {
+  "ms": "Masa ambil",
+  "ar": "وقت الانطلاق",
+  "fr": "Heure de prise en charge",
+  "it": "Orario di partenza"
+ },
+ "Please arrive 20 minutes before departure.": {
+  "ms": "Sila tiba 20 minit sebelum bertolak.",
+  "ar": "يرجى الحضور قبل المغادرة بعشرين دقيقة.",
+  "fr": "Merci d'arriver 20 minutes avant le départ.",
+  "it": "Si prega di arrivare 20 minuti prima della partenza."
+ },
+ "Please be at Kuala Besut Jetty at least <b>20 minutes</b> before your boat.": {
+  "ms": "Sila berada di Jeti Kuala Besut sekurang-kurangnya <b>20 minit</b> sebelum bot anda.",
+  "ar": "يرجى الحضور إلى رصيف كوالا بسوت قبل موعد قاربك بـ<b>20 دقيقة</b> على الأقل.",
+  "fr": "Merci d'être à la jetée de Kuala Besut au moins <b>20 minutes</b> avant votre bateau.",
+  "it": "Ti preghiamo di essere al molo di Kuala Besut almeno <b>20 minuti</b> prima della barca."
+ },
+ "Please book a flight that lands between {window}": {
+  "ms": "Sila tempah penerbangan yang mendarat antara {window}",
+  "ar": "يرجى حجز رحلة تهبط بين {window}",
+  "fr": "Merci de réserver un vol qui atterrit entre {window}",
+  "it": "Prenota un volo che atterri tra le {window}"
+ },
+ "Please choose a day for the {name}, or change your boat times.": {
+  "ms": "Sila pilih hari untuk {name}, atau tukar masa bot anda.",
+  "ar": "يرجى اختيار يوم لـ{name}، أو تغيير أوقات القارب.",
+  "fr": "Veuillez choisir un jour pour : {name}, ou modifier vos horaires de bateau.",
+  "it": "Scegli un giorno per: {name}, oppure cambia gli orari della barca."
+ },
+ "Please choose a day for the {name}.": {
+  "ms": "Sila pilih hari untuk {name}.",
+  "ar": "يرجى اختيار يوم لـ{name}.",
+  "fr": "Veuillez choisir un jour pour : {name}.",
+  "it": "Scegli un giorno per: {name}."
+ },
+ "Please choose your dates.": {
+  "ms": "Sila pilih tarikh anda.",
+  "ar": "يرجى اختيار تواريخك.",
+  "fr": "Veuillez choisir vos dates.",
+  "it": "Scegli le date."
+ },
+ "Please choose your depart time.": {
+  "ms": "Sila pilih masa pergi.",
+  "ar": "يرجى اختيار وقت الذهاب.",
+  "fr": "Veuillez choisir votre heure de départ.",
+  "it": "Scegli l'orario di partenza."
+ },
+ "Please choose your return time.": {
+  "ms": "Sila pilih masa balik.",
+  "ar": "يرجى اختيار وقت العودة.",
+  "fr": "Veuillez choisir votre heure de retour.",
+  "it": "Scegli l'orario di ritorno."
+ },
+ "Please enter a valid email for your invoice.": {
+  "ms": "Sila masukkan e-mel yang sah untuk invois anda.",
+  "ar": "يرجى إدخال بريد إلكتروني صحيح لإرسال الفاتورة.",
+  "fr": "Veuillez saisir une adresse e-mail valide pour votre facture.",
+  "it": "Inserisci un'email valida per la fattura."
+ },
+ "Please enter the number of adults.": {
+  "ms": "Sila masukkan bilangan dewasa.",
+  "ar": "يرجى إدخال عدد البالغين.",
+  "fr": "Veuillez indiquer le nombre d'adultes.",
+  "it": "Inserisci il numero di adulti."
+ },
+ "Please enter your WhatsApp number with the right country code.": {
+  "ms": "Sila masukkan nombor WhatsApp anda dengan kod negara yang betul.",
+  "ar": "يرجى إدخال رقم واتساب مع رمز الدولة الصحيح.",
+  "fr": "Veuillez saisir votre numéro WhatsApp avec le bon indicatif.",
+  "it": "Inserisci il numero WhatsApp con il prefisso corretto."
+ },
+ "Please enter your arrival flight number and airline.": {
+  "ms": "Sila masukkan nombor penerbangan ketibaan dan syarikat penerbangan anda.",
+  "ar": "يرجى إدخال رقم رحلة الوصول وشركة الطيران.",
+  "fr": "Veuillez indiquer le numéro et la compagnie de votre vol d'arrivée.",
+  "it": "Inserisci numero e compagnia del volo di arrivo."
+ },
+ "Please enter your departure flight number and airline.": {
+  "ms": "Sila masukkan nombor penerbangan berlepas dan syarikat penerbangan anda.",
+  "ar": "يرجى إدخال رقم رحلة المغادرة وشركة الطيران.",
+  "fr": "Veuillez indiquer le numéro et la compagnie de votre vol de départ.",
+  "it": "Inserisci numero e compagnia del volo di partenza."
+ },
+ "Please enter your full name.": {
+  "ms": "Sila masukkan nama penuh anda.",
+  "ar": "يرجى إدخال اسمك الكامل.",
+  "fr": "Veuillez indiquer votre nom complet.",
+  "it": "Inserisci nome e cognome."
+ },
+ "Please enter your hotel or address in {city}.": {
+  "ms": "Sila masukkan hotel atau alamat anda di {city}.",
+  "ar": "يرجى إدخال فندقك أو عنوانك في {city}.",
+  "fr": "Veuillez indiquer votre hôtel ou votre adresse à {city}.",
+  "it": "Inserisci il tuo hotel o indirizzo a {city}."
+ },
+ "Premium Stay": {
+  "ms": "Penginapan Premium",
+  "ar": "إقامة فاخرة",
+  "fr": "Séjour premium",
+  "it": "Soggiorno premium"
+ },
+ "Premium accommodation": {
+  "ms": "Penginapan premium",
+  "ar": "إقامة فاخرة",
+  "fr": "Hébergement premium",
+  "it": "Alloggio premium"
+ },
+ "Previous hotel packages": {
+  "ms": "Pakej hotel sebelumnya",
+  "ar": "باقات الفنادق السابقة",
+  "fr": "Forfaits hôtel précédents",
+  "it": "Pacchetti hotel precedenti"
+ },
+ "Previous month": {
+  "ms": "Bulan sebelumnya",
+  "ar": "الشهر السابق",
+  "fr": "Mois précédent",
+  "it": "Mese precedente"
+ },
+ "Previous photo": {
+  "ms": "Foto sebelumnya",
+  "ar": "الصورة السابقة",
+  "fr": "Photo précédente",
+  "it": "Foto precedente"
+ },
+ "Previous snorkeling experiences": {
+  "ms": "Pengalaman snorkeling sebelumnya",
+  "ar": "تجارب الغطس السابقة",
+  "fr": "Expériences snorkeling précédentes",
+  "it": "Esperienze di snorkeling precedenti"
+ },
+ "Price": {
+  "ms": "Harga",
+  "ar": "السعر",
+  "fr": "Prix",
+  "it": "Prezzo"
+ },
+ "Price on request": {
+  "ms": "Harga atas permintaan",
+  "ar": "السعر عند الطلب",
+  "fr": "Prix sur demande",
+  "it": "Prezzo su richiesta"
+ },
+ "Price per vehicle, per way.": {
+  "ms": "Harga sebuah kenderaan, sehala.",
+  "ar": "السعر لكل مركبة، للاتجاه الواحد.",
+  "fr": "Prix par véhicule et par trajet.",
+  "it": "Prezzo a veicolo, a tratta."
+ },
+ "Private": {
+  "ms": "Persendirian",
+  "ar": "خاص",
+  "fr": "Privé",
+  "it": "Privato"
+ },
+ "Private Trip": {
+  "ms": "Perjalanan Persendirian",
+  "ar": "رحلة خاصة",
+  "fr": "Trajet privé",
+  "it": "Viaggio privato"
+ },
+ "Private car or van": {
+  "ms": "Kereta atau van persendirian",
+  "ar": "سيارة أو فان خاص",
+  "fr": "Voiture ou van privé",
+  "it": "Auto o van privato"
+ },
+ "Private car or van only (no shared van), at the TGG prices in the table above.": {
+  "ms": "Kereta atau van persendirian sahaja (tiada van kongsi), pada harga TGG dalam jadual di atas.",
+  "ar": "سيارة أو فان خاص فقط (لا يوجد فان مشترك)، بأسعار TGG في الجدول أعلاه.",
+  "fr": "Voiture ou van privé uniquement (pas de navette partagée), aux prix TGG du tableau ci-dessus.",
+  "it": "Solo auto o van privato (nessuna navetta condivisa), ai prezzi TGG della tabella qui sopra."
+ },
+ "Private ferry on request, <a>WhatsApp us</a>.": {
+  "ms": "Feri persendirian atas permintaan, <a>WhatsApp kami</a>.",
+  "ar": "عبّارة خاصة عند الطلب، <a>راسلنا عبر واتساب</a>.",
+  "fr": "Ferry privé sur demande, <a>écrivez-nous sur WhatsApp</a>.",
+  "it": "Traghetto privato su richiesta, <a>scrivici su WhatsApp</a>."
+ },
+ "Private from {price} per vehicle, per way": {
+  "ms": "Persendirian dari {price} sebuah kenderaan, sehala",
+  "ar": "خاص ابتداءً من {price} للمركبة، للاتجاه الواحد",
+  "fr": "Privé à partir de {price} par véhicule et par trajet",
+  "it": "Privato da {price} a veicolo, a tratta"
+ },
+ "Private pick-ups at the airport are hourly from 7:00 AM to 4:00 PM, so your flight should land between 7 AM and 4 PM. Pick-ups at the jetty, after the boats arrive, are at 9:00 AM, 1:00 PM and 5:00 PM.": {
+  "ms": "Pengambilan persendirian di lapangan terbang setiap jam dari 7:00 AM hingga 4:00 PM, jadi penerbangan anda patut mendarat antara 7 AM dan 4 PM. Pengambilan di jeti, selepas bot tiba, pada 9:00 AM, 1:00 PM dan 5:00 PM.",
+  "ar": "يتم الاستقبال الخاص في المطار كل ساعة من 7:00 AM إلى 4:00 PM، لذا يجب أن تهبط رحلتك بين 7 AM و4 PM. أما الانطلاق من الرصيف بعد وصول القوارب فيكون في 9:00 AM و1:00 PM و5:00 PM.",
+  "fr": "Les prises en charge privées à l'aéroport ont lieu toutes les heures de 7:00 AM à 4:00 PM : votre vol doit donc atterrir entre 7 AM et 4 PM. À la jetée, après l'arrivée des bateaux, les départs sont à 9:00 AM, 1:00 PM et 5:00 PM.",
+  "it": "Le partenze private dall'aeroporto sono ogni ora dalle 7:00 AM alle 4:00 PM, quindi il volo dovrebbe atterrare tra le 7 AM e le 4 PM. Dal molo, dopo l'arrivo delle barche, le partenze sono alle 9:00 AM, 1:00 PM e 5:00 PM."
+ },
+ "Private transfer": {
+  "ms": "Transfer persendirian",
+  "ar": "نقل خاص",
+  "fr": "Transfert privé",
+  "it": "Transfer privato"
+ },
+ "Private trip: pick-up any hour from 7am to 4pm, or 9am, 1pm, 5pm from the jetty.": {
+  "ms": "Perjalanan persendirian: diambil pada bila-bila jam dari 7am hingga 4pm, atau 9am, 1pm, 5pm dari jeti.",
+  "ar": "الرحلة الخاصة: الانطلاق في أي ساعة من 7am حتى 4pm، أو في 9am و1pm و5pm من الرصيف.",
+  "fr": "Trajet privé : prise en charge à toute heure de 7am à 4pm, ou à 9am, 1pm, 5pm depuis la jetée.",
+  "it": "Viaggio privato: partenza a qualsiasi ora dalle 7am alle 4pm, oppure alle 9am, 1pm, 5pm dal molo."
+ },
+ "Promo code": {
+  "ms": "Kod promo",
+  "ar": "رمز الخصم",
+  "fr": "Code promo",
+  "it": "Codice promozionale"
+ },
+ "Promo {code}": {
+  "ms": "Promo {code}",
+  "ar": "الرمز {code}",
+  "fr": "Code {code}",
+  "it": "Codice {code}"
+ },
+ "Promo {code}: min. spend {min}": {
+  "ms": "Promo {code}: belanja min. {min}",
+  "ar": "الرمز {code}: الحد الأدنى للإنفاق {min}",
+  "fr": "Code {code} : dès {min} d'achat",
+  "it": "Codice {code}: spesa minima {min}"
+ },
+ "Questions": {
+  "ms": "Soalan Lazim",
+  "ar": "الأسئلة الشائعة",
+  "fr": "Questions fréquentes",
+  "it": "Domande frequenti"
+ },
+ "RM10 off": {
+  "ms": "Potongan RM10",
+  "ar": "خصم 10 رنغيت",
+  "fr": "10 RM de réduction",
+  "it": "10 RM di sconto"
+ },
+ "RM35 per adult, RM30 per child, per way. Minimum 2 passengers.": {
+  "ms": "RM35 seorang dewasa, RM30 seorang kanak-kanak, sehala. Minimum 2 penumpang.",
+  "ar": "35 رنغيت للبالغ و30 رنغيت للطفل، للاتجاه الواحد. الحد الأدنى راكبان.",
+  "fr": "35 RM par adulte, 30 RM par enfant, par trajet. Minimum 2 passagers.",
+  "it": "35 RM per adulto, 30 RM per bambino, a tratta. Minimo 2 passeggeri."
+ },
+ "Rawa Island": {
+  "ms": "Pulau Rawa",
+  "ar": "جزيرة راوا",
+  "fr": "Île de Rawa",
+  "it": "Isola di Rawa"
+ },
+ "Rawa Island Snorkeling Trip": {
+  "ms": "Trip Snorkeling Pulau Rawa",
+  "ar": "رحلة غطس سطحي في جزيرة راوا",
+  "fr": "Sortie snorkeling à l'île de Rawa",
+  "it": "Escursione di snorkeling all'isola di Rawa"
+ },
+ "Read all on Google →": {
+  "ms": "Baca semua di Google →",
+  "ar": "اقرأ جميع المراجعات على Google ←",
+  "fr": "Tous les avis sur Google →",
+  "it": "Leggi tutte su Google →"
+ },
+ "Ready to cross": {
+  "ms": "Bersedia menyeberang",
+  "ar": "جاهزون للعبور",
+  "fr": "Prêts pour la traversée",
+  "it": "Pronti alla traversata"
+ },
+ "Receipt after the deposit": {
+  "ms": "Resit selepas deposit",
+  "ar": "الإيصال بعد دفع العربون",
+  "fr": "Reçu après l'acompte",
+  "it": "Ricevuta dopo l'acconto"
+ },
+ "Redang & Lang Tengah Snorkeling Trip": {
+  "ms": "Trip Snorkeling Redang & Lang Tengah",
+  "ar": "رحلة غطس سطحي في ريدانغ ولانغ تنغاه",
+  "fr": "Sortie snorkeling à Redang et Lang Tengah",
+  "it": "Escursione di snorkeling a Redang e Lang Tengah"
+ },
+ "Redang Island": {
+  "ms": "Pulau Redang",
+  "ar": "جزيرة ريدانغ",
+  "fr": "Île de Redang",
+  "it": "Isola di Redang"
+ },
+ "Redang Island Snorkeling Trip": {
+  "ms": "Trip Snorkeling Pulau Redang",
+  "ar": "رحلة غطس سطحي في جزيرة ريدانغ",
+  "fr": "Sortie snorkeling à l'île de Redang",
+  "it": "Escursione di snorkeling all'isola di Redang"
+ },
+ "Remove": {
+  "ms": "Buang",
+  "ar": "إزالة",
+  "fr": "Retirer",
+  "it": "Rimuovi"
+ },
+ "Request received": {
+  "ms": "Permintaan diterima",
+  "ar": "تم استلام الطلب",
+  "fr": "Demande reçue",
+  "it": "Richiesta ricevuta"
+ },
+ "Resort": {
+  "ms": "Resort",
+  "ar": "منتجع",
+  "fr": "Resort",
+  "it": "Resort"
+ },
+ "Resort or hotel name": {
+  "ms": "Nama resort atau hotel",
+  "ar": "اسم المنتجع أو الفندق",
+  "fr": "Nom du resort ou de l'hôtel",
+  "it": "Nome del resort o dell'hotel"
+ },
+ "Resorts or hotels around Perhentian Island (book your own stay)": {
+  "ms": "Resort atau hotel di sekitar Pulau Perhentian (tempah penginapan sendiri)",
+  "ar": "منتجعات أو فنادق في جزيرة برهنتيان (احجز إقامتك بنفسك)",
+  "fr": "Resorts ou hôtels sur l'île de Perhentian (hébergement à réserver vous-même)",
+  "it": "Resort o hotel sull'isola di Perhentian (alloggio da prenotare a parte)"
+ },
+ "Return": {
+  "ms": "Pergi-balik",
+  "ar": "ذهاب وعودة",
+  "fr": "Aller-retour",
+  "it": "Andata e ritorno"
+ },
+ "Return Date": {
+  "ms": "Tarikh Balik",
+  "ar": "تاريخ العودة",
+  "fr": "Date de retour",
+  "it": "Data di ritorno"
+ },
+ "Return Time": {
+  "ms": "Masa Balik",
+  "ar": "وقت العودة",
+  "fr": "Heure de retour",
+  "it": "Orario di ritorno"
+ },
+ "Return ferry": {
+  "ms": "Feri pergi-balik",
+  "ar": "عبّارة ذهاب وعودة",
+  "fr": "Ferry aller-retour",
+  "it": "Traghetto andata e ritorno"
+ },
+ "Return ferry RM80 per adult, RM50 per child (1–9). See the <a href=\"/ferry-kuala-besut-perhentian\">Perhentian Island ferry guide</a> for prices and how to book.": {
+  "ms": "Feri pergi-balik RM80 seorang dewasa, RM50 seorang kanak-kanak (1–9). Lihat <a href=\"/ferry-kuala-besut-perhentian\">panduan feri Pulau Perhentian</a> untuk harga dan cara menempah.",
+  "ar": "عبّارة الذهاب والعودة 80 رنغيت للبالغ و50 رنغيت للطفل (1–9). راجع <a href=\"/ferry-kuala-besut-perhentian\">دليل العبّارة إلى جزيرة برهنتيان</a> لمعرفة الأسعار وطريقة الحجز.",
+  "fr": "Ferry aller-retour 80 RM par adulte, 50 RM par enfant (1 à 9 ans). Consultez le <a href=\"/ferry-kuala-besut-perhentian\">guide du ferry pour l'île de Perhentian</a> pour les prix et la réservation.",
+  "it": "Traghetto andata e ritorno 80 RM per adulto, 50 RM per bambino (1–9). Consulta la <a href=\"/ferry-kuala-besut-perhentian\">guida al traghetto per l'isola di Perhentian</a> per prezzi e prenotazione."
+ },
+ "Return ferry from Kuala Besut Jetty, with snorkeling trip.": {
+  "ms": "Feri pergi-balik dari Jeti Kuala Besut, dengan trip snorkeling.",
+  "ar": "عبّارة ذهاب وعودة من رصيف كوالا بسوت، مع رحلة غطس سطحي.",
+  "fr": "Ferry aller-retour depuis la jetée de Kuala Besut, avec sortie snorkeling.",
+  "it": "Traghetto andata e ritorno dal molo di Kuala Besut, con escursione di snorkeling."
+ },
+ "Return ferry ticket, Kuala Besut Jetty – Perhentian Island (adult)": {
+  "ms": "Tiket feri pergi-balik, Jeti Kuala Besut – Pulau Perhentian (dewasa)",
+  "ar": "تذكرة عبّارة ذهاب وعودة، رصيف كوالا بسوت – جزيرة برهنتيان (بالغ)",
+  "fr": "Billet de ferry aller-retour, jetée de Kuala Besut – île de Perhentian (adulte)",
+  "it": "Biglietto del traghetto andata e ritorno, molo di Kuala Besut – isola di Perhentian (adulto)"
+ },
+ "Return ferry transfer": {
+  "ms": "Feri pergi-balik",
+  "ar": "عبّارة ذهاب وعودة",
+  "fr": "Ferry aller-retour",
+  "it": "Traghetto andata e ritorno"
+ },
+ "Return ferry: Kuala Besut Jetty ⇄ Perhentian Island.": {
+  "ms": "Feri pergi-balik: Jeti Kuala Besut ⇄ Pulau Perhentian.",
+  "ar": "عبّارة ذهاب وعودة: رصيف كوالا بسوت ⇄ جزيرة برهنتيان.",
+  "fr": "Ferry aller-retour : jetée de Kuala Besut ⇄ île de Perhentian.",
+  "it": "Traghetto andata e ritorno: molo di Kuala Besut ⇄ isola di Perhentian."
+ },
+ "Return pick-up": {
+  "ms": "Ambil semasa balik",
+  "ar": "الانطلاق في العودة",
+  "fr": "Prise en charge au retour",
+  "it": "Partenza al ritorno"
+ },
+ "Return pick-up time": {
+  "ms": "Masa ambil semasa balik",
+  "ar": "وقت الانطلاق في العودة",
+  "fr": "Heure de prise en charge au retour",
+  "it": "Orario di partenza al ritorno"
+ },
+ "Return time": {
+  "ms": "Masa balik",
+  "ar": "وقت العودة",
+  "fr": "Heure de retour",
+  "it": "Orario di ritorno"
+ },
+ "Return trip": {
+  "ms": "Pergi-balik",
+  "ar": "ذهاب وعودة",
+  "fr": "Aller-retour",
+  "it": "Andata e ritorno"
+ },
+ "Return trip · Adult RM80 · Child RM50 · Departures 8am–5pm, changes confirmed on WhatsApp": {
+  "ms": "Pergi-balik · Dewasa RM80 · Kanak-kanak RM50 · Bertolak 8am–5pm, perubahan disahkan di WhatsApp",
+  "ar": "ذهاب وعودة · بالغ RM80 · طفل RM50 · المغادرة 8am–5pm، وتأكيد التغييرات عبر واتساب",
+  "fr": "Aller-retour · Adulte RM80 · Enfant RM50 · Départs 8am–5pm, modifications confirmées sur WhatsApp",
+  "it": "Andata e ritorno · Adulto RM80 · Bambino RM50 · Partenze 8am–5pm, modifiche confermate su WhatsApp"
+ },
+ "Return@back": {
+  "ms": "Balik",
+  "ar": "العودة",
+  "fr": "Retour",
+  "it": "Ritorno"
+ },
+ "Rooms are confirmed with the resort before any payment.": {
+  "ms": "Bilik disahkan dengan pihak resort sebelum sebarang bayaran.",
+  "ar": "يتم تأكيد الغرف مع المنتجع قبل أي دفع.",
+  "fr": "Les chambres sont confirmées avec le resort avant tout paiement.",
+  "it": "Le camere vengono confermate con il resort prima di qualsiasi pagamento."
+ },
+ "Season: {season}.": {
+  "ms": "Musim: {season}.",
+  "ar": "الموسم: {season}.",
+  "fr": "Saison : {season}.",
+  "it": "Stagione: {season}."
+ },
+ "Seaview": {
+  "ms": "Pemandangan Laut",
+  "ar": "إطلالة على البحر",
+  "fr": "Vue mer",
+  "it": "Vista mare"
+ },
+ "Seaview accommodation": {
+  "ms": "Penginapan pemandangan laut",
+  "ar": "إقامة بإطلالة على البحر",
+  "fr": "Hébergement avec vue mer",
+  "it": "Alloggio vista mare"
+ },
+ "Secure payment by HitPay: FPX online banking, DuitNow QR, e-wallet or card. A {p}% transaction fee applies to every online payment. Your confirmation and e-ticket are emailed after payment. By paying you agree to our <a>booking terms</a>.": {
+  "ms": "Pembayaran selamat melalui HitPay: perbankan dalam talian FPX, DuitNow QR, e-dompet atau kad. Caj transaksi {p}% dikenakan untuk setiap bayaran dalam talian. Pengesahan dan e-tiket anda dihantar melalui e-mel selepas bayaran. Dengan membayar, anda bersetuju dengan <a>terma tempahan</a> kami (dalam Bahasa Inggeris).",
+  "ar": "دفع آمن عبر HitPay: الخدمات المصرفية عبر الإنترنت FPX، أو DuitNow QR، أو المحفظة الإلكترونية، أو البطاقة. تُطبَّق رسوم معاملة بنسبة {p}% على كل دفعة عبر الإنترنت. يُرسل التأكيد والتذكرة الإلكترونية إلى بريدك بعد الدفع. بالدفع، فإنك توافق على <a>شروط الحجز</a> (باللغة الإنجليزية).",
+  "fr": "Paiement sécurisé par HitPay : virement en ligne FPX, DuitNow QR, portefeuille électronique ou carte. Des frais de transaction de {p} % s'appliquent à chaque paiement en ligne. Votre confirmation et votre billet électronique sont envoyés par e-mail après le paiement. En payant, vous acceptez nos <a>conditions de réservation</a> (en anglais).",
+  "it": "Pagamento sicuro con HitPay: home banking FPX, DuitNow QR, e-wallet o carta. A ogni pagamento online si applica una commissione di transazione del {p}%. Conferma e biglietto elettronico ti arrivano via email dopo il pagamento. Pagando accetti i nostri <a>termini di prenotazione</a> (in inglese)."
+ },
+ "Select a trip": {
+  "ms": "Pilih trip",
+  "ar": "اختر رحلة",
+  "fr": "Choisir une sortie",
+  "it": "Scegli un'escursione"
+ },
+ "Select activities": {
+  "ms": "Pilih aktiviti",
+  "ar": "اختر الأنشطة",
+  "fr": "Choisir des activités",
+  "it": "Scegli le attività"
+ },
+ "Select date": {
+  "ms": "Pilih tarikh",
+  "ar": "اختر التاريخ",
+  "fr": "Choisir la date",
+  "it": "Scegli la data"
+ },
+ "Select dates": {
+  "ms": "Pilih tarikh",
+  "ar": "اختر التواريخ",
+  "fr": "Choisir les dates",
+  "it": "Scegli le date"
+ },
+ "Select depart time": {
+  "ms": "Pilih masa pergi",
+  "ar": "اختر وقت الذهاب",
+  "fr": "Choisir l'heure de départ",
+  "it": "Scegli l'orario di partenza"
+ },
+ "Select return date": {
+  "ms": "Pilih tarikh balik",
+  "ar": "اختر تاريخ العودة",
+  "fr": "Choisir la date de retour",
+  "it": "Scegli la data di ritorno"
+ },
+ "Select return time": {
+  "ms": "Pilih masa balik",
+  "ar": "اختر وقت العودة",
+  "fr": "Choisir l'heure de retour",
+  "it": "Scegli l'orario di ritorno"
+ },
+ "Select time": {
+  "ms": "Pilih masa",
+  "ar": "اختر الوقت",
+  "fr": "Choisir l'heure",
+  "it": "Scegli l'orario"
+ },
+ "Select type": {
+  "ms": "Pilih jenis",
+  "ar": "اختر النوع",
+  "fr": "Choisir le type",
+  "it": "Scegli il tipo"
+ },
+ "Select your depart date": {
+  "ms": "Pilih tarikh pergi",
+  "ar": "اختر تاريخ الذهاب",
+  "fr": "Choisissez votre date de départ",
+  "it": "Scegli la data di partenza"
+ },
+ "Select your pick-up date": {
+  "ms": "Pilih tarikh ambil",
+  "ar": "اختر تاريخ الانطلاق",
+  "fr": "Choisissez votre date de prise en charge",
+  "it": "Scegli la data di partenza"
+ },
+ "Sending…": {
+  "ms": "Menghantar…",
+  "ar": "جارٍ الإرسال…",
+  "fr": "Envoi…",
+  "it": "Invio in corso…"
+ },
+ "Sent by email and WhatsApp": {
+  "ms": "Dihantar melalui e-mel dan WhatsApp",
+  "ar": "تُرسل عبر البريد الإلكتروني وواتساب",
+  "fr": "Envoyée par e-mail et WhatsApp",
+  "it": "Inviata via email e WhatsApp"
+ },
+ "Shared": {
+  "ms": "Kongsi",
+  "ar": "مشترك",
+  "fr": "Partagé",
+  "it": "Condiviso"
+ },
+ "Shared Trip": {
+  "ms": "Perjalanan Kongsi",
+  "ar": "رحلة مشتركة",
+  "fr": "Trajet partagé",
+  "it": "Viaggio condiviso"
+ },
+ "Shared airport transfer": {
+  "ms": "Transfer lapangan terbang kongsi",
+  "ar": "نقل مشترك من المطار",
+  "fr": "Transfert aéroport partagé",
+  "it": "Transfer aeroportuale condiviso"
+ },
+ "Shared trip times, about 1 hour on the road. Min. 2 passengers.": {
+  "ms": "Waktu perjalanan kongsi, kira-kira 1 jam di jalan raya. Min. 2 penumpang.",
+  "ar": "مواعيد الرحلات المشتركة، نحو ساعة على الطريق. حد أدنى راكبان.",
+  "fr": "Horaires des trajets partagés, environ 1 heure de route. Min. 2 passagers.",
+  "it": "Orari dei viaggi condivisi, circa 1 ora di strada. Min. 2 passeggeri."
+ },
+ "Shared van": {
+  "ms": "Van kongsi",
+  "ar": "فان مشترك",
+  "fr": "Navette partagée",
+  "it": "Navetta condivisa"
+ },
+ "Shared van from {place}": {
+  "ms": "Van kongsi dari {place}",
+  "ar": "فان مشترك من {place}",
+  "fr": "Navette partagée depuis {place}",
+  "it": "Navetta condivisa da {place}"
+ },
+ "Shared van leaves at 8am, 11am and 3pm · min. 2 passengers": {
+  "ms": "Van kongsi bertolak pada 8am, 11am dan 3pm · min. 2 penumpang",
+  "ar": "يغادر الفان المشترك في 8am و11am و3pm · حد أدنى راكبان",
+  "fr": "Navette partagée à 8am, 11am et 3pm · min. 2 passagers",
+  "it": "La navetta condivisa parte alle 8am, 11am e 3pm · min. 2 passeggeri"
+ },
+ "Shared van leaves the jetty at 9am, 1pm and 5pm · min. 2 passengers": {
+  "ms": "Van kongsi bertolak dari jeti pada 9am, 1pm dan 5pm · min. 2 penumpang",
+  "ar": "يغادر الفان المشترك الرصيف في 9am و1pm و5pm · حد أدنى راكبان",
+  "fr": "Navette partagée depuis la jetée à 9am, 1pm et 5pm · min. 2 passagers",
+  "it": "La navetta condivisa parte dal molo alle 9am, 1pm e 5pm · min. 2 passeggeri"
+ },
+ "Shared van, Kota Bharu Airport (KBR) – Kuala Besut Jetty, per way (adult)": {
+  "ms": "Van kongsi, Lapangan Terbang Kota Bharu (KBR) – Jeti Kuala Besut, sehala (dewasa)",
+  "ar": "فان مشترك، مطار كوتا بارو (KBR) – رصيف كوالا بسوت، للاتجاه الواحد (بالغ)",
+  "fr": "Navette partagée, aéroport de Kota Bharu (KBR) – jetée de Kuala Besut, par trajet (adulte)",
+  "it": "Navetta condivisa, aeroporto di Kota Bharu (KBR) – molo di Kuala Besut, a tratta (adulto)"
+ },
+ "Shared · Adult {adult} · Child {child} per way": {
+  "ms": "Kongsi · Dewasa {adult} · Kanak-kanak {child} sehala",
+  "ar": "مشترك · بالغ {adult} · طفل {child} للاتجاه الواحد",
+  "fr": "Partagé · Adulte {adult} · Enfant {child} par trajet",
+  "it": "Condiviso · Adulto {adult} · Bambino {child} a tratta"
+ },
+ "Shared: min. 2 passengers": {
+  "ms": "Kongsi: min. 2 penumpang",
+  "ar": "مشترك: حد أدنى راكبان",
+  "fr": "Partagé : min. 2 passagers",
+  "it": "Condiviso: min. 2 passeggeri"
+ },
+ "Show slide 1": {
+  "ms": "Tunjuk slaid 1",
+  "ar": "اعرض الشريحة 1",
+  "fr": "Afficher la diapositive 1",
+  "it": "Mostra la slide 1"
+ },
+ "Show slide 2": {
+  "ms": "Tunjuk slaid 2",
+  "ar": "اعرض الشريحة 2",
+  "fr": "Afficher la diapositive 2",
+  "it": "Mostra la slide 2"
+ },
+ "Show slide 3": {
+  "ms": "Tunjuk slaid 3",
+  "ar": "اعرض الشريحة 3",
+  "fr": "Afficher la diapositive 3",
+  "it": "Mostra la slide 3"
+ },
+ "Skip": {
+  "ms": "Langkau",
+  "ar": "تخطٍّ",
+  "fr": "Passer",
+  "it": "Salta"
+ },
+ "Snorkel deals over Perhentian's turquoise sea: snorkelers floating in clear water, coral reefs and the island beach, RM10 off with code SNORKEL10, minimum spend RM130": {
+  "ms": "Tawaran snorkel di laut biru Perhentian: penyelam snorkel terapung di air jernih, terumbu karang dan pantai pulau, potongan RM10 dengan kod SNORKEL10, belanja minimum RM130",
+  "ar": "عروض الغطس فوق بحر برهنتيان الفيروزي: غطاسون يطفون في مياه صافية، وشعاب مرجانية وشاطئ الجزيرة، خصم 10 رنغيت بالرمز SNORKEL10، بحد أدنى للإنفاق 130 رنغيت",
+  "fr": "Offres snorkeling sur la mer turquoise de Perhentian : nageurs flottant dans une eau claire, récifs coralliens et plage de l'île, 10 RM de réduction avec le code SNORKEL10, dès 130 RM d'achat",
+  "it": "Offerte snorkeling nel mare turchese di Perhentian: persone che galleggiano in acque limpide, barriere coralline e la spiaggia dell'isola, 10 RM di sconto con il codice SNORKEL10, spesa minima 130 RM"
+ },
+ "Snorkel deals: RM10 off ferry and snorkeling trips with code SNORKEL10, minimum spend RM130. See ferry and snorkeling packages": {
+  "ms": "Tawaran snorkel: potongan RM10 untuk feri dan trip snorkeling dengan kod SNORKEL10, belanja minimum RM130. Lihat pakej feri dan snorkeling",
+  "ar": "عروض الغطس السطحي: خصم 10 رنغيت على العبّارة ورحلات الغطس بالرمز SNORKEL10، بحد أدنى للإنفاق 130 رنغيت. شاهد باقات العبّارة والغطس",
+  "fr": "Offres snorkeling : 10 RM de réduction sur le ferry et les sorties snorkeling avec le code SNORKEL10, dès 130 RM d'achat. Voir les forfaits ferry + snorkeling",
+  "it": "Offerte snorkeling: 10 RM di sconto su traghetto ed escursioni di snorkeling con il codice SNORKEL10, spesa minima 130 RM. Vedi i pacchetti traghetto + snorkeling"
+ },
+ "Snorkelers floating in clear water next to a boat": {
+  "ms": "Penyelam snorkel terapung di air jernih di sebelah bot",
+  "ar": "غطاسون يطفون في مياه صافية بجانب قارب",
+  "fr": "Des nageurs flottent dans une eau claire près d'un bateau",
+  "it": "Persone che fanno snorkeling in acque limpide accanto a una barca"
+ },
+ "Snorkeling": {
+  "ms": "Snorkeling",
+  "ar": "غطس سطحي",
+  "fr": "Snorkeling",
+  "it": "Snorkeling"
+ },
+ "Snorkeling Equipment Provided": {
+  "ms": "Peralatan snorkeling disediakan",
+  "ar": "معدات الغطس متوفرة",
+  "fr": "Équipement de snorkeling fourni",
+  "it": "Attrezzatura da snorkeling inclusa"
+ },
+ "Snorkeling Experiences": {
+  "ms": "Pengalaman Snorkeling",
+  "ar": "تجارب الغطس السطحي",
+  "fr": "Expériences snorkeling",
+  "it": "Esperienze di snorkeling"
+ },
+ "Snorkeling Guide": {
+  "ms": "Pemandu snorkeling",
+  "ar": "مرشد غطس",
+  "fr": "Guide de snorkeling",
+  "it": "Guida di snorkeling"
+ },
+ "Snorkeling Perhentian Island trip": {
+  "ms": "Trip snorkeling Pulau Perhentian",
+  "ar": "رحلة غطس سطحي في جزيرة برهنتيان",
+  "fr": "Sortie snorkeling à l'île de Perhentian",
+  "it": "Escursione di snorkeling all'isola di Perhentian"
+ },
+ "Snorkeling Trips": {
+  "ms": "Trip Snorkeling",
+  "ar": "رحلات الغطس السطحي",
+  "fr": "Sorties snorkeling",
+  "it": "Escursioni di snorkeling"
+ },
+ "Snorkeling can't be on your last day. Please choose another day for the {name}.": {
+  "ms": "Snorkeling tidak boleh pada hari terakhir anda. Sila pilih hari lain untuk {name}.",
+  "ar": "لا يمكن أن يكون الغطس في يومك الأخير. يرجى اختيار يوم آخر لـ{name}.",
+  "fr": "Le snorkeling ne peut pas avoir lieu le dernier jour. Veuillez choisir un autre jour pour : {name}.",
+  "it": "Lo snorkeling non può essere l'ultimo giorno. Scegli un altro giorno per: {name}."
+ },
+ "Snorkeling day": {
+  "ms": "Hari snorkeling",
+  "ar": "يوم الغطس",
+  "fr": "Jour du snorkeling",
+  "it": "Giorno dello snorkeling"
+ },
+ "Snorkeling day out": {
+  "ms": "Hari keluar snorkeling",
+  "ar": "يوم للغطس السطحي",
+  "fr": "Journée snorkeling",
+  "it": "Giornata di snorkeling"
+ },
+ "Snorkeling on day 1 needs the {times} boat.": {
+  "ms": "Snorkeling pada hari pertama perlu naik bot {times}.",
+  "ar": "الغطس في اليوم الأول يتطلب قارب الساعة {times}.",
+  "fr": "Pour le snorkeling le jour 1, il faut prendre le bateau de {times}.",
+  "it": "Per lo snorkeling il giorno 1 serve la barca delle {times}."
+ },
+ "Snorkeling starts at <b>{time}</b>. 2D1N: on your arrival day ({times} boat). 3D2N or longer: any day except your last day, and you can add another island.": {
+  "ms": "Snorkeling bermula pada <b>{time}</b>. 2H1M: pada hari ketibaan (bot {times}). 3H2M atau lebih: mana-mana hari kecuali hari terakhir, dan anda boleh tambah pulau lain.",
+  "ar": "يبدأ الغطس في الساعة <b>{time}</b>. يومان وليلة: في يوم وصولك (قارب الساعة {times}). 3 أيام وليلتان أو أكثر: أي يوم ما عدا يومك الأخير، ويمكنك إضافة جزيرة أخرى.",
+  "fr": "Le snorkeling commence à <b>{time}</b>. 2J/1N : le jour de votre arrivée (bateau de {times}). 3J/2N ou plus : n'importe quel jour sauf le dernier, et vous pouvez ajouter une autre île.",
+  "it": "Lo snorkeling inizia alle <b>{time}</b>. 2G/1N: il giorno dell'arrivo (barca delle {times}). 3G/2N o più: qualsiasi giorno tranne l'ultimo, e puoi aggiungere un'altra isola."
+ },
+ "Snorkeling starts at {time}.": {
+  "ms": "Snorkeling bermula pada {time}.",
+  "ar": "يبدأ الغطس السطحي في الساعة {time}.",
+  "fr": "Le snorkeling commence à {time}.",
+  "it": "Lo snorkeling inizia alle {time}."
+ },
+ "Special request or private boat?": {
+  "ms": "Permintaan khas atau bot persendirian?",
+  "ar": "طلب خاص أو قارب خاص؟",
+  "fr": "Demande spéciale ou bateau privé ?",
+  "it": "Richiesta speciale o barca privata?"
+ },
+ "Special request?": {
+  "ms": "Permintaan khas?",
+  "ar": "طلب خاص؟",
+  "fr": "Demande spéciale ?",
+  "it": "Richiesta speciale?"
+ },
+ "Speedboat ferry from Kuala Besut Jetty to Perhentian Island (Pulau Perhentian): 2027 boat times, ticket prices (return RM80 adult, RM50 child), what is not included and how to book your ferry ticket online.": {
+  "ms": "Feri bot laju dari Jeti Kuala Besut ke Pulau Perhentian: waktu bot 2027, harga tiket (pergi-balik RM80 dewasa, RM50 kanak-kanak), apa yang tidak termasuk dan cara menempah tiket feri dalam talian.",
+  "ar": "القارب السريع من رصيف كوالا بسوت إلى جزيرة برهنتيان (Pulau Perhentian): مواعيد 2027، وأسعار التذاكر (ذهاب وعودة 80 رنغيت للبالغ و50 رنغيت للطفل)، وما لا يشمله السعر، وكيفية حجز تذكرتك عبر الإنترنت.",
+  "fr": "Ferry en bateau rapide de la jetée de Kuala Besut à l'île de Perhentian (Pulau Perhentian) : horaires 2027, prix des billets (aller-retour 80 RM adulte, 50 RM enfant), ce qui n'est pas inclus et comment réserver votre billet en ligne.",
+  "it": "Traghetto in motoscafo dal molo di Kuala Besut all'isola di Perhentian (Pulau Perhentian): orari 2027, prezzi dei biglietti (andata e ritorno 80 RM adulto, 50 RM bambino), cosa non è incluso e come prenotare il biglietto online."
+ },
+ "Speedboats to Perhentian Island (Pulau Perhentian) leave from Kuala Besut Jetty in Terengganu. Cucimato is a local agent at the jetty, running since 2018. You can book a return or one-way ferry ticket online, pay by FPX, DuitNow QR, e-wallet or card, and get your e-ticket by email.": {
+  "ms": "Bot laju ke Pulau Perhentian bertolak dari Jeti Kuala Besut di Terengganu. Cucimato ialah ejen tempatan di jeti ini sejak 2018. Anda boleh menempah tiket feri pergi-balik atau sehala dalam talian, membayar melalui FPX, DuitNow QR, e-dompet atau kad, dan menerima e-tiket melalui e-mel.",
+  "ar": "تنطلق القوارب السريعة إلى جزيرة برهنتيان (Pulau Perhentian) من رصيف كوالا بسوت في ترنغانو. Cucimato وكيل محلي عند الرصيف منذ عام 2018. يمكنك حجز تذكرة ذهاب وعودة أو ذهاب فقط عبر الإنترنت، والدفع عبر FPX أو DuitNow QR أو المحفظة الإلكترونية أو البطاقة، واستلام تذكرتك الإلكترونية بالبريد الإلكتروني.",
+  "fr": "Les bateaux rapides pour l'île de Perhentian (Pulau Perhentian) partent de la jetée de Kuala Besut, dans l'État de Terengganu. Cucimato est une agence locale installée à la jetée depuis 2018. Vous pouvez réserver un billet aller-retour ou aller simple en ligne, payer par FPX, DuitNow QR, portefeuille électronique ou carte, et recevoir votre billet électronique par e-mail.",
+  "it": "I motoscafi per l'isola di Perhentian (Pulau Perhentian) partono dal molo di Kuala Besut, nello stato di Terengganu. Cucimato è un'agenzia locale al molo dal 2018. Puoi prenotare online un biglietto di andata e ritorno o di sola andata, pagare con FPX, DuitNow QR, e-wallet o carta e ricevere il biglietto elettronico via email."
+ },
+ "Speedboats to Perhentian Island leave Kuala Besut Jetty every hour from 8:00 AM to 5:00 PM. Boats back to Kuala Besut leave Perhentian Island at 8:00 AM, 12:00 PM and 4:00 PM. Times can change with the weather and sea conditions.": {
+  "ms": "Bot laju ke Pulau Perhentian bertolak dari Jeti Kuala Besut setiap jam dari 8:00 AM hingga 5:00 PM. Bot balik ke Kuala Besut bertolak dari Pulau Perhentian pada 8:00 AM, 12:00 PM dan 4:00 PM. Waktu boleh berubah mengikut cuaca dan keadaan laut.",
+  "ar": "تغادر القوارب السريعة إلى جزيرة برهنتيان رصيفَ كوالا بسوت كل ساعة من 8:00 AM إلى 5:00 PM. وتغادر قوارب العودة إلى كوالا بسوت جزيرةَ برهنتيان في 8:00 AM و12:00 PM و4:00 PM. قد تتغير المواعيد حسب الطقس وحالة البحر.",
+  "fr": "Les bateaux rapides pour l'île de Perhentian quittent la jetée de Kuala Besut toutes les heures de 8:00 AM à 5:00 PM. Les bateaux de retour vers Kuala Besut quittent l'île de Perhentian à 8:00 AM, 12:00 PM et 4:00 PM. Les horaires peuvent changer selon la météo et l'état de la mer.",
+  "it": "I motoscafi per l'isola di Perhentian lasciano il molo di Kuala Besut ogni ora dalle 8:00 AM alle 5:00 PM. Le barche di ritorno a Kuala Besut lasciano l'isola di Perhentian alle 8:00 AM, 12:00 PM e 4:00 PM. Gli orari possono cambiare con il meteo e le condizioni del mare."
+ },
+ "Starts": {
+  "ms": "Bermula",
+  "ar": "البداية",
+  "fr": "Début",
+  "it": "Inizio"
+ },
+ "Stay & Explore <span>in Perhentian Island</span>": {
+  "ms": "Menginap & Meneroka <span>di Pulau Perhentian</span>",
+  "ar": "أقم واستكشف <span>في جزيرة برهنتيان</span>",
+  "fr": "Séjournez et explorez <span>sur l'île de Perhentian</span>",
+  "it": "Soggiorna ed esplora <span>sull'isola di Perhentian</span>"
+ },
+ "Stay tuned": {
+  "ms": "Nantikan",
+  "ar": "ترقّبوا",
+  "fr": "Bientôt disponible",
+  "it": "Restate sintonizzati"
+ },
+ "Subject to weather and traffic conditions.": {
+  "ms": "Tertakluk kepada cuaca dan keadaan lalu lintas.",
+  "ar": "تخضع لظروف الطقس وحركة المرور.",
+  "fr": "Sous réserve des conditions météo et de circulation.",
+  "it": "Soggetto alle condizioni meteo e del traffico."
+ },
+ "Sunset Spot": {
+  "ms": "Lokasi Matahari Terbenam",
+  "ar": "مكان الغروب",
+  "fr": "Coucher de soleil",
+  "it": "Tramonto"
+ },
+ "Sunset with the crew": {
+  "ms": "Matahari terbenam bersama krew",
+  "ar": "الغروب مع الطاقم",
+  "fr": "Coucher de soleil avec l'équipe",
+  "it": "Tramonto con l'equipaggio"
+ },
+ "Swap direction (one-way only)": {
+  "ms": "Tukar arah (sehala sahaja)",
+  "ar": "عكس الاتجاه (للذهاب فقط)",
+  "fr": "Inverser le sens (aller simple uniquement)",
+  "it": "Inverti la direzione (solo andata)"
+ },
+ "Swap pick-up and drop-off": {
+  "ms": "Tukar lokasi ambil dan hantar",
+  "ar": "تبديل نقطتي الانطلاق والوصول",
+  "fr": "Inverser prise en charge et dépose",
+  "it": "Inverti partenza e arrivo"
+ },
+ "Swimming with turtles": {
+  "ms": "Berenang bersama penyu",
+  "ar": "السباحة مع السلاحف",
+  "fr": "Nager avec les tortues",
+  "it": "Nuotare con le tartarughe"
+ },
+ "TGG Airport": {
+  "ms": "Lapangan Terbang TGG",
+  "ar": "مطار TGG",
+  "fr": "Aéroport TGG",
+  "it": "Aeroporto TGG"
+ },
+ "Terms & Policies": {
+  "ms": "Terma & Polisi",
+  "ar": "الشروط والسياسات",
+  "fr": "Conditions et politiques",
+  "it": "Termini e condizioni"
+ },
+ "The last scheduled boat from Kuala Besut Jetty is at 5:00 PM. Boats back leave Perhentian Island at 8:00 AM, 12:00 PM and 4:00 PM.": {
+  "ms": "Bot terakhir mengikut jadual dari Jeti Kuala Besut ialah pada 5:00 PM. Bot balik bertolak dari Pulau Perhentian pada 8:00 AM, 12:00 PM dan 4:00 PM.",
+  "ar": "آخر قارب مجدول من رصيف كوالا بسوت في الساعة 5:00 PM. وتغادر قوارب العودة جزيرة برهنتيان في 8:00 AM و12:00 PM و4:00 PM.",
+  "fr": "Le dernier bateau prévu quitte la jetée de Kuala Besut à 5:00 PM. Les bateaux de retour quittent l'île de Perhentian à 8:00 AM, 12:00 PM et 4:00 PM.",
+  "it": "L'ultima barca in programma lascia il molo di Kuala Besut alle 5:00 PM. Le barche di ritorno lasciano l'isola di Perhentian alle 8:00 AM, 12:00 PM e 4:00 PM."
+ },
+ "The marine park conservation fee and the jetty fee are paid at Kuala Besut Jetty. They are not included in Cucimato ferry tickets or packages.": {
+  "ms": "Yuran pemuliharaan taman laut dan yuran jeti dibayar di Jeti Kuala Besut. Yuran ini tidak termasuk dalam tiket feri atau pakej Cucimato.",
+  "ar": "تُدفع رسوم الحفاظ على المتنزه البحري ورسوم الرصيف في رصيف كوالا بسوت. وهي غير مشمولة في تذاكر العبّارة أو باقات Cucimato.",
+  "fr": "La taxe de conservation du parc marin et la taxe de jetée se paient à la jetée de Kuala Besut. Elles ne sont pas incluses dans les billets de ferry ni les forfaits Cucimato.",
+  "it": "La tassa di conservazione del parco marino e la tassa del molo si pagano al molo di Kuala Besut. Non sono incluse nei biglietti del traghetto né nei pacchetti Cucimato."
+ },
+ "The marine park conservation fee and the jetty fee. They are not included in our tickets or packages.": {
+  "ms": "Yuran pemuliharaan taman laut dan yuran jeti. Yuran ini tidak termasuk dalam tiket atau pakej kami.",
+  "ar": "رسوم الحفاظ على المتنزه البحري ورسوم الرصيف. هذه الرسوم غير مشمولة في تذاكرنا أو باقاتنا.",
+  "fr": "La taxe de conservation du parc marin et la taxe de jetée. Elles ne sont pas incluses dans nos billets ni nos forfaits.",
+  "it": "La tassa di conservazione del parco marino e la tassa del molo. Non sono incluse nei nostri biglietti o pacchetti."
+ },
+ "The promo code {code} needs a minimum spend of {min}. Add guests or trips, or remove the code.": {
+  "ms": "Kod promo {code} memerlukan belanja minimum {min}. Tambah tetamu atau trip, atau buang kod itu.",
+  "ar": "يتطلب رمز الخصم {code} حدًا أدنى للإنفاق قدره {min}. أضف ضيوفًا أو رحلات، أو أزل الرمز.",
+  "fr": "Le code promo {code} nécessite un achat minimum de {min}. Ajoutez des voyageurs ou des sorties, ou retirez le code.",
+  "it": "Il codice promozionale {code} richiede una spesa minima di {min}. Aggiungi ospiti o escursioni, oppure rimuovi il codice."
+ },
+ "The speedboats leave from Kuala Besut Jetty in Besut, Terengganu. Please be at the jetty at least 20 minutes before your boat.": {
+  "ms": "Bot laju bertolak dari Jeti Kuala Besut di Besut, Terengganu. Sila berada di jeti sekurang-kurangnya 20 minit sebelum bot anda.",
+  "ar": "تنطلق القوارب السريعة من رصيف كوالا بسوت في بسوت، ترنغانو. يرجى الحضور إلى الرصيف قبل موعد قاربك بعشرين دقيقة على الأقل.",
+  "fr": "Les bateaux rapides partent de la jetée de Kuala Besut, à Besut (Terengganu). Merci d'être à la jetée au moins 20 minutes avant votre bateau.",
+  "it": "I motoscafi partono dal molo di Kuala Besut, a Besut (Terengganu). Ti preghiamo di essere al molo almeno 20 minuti prima della barca."
+ },
+ "The {name} can't be on day {n}: {why}.": {
+  "ms": "{name} tidak boleh pada hari {n}: {why}.",
+  "ar": "لا يمكن أن يكون {name} في اليوم {n}: {why}.",
+  "fr": "{name} : impossible le jour {n} ({why}).",
+  "it": "{name}: non è possibile il giorno {n} ({why})."
+ },
+ "This promo code isn't valid.": {
+  "ms": "Kod promo ini tidak sah.",
+  "ar": "رمز الخصم هذا غير صالح.",
+  "fr": "Ce code promo n'est pas valide.",
+  "it": "Questo codice promozionale non è valido."
+ },
+ "This trip, per adult": {
+  "ms": "Trip ini, seorang dewasa",
+  "ar": "هذه الرحلة، للبالغ",
+  "fr": "Cette sortie, par adulte",
+  "it": "Questa escursione, a persona adulta"
+ },
+ "Ticket": {
+  "ms": "Tiket",
+  "ar": "التذكرة",
+  "fr": "Billet",
+  "it": "Biglietto"
+ },
+ "Ticket prices 2027": {
+  "ms": "Harga tiket 2027",
+  "ar": "أسعار التذاكر 2027",
+  "fr": "Prix des billets 2027",
+  "it": "Prezzi dei biglietti 2027"
+ },
+ "Time": {
+  "ms": "Masa",
+  "ar": "الوقت",
+  "fr": "Heure",
+  "it": "Orario"
+ },
+ "Times follow our ferry schedule. If anything changes, we'll WhatsApp you.": {
+  "ms": "Masa mengikut jadual feri kami. Jika ada perubahan, kami akan WhatsApp anda.",
+  "ar": "تتبع الأوقات جدول العبّارة لدينا. إذا تغيّر أي شيء، سنراسلك عبر واتساب.",
+  "fr": "Les horaires suivent notre planning de ferry. En cas de changement, nous vous écrivons sur WhatsApp.",
+  "it": "Gli orari seguono il nostro calendario dei traghetti. Se qualcosa cambia, ti scriviamo su WhatsApp."
+ },
+ "To": {
+  "ms": "Ke",
+  "ar": "إلى",
+  "fr": "À",
+  "it": "A"
+ },
+ "To the jetty": {
+  "ms": "Ke jeti",
+  "ar": "إلى الرصيف",
+  "fr": "Vers la jetée",
+  "it": "Verso il molo"
+ },
+ "Total to pay": {
+  "ms": "Jumlah perlu dibayar",
+  "ar": "المبلغ المطلوب دفعه",
+  "fr": "Total à payer",
+  "it": "Totale da pagare"
+ },
+ "Transaction fee ({p}%)": {
+  "ms": "Caj transaksi ({p}%)",
+  "ar": "رسوم المعاملة ({p}%)",
+  "fr": "Frais de transaction ({p} %)",
+  "it": "Commissione di transazione ({p}%)"
+ },
+ "Transfer Type": {
+  "ms": "Jenis Transfer",
+  "ar": "نوع النقل",
+  "fr": "Type de transfert",
+  "it": "Tipo di transfer"
+ },
+ "Transfer type": {
+  "ms": "Jenis transfer",
+  "ar": "نوع النقل",
+  "fr": "Type de transfert",
+  "it": "Tipo di transfer"
+ },
+ "Travel Guides": {
+  "ms": "Panduan Perjalanan",
+  "ar": "أدلة السفر",
+  "fr": "Guides de voyage",
+  "it": "Guide di viaggio"
+ },
+ "Trip": {
+  "ms": "Perjalanan",
+  "ar": "الرحلة",
+  "fr": "Trajet",
+  "it": "Viaggio"
+ },
+ "Trip type": {
+  "ms": "Jenis perjalanan",
+  "ar": "نوع الرحلة",
+  "fr": "Type de trajet",
+  "it": "Tipo di viaggio"
+ },
+ "Trusted by thousands.": {
+  "ms": "Dipercayai ribuan pelanggan.",
+  "ar": "يثق بنا الآلاف.",
+  "fr": "Des milliers de voyageurs nous font confiance.",
+  "it": "Scelti da migliaia di viaggiatori."
+ },
+ "Two friends taking a happy selfie on a white-sand beach on Perhentian Island, with the words The Island of Perhentian": {
+  "ms": "Dua sahabat berswafoto dengan gembira di pantai pasir putih Pulau Perhentian, dengan tulisan The Island of Perhentian",
+  "ar": "صديقان يلتقطان صورة سيلفي سعيدة على شاطئ رملي أبيض في جزيرة برهنتيان، مع عبارة The Island of Perhentian",
+  "fr": "Deux amis prennent un selfie joyeux sur une plage de sable blanc de l'île de Perhentian, avec les mots The Island of Perhentian",
+  "it": "Due amici scattano un selfie felice su una spiaggia di sabbia bianca dell'isola di Perhentian, con la scritta The Island of Perhentian"
+ },
+ "Usually within 24 hours": {
+  "ms": "Biasanya dalam 24 jam",
+  "ar": "عادةً خلال 24 ساعة",
+  "fr": "Généralement sous 24 heures",
+  "it": "Di solito entro 24 ore"
+ },
+ "Vehicle": {
+  "ms": "Kenderaan",
+  "ar": "المركبة",
+  "fr": "Véhicule",
+  "it": "Veicolo"
+ },
+ "View on Instagram": {
+  "ms": "Lihat di Instagram",
+  "ar": "شاهد على إنستغرام",
+  "fr": "Voir sur Instagram",
+  "it": "Guarda su Instagram"
+ },
+ "We couldn't check the promo code. Please try again.": {
+  "ms": "Kami tidak dapat menyemak kod promo. Sila cuba lagi.",
+  "ar": "تعذّر التحقق من رمز الخصم. يرجى المحاولة مرة أخرى.",
+  "fr": "Impossible de vérifier le code promo. Veuillez réessayer.",
+  "it": "Non è stato possibile verificare il codice promozionale. Riprova."
+ },
+ "We couldn't send your booking. Please check your connection, or <a>WhatsApp us</a>.": {
+  "ms": "Kami tidak dapat menghantar tempahan anda. Sila semak sambungan anda, atau <a>WhatsApp kami</a>.",
+  "ar": "تعذّر إرسال حجزك. يرجى التحقق من اتصالك، أو <a>مراسلتنا عبر واتساب</a>.",
+  "fr": "Impossible d'envoyer votre réservation. Vérifiez votre connexion ou <a>écrivez-nous sur WhatsApp</a>.",
+  "it": "Non è stato possibile inviare la prenotazione. Controlla la connessione oppure <a>scrivici su WhatsApp</a>."
+ },
+ "We couldn't send your request. Please check your connection, or <a>WhatsApp us</a>.": {
+  "ms": "Kami tidak dapat menghantar permintaan anda. Sila semak sambungan anda, atau <a>WhatsApp kami</a>.",
+  "ar": "تعذّر إرسال طلبك. يرجى التحقق من اتصالك، أو <a>مراسلتنا عبر واتساب</a>.",
+  "fr": "Impossible d'envoyer votre demande. Vérifiez votre connexion ou <a>écrivez-nous sur WhatsApp</a>.",
+  "it": "Non è stato possibile inviare la richiesta. Controlla la connessione oppure <a>scrivici su WhatsApp</a>."
+ },
+ "We couldn't start the payment.": {
+  "ms": "Kami tidak dapat memulakan pembayaran.",
+  "ar": "تعذّر بدء عملية الدفع.",
+  "fr": "Impossible de lancer le paiement.",
+  "it": "Non è stato possibile avviare il pagamento."
+ },
+ "We pick you up at your hotel or address in {city}": {
+  "ms": "Kami ambil anda di hotel atau alamat anda di {city}",
+  "ar": "نستقبلك من فندقك أو عنوانك في {city}",
+  "fr": "Nous venons vous chercher à votre hôtel ou adresse à {city}",
+  "it": "Ti prendiamo al tuo hotel o indirizzo a {city}"
+ },
+ "We run shared vans from Kota Bharu Airport (KBR) and private cars and vans from Kota Bharu (KBR) and Kuala Terengganu (TGG) airports. Read our <a href=\"/kuala-besut-jetty\">Kuala Besut Jetty guide</a> for times and prices.": {
+  "ms": "Kami menyediakan van kongsi dari Lapangan Terbang Kota Bharu (KBR) serta kereta dan van persendirian dari lapangan terbang Kota Bharu (KBR) dan Kuala Terengganu (TGG). Baca <a href=\"/kuala-besut-jetty\">panduan Jeti Kuala Besut</a> kami untuk waktu dan harga.",
+  "ar": "نوفّر فانات مشتركة من مطار كوتا بارو (KBR)، وسيارات وفانات خاصة من مطاري كوتا بارو (KBR) وكوالا ترنغانو (TGG). اقرأ <a href=\"/kuala-besut-jetty\">دليل رصيف كوالا بسوت</a> لمعرفة المواعيد والأسعار.",
+  "fr": "Nous proposons des navettes partagées depuis l'aéroport de Kota Bharu (KBR) et des voitures et vans privés depuis les aéroports de Kota Bharu (KBR) et de Kuala Terengganu (TGG). Consultez notre <a href=\"/kuala-besut-jetty\">guide de la jetée de Kuala Besut</a> pour les horaires et les prix.",
+  "it": "Offriamo navette condivise dall'aeroporto di Kota Bharu (KBR) e auto e van privati dagli aeroporti di Kota Bharu (KBR) e Kuala Terengganu (TGG). Leggi la nostra <a href=\"/kuala-besut-jetty\">guida al molo di Kuala Besut</a> per orari e prezzi."
+ },
+ "We take bookings for the season from <b>15 February to 15 October 2027</b>, from one day before your trip.": {
+  "ms": "Kami menerima tempahan untuk musim <b>15 Februari hingga 15 Oktober 2027</b>, paling lewat sehari sebelum perjalanan anda.",
+  "ar": "نقبل الحجوزات لموسم <b>من 15 فبراير إلى 15 أكتوبر 2027</b>، حتى اليوم السابق لرحلتك.",
+  "fr": "Nous prenons les réservations pour la saison du <b>15 février au 15 octobre 2027</b>, jusqu'à la veille de votre voyage.",
+  "it": "Accettiamo prenotazioni per la stagione <b>dal 15 febbraio al 15 ottobre 2027</b>, fino al giorno prima del viaggio."
+ },
+ "We're checking your room": {
+  "ms": "Kami sedang menyemak bilik anda",
+  "ar": "نحن نتحقق من غرفتك",
+  "fr": "Nous vérifions votre chambre",
+  "it": "Stiamo verificando la tua camera"
+ },
+ "What do I pay at Kuala Besut Jetty?": {
+  "ms": "Apa yang perlu saya bayar di Jeti Kuala Besut?",
+  "ar": "ماذا أدفع في رصيف كوالا بسوت؟",
+  "fr": "Que dois-je payer à la jetée de Kuala Besut ?",
+  "it": "Cosa devo pagare al molo di Kuala Besut?"
+ },
+ "What do I pay at the jetty?": {
+  "ms": "Apa yang perlu saya bayar di jeti?",
+  "ar": "ماذا أدفع عند الرصيف؟",
+  "fr": "Que dois-je payer à la jetée ?",
+  "it": "Cosa devo pagare al molo?"
+ },
+ "What time is the boat from Kuala Besut Jetty to Perhentian Island?": {
+  "ms": "Pukul berapa bot dari Jeti Kuala Besut ke Pulau Perhentian?",
+  "ar": "في أي وقت ينطلق القارب من رصيف كوالا بسوت إلى جزيرة برهنتيان؟",
+  "fr": "À quelle heure part le bateau de la jetée de Kuala Besut pour l'île de Perhentian ?",
+  "it": "A che ora parte la barca dal molo di Kuala Besut per l'isola di Perhentian?"
+ },
+ "What time is the boat to Perhentian Island?": {
+  "ms": "Pukul berapa bot ke Pulau Perhentian?",
+  "ar": "في أي وقت ينطلق القارب إلى جزيرة برهنتيان؟",
+  "fr": "À quelle heure part le bateau pour l'île de Perhentian ?",
+  "it": "A che ora parte la barca per l'isola di Perhentian?"
+ },
+ "What time is the last boat from Kuala Besut Jetty to Perhentian Island?": {
+  "ms": "Pukul berapa bot terakhir dari Jeti Kuala Besut ke Pulau Perhentian?",
+  "ar": "متى آخر قارب من رصيف كوالا بسوت إلى جزيرة برهنتيان؟",
+  "fr": "À quelle heure part le dernier bateau de la jetée de Kuala Besut pour l'île de Perhentian ?",
+  "it": "A che ora parte l'ultima barca dal molo di Kuala Besut per l'isola di Perhentian?"
+ },
+ "What time is the last boat to Perhentian Island?": {
+  "ms": "Pukul berapa bot terakhir ke Pulau Perhentian?",
+  "ar": "متى آخر قارب إلى جزيرة برهنتيان؟",
+  "fr": "À quelle heure part le dernier bateau pour l'île de Perhentian ?",
+  "it": "A che ora parte l'ultima barca per l'isola di Perhentian?"
+ },
+ "What would you like to do?": {
+  "ms": "Apa yang anda mahu lakukan?",
+  "ar": "ماذا تريد أن تفعل؟",
+  "fr": "Que souhaitez-vous faire ?",
+  "it": "Cosa vuoi fare?"
+ },
+ "WhatsApp number": {
+  "ms": "Nombor WhatsApp",
+  "ar": "رقم واتساب",
+  "fr": "Numéro WhatsApp",
+  "it": "Numero WhatsApp"
+ },
+ "When can I book the Perhentian Island ferry?": {
+  "ms": "Bila saya boleh menempah feri ke Pulau Perhentian?",
+  "ar": "متى يمكنني حجز العبّارة إلى جزيرة برهنتيان؟",
+  "fr": "Quand puis-je réserver le ferry pour l'île de Perhentian ?",
+  "it": "Quando posso prenotare il traghetto per l'isola di Perhentian?"
+ },
+ "When can I book?": {
+  "ms": "Bila saya boleh menempah?",
+  "ar": "متى يمكنني الحجز؟",
+  "fr": "Quand puis-je réserver ?",
+  "it": "Quando posso prenotare?"
+ },
+ "Where are you staying? (optional)": {
+  "ms": "Di mana anda menginap? (pilihan)",
+  "ar": "أين ستقيم؟ (اختياري)",
+  "fr": "Où logez-vous ? (facultatif)",
+  "it": "Dove alloggi? (facoltativo)"
+ },
+ "Where does the Perhentian Island ferry leave from?": {
+  "ms": "Dari mana feri ke Pulau Perhentian bertolak?",
+  "ar": "من أين تنطلق العبّارة إلى جزيرة برهنتيان؟",
+  "fr": "D'où part le ferry pour l'île de Perhentian ?",
+  "it": "Da dove parte il traghetto per l'isola di Perhentian?"
+ },
+ "Where does the ferry leave from?": {
+  "ms": "Dari mana feri bertolak?",
+  "ar": "من أين تنطلق العبّارة؟",
+  "fr": "D'où part le ferry ?",
+  "it": "Da dove parte il traghetto?"
+ },
+ "Where is Kuala Besut Jetty?": {
+  "ms": "Di manakah Jeti Kuala Besut?",
+  "ar": "أين يقع رصيف كوالا بسوت؟",
+  "fr": "Où se trouve la jetée de Kuala Besut ?",
+  "it": "Dove si trova il molo di Kuala Besut?"
+ },
+ "Where it is": {
+  "ms": "Lokasi",
+  "ar": "الموقع",
+  "fr": "Où se trouve-t-elle",
+  "it": "Dove si trova"
+ },
+ "Where we pick you up / drop you off": {
+  "ms": "Lokasi kami ambil / hantar anda",
+  "ar": "مكان استقبالك / توصيلك",
+  "fr": "Où nous vous prenons / déposons",
+  "it": "Dove ti prendiamo / lasciamo"
+ },
+ "Windmills": {
+  "ms": "Kincir Angin",
+  "ar": "طواحين الهواء",
+  "fr": "Éoliennes",
+  "it": "Mulini a vento"
+ },
+ "Windmills Hiking & Sunset View": {
+  "ms": "Mendaki ke Kincir Angin & Matahari Terbenam",
+  "ar": "المشي إلى طواحين الهواء ومشاهدة الغروب",
+  "fr": "Randonnée aux éoliennes et coucher de soleil",
+  "it": "Escursione ai mulini a vento e tramonto"
+ },
+ "Windmills Sight-seeing & Romantic Beach": {
+  "ms": "Lawatan Kincir Angin & Romantic Beach",
+  "ar": "جولة طواحين الهواء وRomantic Beach",
+  "fr": "Visite des éoliennes et Romantic Beach",
+  "it": "Visita ai mulini a vento e Romantic Beach"
+ },
+ "With Cucimato, a return speedboat ticket between Kuala Besut Jetty and Perhentian Island is RM80 per adult and RM50 per child (1–9 years). A one-way ticket is RM40 per adult and RM25 per child. The marine park conservation fee and jetty fee are not included and are paid at Kuala Besut Jetty.": {
+  "ms": "Dengan Cucimato, tiket bot laju pergi-balik antara Jeti Kuala Besut dan Pulau Perhentian ialah RM80 seorang dewasa dan RM50 seorang kanak-kanak (1–9 tahun). Tiket sehala RM40 seorang dewasa dan RM25 seorang kanak-kanak. Yuran pemuliharaan taman laut dan yuran jeti tidak termasuk dan dibayar di Jeti Kuala Besut.",
+  "ar": "مع Cucimato، تبلغ تذكرة القارب السريع ذهابًا وعودة بين رصيف كوالا بسوت وجزيرة برهنتيان 80 رنغيت للبالغ و50 رنغيت للطفل (1–9 سنوات). وتذكرة الذهاب فقط 40 رنغيت للبالغ و25 رنغيت للطفل. رسوم الحفاظ على المتنزه البحري ورسوم الرصيف غير مشمولة وتُدفع في رصيف كوالا بسوت.",
+  "fr": "Avec Cucimato, un billet aller-retour en bateau rapide entre la jetée de Kuala Besut et l'île de Perhentian coûte 80 RM par adulte et 50 RM par enfant (1 à 9 ans). L'aller simple coûte 40 RM par adulte et 25 RM par enfant. La taxe de conservation du parc marin et la taxe de jetée ne sont pas incluses et se paient à la jetée de Kuala Besut.",
+  "it": "Con Cucimato, il biglietto del motoscafo di andata e ritorno tra il molo di Kuala Besut e l'isola di Perhentian costa 80 RM per adulto e 50 RM per bambino (1–9 anni). La sola andata costa 40 RM per adulto e 25 RM per bambino. La tassa di conservazione del parco marino e la tassa del molo non sono incluse e si pagano al molo di Kuala Besut."
+ },
+ "With return ferry, from": {
+  "ms": "Dengan feri pergi-balik, dari",
+  "ar": "مع عبّارة الذهاب والعودة، ابتداءً من",
+  "fr": "Avec ferry aller-retour, à partir de",
+  "it": "Con traghetto andata e ritorno, da"
+ },
+ "Within 24 hours, by email and WhatsApp": {
+  "ms": "Dalam 24 jam, melalui e-mel dan WhatsApp",
+  "ar": "خلال 24 ساعة، عبر البريد الإلكتروني وواتساب",
+  "fr": "Sous 24 heures, par e-mail et WhatsApp",
+  "it": "Entro 24 ore, via email e WhatsApp"
+ },
+ "Yes. Ferry + snorkeling trips with a guide and equipment are RM135 per adult for Perhentian, RM155 for Rawa and RM200 for Redang (child RM80, RM100 and RM120), with a minimum stay of 2D1N. Snorkeling is never on your last day.": {
+  "ms": "Ya. Trip feri + snorkeling dengan pemandu dan peralatan ialah RM135 seorang dewasa untuk Perhentian, RM155 untuk Rawa dan RM200 untuk Redang (kanak-kanak RM80, RM100 dan RM120), dengan penginapan minimum 2H1M. Snorkeling tidak pada hari terakhir anda.",
+  "ar": "نعم. رحلات العبّارة + الغطس السطحي مع مرشد ومعدات بسعر 135 رنغيت للبالغ إلى برهنتيان، و155 رنغيت إلى راوا، و200 رنغيت إلى ريدانغ (الطفل 80 و100 و120 رنغيت)، مع حد أدنى للإقامة يومان وليلة. لا يكون الغطس في يومك الأخير.",
+  "fr": "Oui. Les sorties ferry + snorkeling avec guide et équipement coûtent 135 RM par adulte pour Perhentian, 155 RM pour Rawa et 200 RM pour Redang (enfant 80, 100 et 120 RM), avec un séjour minimum de 2J/1N. Le snorkeling n'a jamais lieu le dernier jour.",
+  "it": "Sì. Le escursioni traghetto + snorkeling con guida e attrezzatura costano 135 RM per adulto per Perhentian, 155 RM per Rawa e 200 RM per Redang (bambino 80, 100 e 120 RM), con soggiorno minimo di 2G/1N. Lo snorkeling non è mai l'ultimo giorno."
+ },
+ "Yes: Perhentian RM135, Rawa RM155 or Redang RM200 per adult with the return ferry, guide and equipment. Minimum stay 2D1N.": {
+  "ms": "Ya: Perhentian RM135, Rawa RM155 atau Redang RM200 seorang dewasa termasuk feri pergi-balik, pemandu dan peralatan. Penginapan minimum 2H1M.",
+  "ar": "نعم: برهنتيان 135 رنغيت، أو راوا 155 رنغيت، أو ريدانغ 200 رنغيت للبالغ، شاملة عبّارة الذهاب والعودة والمرشد والمعدات. الحد الأدنى للإقامة يومان وليلة.",
+  "fr": "Oui : Perhentian 135 RM, Rawa 155 RM ou Redang 200 RM par adulte, avec le ferry aller-retour, le guide et l'équipement. Séjour minimum 2J/1N.",
+  "it": "Sì: Perhentian 135 RM, Rawa 155 RM o Redang 200 RM per adulto, con traghetto andata e ritorno, guida e attrezzatura. Soggiorno minimo 2G/1N."
+ },
+ "Your details": {
+  "ms": "Butiran anda",
+  "ar": "بياناتك",
+  "fr": "Vos coordonnées",
+  "it": "I tuoi dati"
+ },
+ "Your e-ticket arrives by email. Show it at the jetty.": {
+  "ms": "E-tiket anda dihantar melalui e-mel. Tunjukkan di jeti.",
+  "ar": "تصلك التذكرة الإلكترونية بالبريد الإلكتروني. اعرضها عند الرصيف.",
+  "fr": "Votre billet électronique arrive par e-mail. Présentez-le à la jetée.",
+  "it": "Il biglietto elettronico arriva via email. Mostralo al molo."
+ },
+ "Your invoice will be sent to your email and WhatsApp within 24 hours. A 50% deposit secures the booking.": {
+  "ms": "Invois anda akan dihantar ke e-mel dan WhatsApp dalam masa 24 jam. Deposit 50% menjamin tempahan.",
+  "ar": "ستُرسل فاتورتك إلى بريدك الإلكتروني وواتساب خلال 24 ساعة. دفع عربون بنسبة 50% يضمن الحجز.",
+  "fr": "Votre facture vous sera envoyée par e-mail et WhatsApp sous 24 heures. Un acompte de 50 % garantit la réservation.",
+  "it": "La fattura ti verrà inviata via email e WhatsApp entro 24 ore. Un acconto del 50% conferma la prenotazione."
+ },
+ "Your return date is before your departure date.": {
+  "ms": "Tarikh balik anda sebelum tarikh pergi.",
+  "ar": "تاريخ العودة قبل تاريخ الذهاب.",
+  "fr": "Votre date de retour est antérieure à votre date de départ.",
+  "it": "La data di ritorno è precedente a quella di partenza."
+ },
+ "about<br/>us.": {
+  "ms": "tentang<br/>kami.",
+  "ar": "من<br/>نحن.",
+  "fr": "à propos<br/>de nous.",
+  "it": "chi<br/>siamo."
+ },
+ "another trip that day": {
+  "ms": "ada trip lain hari itu",
+  "ar": "توجد رحلة أخرى في ذلك اليوم",
+  "fr": "une autre sortie ce jour-là",
+  "it": "un'altra escursione quel giorno"
+ },
+ "arrival day": {
+  "ms": "hari ketibaan",
+  "ar": "يوم الوصول",
+  "fr": "jour d'arrivée",
+  "it": "giorno di arrivo"
+ },
+ "day": {
+  "ms": "hari",
+  "ar": "يوم",
+  "fr": "jour",
+  "it": "giorno"
+ },
+ "day {n}": {
+  "ms": "hari {n}",
+  "ar": "اليوم {n}",
+  "fr": "jour {n}",
+  "it": "giorno {n}"
+ },
+ "day {n}, arrival": {
+  "ms": "hari {n}, ketibaan",
+  "ar": "اليوم {n}، الوصول",
+  "fr": "jour {n}, arrivée",
+  "it": "giorno {n}, arrivo"
+ },
+ "depart": {
+  "ms": "pergi",
+  "ar": "الذهاب",
+  "fr": "départ",
+  "it": "partenza"
+ },
+ "e.g. 2": {
+  "ms": "cth. 2",
+  "ar": "مثلًا 2",
+  "fr": "ex. 2",
+  "it": "es. 2"
+ },
+ "e.g. AK6220 · AirAsia": {
+  "ms": "cth. AK6220 · AirAsia",
+  "ar": "مثلًا AK6220 · AirAsia",
+  "fr": "ex. AK6220 · AirAsia",
+  "it": "es. AK6220 · AirAsia"
+ },
+ "hourly to the island": {
+  "ms": "setiap jam ke pulau",
+  "ar": "كل ساعة إلى الجزيرة",
+  "fr": "toutes les heures vers l'île",
+  "it": "ogni ora verso l'isola"
+ },
+ "last day": {
+  "ms": "hari terakhir",
+  "ar": "اليوم الأخير",
+  "fr": "dernier jour",
+  "it": "ultimo giorno"
+ },
+ "min. 2 pax": {
+  "ms": "min. 2 orang",
+  "ar": "حد أدنى راكبان",
+  "fr": "min. 2 pers.",
+  "it": "min. 2 pers."
+ },
+ "needs the {times} boat": {
+  "ms": "perlu naik bot {times}",
+  "ar": "يتطلب قارب الساعة {times}",
+  "fr": "il faut le bateau de {times}",
+  "it": "serve la barca delle {times}"
+ },
+ "nice to meet you!": {
+  "ms": "selamat berkenalan!",
+  "ar": "سعداء بلقائك!",
+  "fr": "ravis de vous rencontrer !",
+  "it": "piacere di conoscerti!"
+ },
+ "off season": {
+  "ms": "luar musim",
+  "ar": "خارج الموسم",
+  "fr": "hors saison",
+  "it": "fuori stagione"
+ },
+ "only option": {
+  "ms": "satu-satunya pilihan",
+  "ar": "الخيار الوحيد",
+  "fr": "seule option",
+  "it": "unica opzione"
+ },
+ "per adult": {
+  "ms": "seorang dewasa",
+  "ar": "للبالغ",
+  "fr": "par adulte",
+  "it": "a persona adulta"
+ },
+ "pick-up": {
+  "ms": "ambil",
+  "ar": "الانطلاق",
+  "fr": "prise en charge",
+  "it": "partenza"
+ },
+ "return": {
+  "ms": "balik",
+  "ar": "العودة",
+  "fr": "retour",
+  "it": "ritorno"
+ },
+ "return, adult": {
+  "ms": "pergi-balik, dewasa",
+  "ar": "ذهاب وعودة، بالغ",
+  "fr": "aller-retour, adulte",
+  "it": "andata e ritorno, adulto"
+ },
+ "return, child 1–9": {
+  "ms": "pergi-balik, kanak-kanak 1–9",
+  "ar": "ذهاب وعودة، طفل 1–9",
+  "fr": "aller-retour, enfant 1 à 9 ans",
+  "it": "andata e ritorno, bambino 1–9"
+ },
+ "{code} applied: {label}": {
+  "ms": "{code} digunakan: {label}",
+  "ar": "تم تطبيق {code}: {label}",
+  "fr": "{code} appliqué : {label}",
+  "it": "{code} applicato: {label}"
+ },
+ "{islands} snorkeling": {
+  "ms": "Snorkeling {islands}",
+  "ar": "الغطس في {islands}",
+  "fr": "Snorkeling : {islands}",
+  "it": "Snorkeling: {islands}"
+ },
+ "{island} snorkeling": {
+  "ms": "snorkeling {island}",
+  "ar": "الغطس في {island}",
+  "fr": "snorkeling ({island})",
+  "it": "snorkeling ({island})"
+ },
+ "{island} snorkeling (included)": {
+  "ms": "Snorkeling {island} (termasuk)",
+  "ar": "الغطس في {island} (مشمول)",
+  "fr": "Snorkeling ({island}, inclus)",
+  "it": "Snorkeling ({island}, incluso)"
+ },
+ "{i} of {n}": {
+  "ms": "{i} daripada {n}",
+  "ar": "{i} من {n}",
+  "fr": "{i} sur {n}",
+  "it": "{i} di {n}"
+ },
+ "{name} package poster": {
+  "ms": "Poster pakej {name}",
+  "ar": "ملصق باقة {name}",
+  "fr": "Affiche du forfait {name}",
+  "it": "Locandina del pacchetto {name}"
+ },
+ "{n} Adult": {
+  "ms": "{n} Dewasa",
+  "ar": "{n} بالغ",
+  "fr": "{n} adulte",
+  "it": "{n} adulto"
+ },
+ "{n} Adults": {
+  "ms": "{n} Dewasa",
+  "ar": "{n} بالغين",
+  "fr": "{n} adultes",
+  "it": "{n} adulti"
+ },
+ "{n} Child": {
+  "ms": "{n} Kanak-kanak",
+  "ar": "{n} طفل",
+  "fr": "{n} enfant",
+  "it": "{n} bambino"
+ },
+ "{n} Children": {
+  "ms": "{n} Kanak-kanak",
+  "ar": "{n} أطفال",
+  "fr": "{n} enfants",
+  "it": "{n} bambini"
+ },
+ "{n} Google reviews": {
+  "ms": "{n} ulasan Google",
+  "ar": "{n} مراجعة على Google",
+  "fr": "{n} avis Google",
+  "it": "{n} recensioni Google"
+ },
+ "{n} adult": {
+  "ms": "{n} dewasa",
+  "ar": "{n} بالغ",
+  "fr": "{n} adulte",
+  "it": "{n} adulto"
+ },
+ "{n} adults": {
+  "ms": "{n} dewasa",
+  "ar": "{n} بالغين",
+  "fr": "{n} adultes",
+  "it": "{n} adulti"
+ },
+ "{n} child": {
+  "ms": "{n} kanak-kanak",
+  "ar": "{n} طفل",
+  "fr": "{n} enfant",
+  "it": "{n} bambino"
+ },
+ "{n} children": {
+  "ms": "{n} kanak-kanak",
+  "ar": "{n} أطفال",
+  "fr": "{n} enfants",
+  "it": "{n} bambini"
+ },
+ "{n} out of 5 stars": {
+  "ms": "{n} daripada 5 bintang",
+  "ar": "{n} من 5 نجوم",
+  "fr": "{n} étoiles sur 5",
+  "it": "{n} stelle su 5"
+ },
+ "{n} ways": {
+  "ms": "{n} hala",
+  "ar": "{n} اتجاهات",
+  "fr": "{n} trajets",
+  "it": "{n} tratte"
+ },
+ "{price} per way": {
+  "ms": "{price} sehala",
+  "ar": "{price} للاتجاه الواحد",
+  "fr": "{price} par trajet",
+  "it": "{price} a tratta"
+ },
+ "{service} transfer{vehicle}: {pick} → {drop} and back.": {
+  "ms": "Transfer {service}{vehicle}: {pick} → {drop} dan balik.",
+  "ar": "نقل {service}{vehicle}: {pick} ← {drop} والعودة.",
+  "fr": "Transfert {service}{vehicle} : {pick} → {drop} et retour.",
+  "it": "Transfer {service}{vehicle}: {pick} → {drop} e ritorno."
+ },
+ "{service} transfer{vehicle}: {pick} → {drop}.": {
+  "ms": "Transfer {service}{vehicle}: {pick} → {drop}.",
+  "ar": "نقل {service}{vehicle}: {pick} ← {drop}.",
+  "fr": "Transfert {service}{vehicle} : {pick} → {drop}.",
+  "it": "Transfer {service}{vehicle}: {pick} → {drop}."
+ },
+ "©<span id=\"year\"></span>": {
+  "ms": "©<span id=\"year\"></span>",
+  "ar": "©<span id=\"year\"></span>",
+  "fr": "©<span id=\"year\"></span>",
+  "it": "©<span id=\"year\"></span>"
+ },
+ "“Don't judge our price until you've experienced our service.”": {
+  "ms": "“Jangan nilai harga kami sebelum anda merasai servis kami.”",
+  "ar": "«لا تحكم على سعرنا قبل أن تجرّب خدمتنا.»",
+  "fr": "« Ne jugez pas notre prix avant d'avoir essayé notre service. »",
+  "it": "“Non giudicare il nostro prezzo prima di aver provato il nostro servizio.”"
+ }
+}

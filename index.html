@@ -4,6 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="canonical" href="https://cucimatoperhentianisland.my/">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="en" href="https://cucimatoperhentianisland.my/">
+  <link rel="alternate" hreflang="ms" href="https://cucimatoperhentianisland.my/ms/">
+  <link rel="alternate" hreflang="ar" href="https://cucimatoperhentianisland.my/ar/">
+  <link rel="alternate" hreflang="fr" href="https://cucimatoperhentianisland.my/fr/">
+  <link rel="alternate" hreflang="it" href="https://cucimatoperhentianisland.my/it/">
+  <link rel="alternate" hreflang="x-default" href="https://cucimatoperhentianisland.my/">
+  <!-- /hreflang -->
   <meta property="og:url" content="https://cucimatoperhentianisland.my/">
   <script>
     // One address for everyone: the old GitHub Pages copy and cucimato.pages.dev move to the real domain
@@ -38,7 +46,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;800&family=Righteous&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=78">
+  <link rel="stylesheet" href="style.css?v=83">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" href="/images/icons/favicon-48.png" sizes="48x48">
   <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
@@ -119,6 +127,17 @@
       <a href="#gallery">Gallery</a>
       <a href="#about">About Us</a>
     </nav>
+    <!-- Language: links filled in per page by tools/build_i18n.py -->
+    <details class="lang">
+      <summary aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="lang__cur">EN</span></summary>
+      <ul class="lang__menu">
+        <li><a href="/" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a></li>
+        <li><a href="/ms/" hreflang="ms" lang="ms" data-lang="ms">Bahasa Melayu</a></li>
+        <li><a href="/ar/" hreflang="ar" lang="ar" dir="rtl" data-lang="ar">العربية</a></li>
+        <li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li>
+        <li><a href="/it/" hreflang="it" lang="it" data-lang="it">Italiano</a></li>
+      </ul>
+    </details>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>
@@ -518,6 +537,6 @@
   <div id="bkBody"></div>
 </dialog>
 
-<script src="script.js?v=88"></script>
+<script src="script.js?v=94"></script>
 </body>
 </html>

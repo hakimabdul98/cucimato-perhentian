@@ -929,3 +929,39 @@ button.froute__icon:not(:disabled):active { transform: rotate(180deg); }
 .pinfo__notes { margin: 2px 0 12px; padding-left: 18px; display: grid; gap: 5px; font-size: 13px; line-height: 1.45; color: var(--muted); }
 .pinfo__notes li::marker { color: var(--ink); }
 .pinfo__notes a { color: var(--ink); font-weight: 600; }
+
+/* ---------- Language menu (header, all pages) ---------- */
+.lang { position: relative; margin-inline-start: 22px; }
+.lang summary { list-style: none; display: flex; align-items: center; gap: 6px; cursor: pointer; font: 600 14px var(--font-nav); color: #fff; padding: 8px 10px; border-radius: 999px; }
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary svg { width: 18px; height: 18px; }
+.lang summary:hover { opacity: .7; }
+.nav.is-solid .lang summary, .nav.is-open .lang summary { color: var(--ink); }
+.lang__menu { position: absolute; top: calc(100% + 8px); inset-inline-end: 0; min-width: 180px; margin: 0; padding: 6px; list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 30px rgba(0,0,0,.08); z-index: 60; }
+.lang__menu a { display: block; padding: 10px 12px; border-radius: 10px; color: var(--ink); text-decoration: none; font: 500 15px var(--font); white-space: nowrap; }
+.lang__menu a:hover, .lang__menu a[aria-current="true"] { background: var(--soft); }
+.lang__menu a[aria-current="true"] { font-weight: 600; }
+@media (max-width: 1000px) { .lang { margin-inline-start: auto; margin-inline-end: 4px; } }
+
+/* ---------- Arabic (/ar/): Arabic font, right-to-left page ---------- */
+html[lang="ar"] { --font: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif; --font-nav: "IBM Plex Sans Arabic", "Plus Jakarta Sans", sans-serif; }
+html[lang="ar"] body { line-height: 1.7; }
+/* sliders and swipe rows move with translateX / scrollLeft, so they keep left-to-right order */
+[dir="rtl"] .hero__banner, [dir="rtl"] .gslider, [dir="rtl"] .xtrack { direction: ltr; }
+[dir="rtl"] .hero__tabs::after { right: auto; left: -8px; margin-left: 0; margin-right: -28px; border-radius: 999px 0 0 999px; background: linear-gradient(to left, rgba(28, 28, 28, 0), #1c1c1c 80%); }
+[dir="rtl"] .hero__tabs-logo { margin-right: 0; margin-left: 10px; }
+[dir="rtl"] .gslide__cap, [dir="rtl"] .xcard .bcard__body, [dir="rtl"] .htab { direction: rtl; }
+[dir="rtl"] .cal__nav, [dir="rtl"] .gnav { transform: scaleX(-1); }
+
+/* Longer menu words (French, Italian, Malay...) switch to the burger menu as soon as the links don't fit
+   (script.js adds .nav--burger). Same look as the phone menu above. */
+.nav.nav--burger .burger { display: flex; }
+.nav.nav--burger .nav__links { position: fixed; inset: 72px 0 auto; flex-direction: column; gap: 0; background: #fff; padding: 0 16px 12px; border-bottom: 1px solid var(--line); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s, visibility 0s .2s; }
+.nav.nav--burger .nav__links a { color: var(--ink); padding: 14px 0; border-bottom: 1px solid var(--line); }
+.nav.nav--burger .nav__links a:last-child { border-bottom: 0; }
+.nav.nav--burger.is-open .nav__links { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
+.nav.nav--burger .lang { margin-inline-start: auto; margin-inline-end: 4px; }
+/* times, dates and prices on their own keep a readable order in Arabic */
+[dir="rtl"] .slot, [dir="rtl"] .ffield strong, [dir="rtl"] .bk__trip strong, [dir="rtl"] .bk__sum span, [dir="rtl"] .bcard__price, [dir="rtl"] .ptable td, [dir="rtl"] select { unicode-bidi: plaintext; }
+[dir="rtl"] .sched__slot { direction: ltr; }
+[dir="rtl"] span[dir="ltr"] { white-space: nowrap; }
