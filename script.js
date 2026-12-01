@@ -915,7 +915,7 @@ const BOOKING_FORM = {
   start: "entry.1522944943", end: "entry.1490842790",
   hotel: "entry.296580635", addons: "entry.1251123119",
   ground: "entry.1185550471", stay: "entry.790395174",
-  lang: "",   // "Preferred language" question: filled in once it is on the form (empty = not sent)
+  lang: "entry.525591358",   // "Preferred language" (optional question, first section)
   HOTEL: "Hotel + Package", GROUND: "Ground Package (Ferry Ticket)",
 };
 // "Preferred language" options in the Google Form (must match exactly)
