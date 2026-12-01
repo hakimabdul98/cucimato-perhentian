@@ -1041,7 +1041,7 @@ function bkSumHTML(price) {
     ${price.childNote ? `<div class="muted"><span>${tx("Children")}</span><span>${tx("In your invoice")}</span></div>` : ""}
     ${price.total != null && payMode() && bk.promoApplied ? (promoShort(price.total)
       ? `<div class="muted"><span>${tx("Promo {code}: min. spend {min}", { code: esc(bk.promoApplied.code), min: rm(bk.promoApplied.minSpend) })}</span><span>${tx("Not yet")}</span></div>`
-      : `<div class="bk__off"><span>${tx("Promo {code}", { code: esc(bk.promoApplied.code) })} (${esc(tx(bk.promoApplied.label))})</span><span>−${rm(promoOff(price.total))}</span></div>`) : ""}
+      : `<div class="bk__off"><span>${tx("Promo {code}", { code: esc(bk.promoApplied.code) })} (${esc(promoLabel(bk.promoApplied))})</span><span>−${rm(promoOff(price.total))}</span></div>`) : ""}
     ${price.total != null && payMode() ? `<div><span>${tx("Transaction fee ({p}%)", { p: PAY.feePercent })}</span><span>${rm(txnFee(Math.round((price.total - promoOff(price.total)) * 100) / 100))}</span></div>` : ""}
     ${price.total != null ? `<div class="t"><span>${tx(payMode() ? "Total to pay" : "Estimated total")}</span><span>${rm(payMode() ? payTotal(price.total) : price.total)}</span></div>` : `<div class="t"><span>${tx("Price")}</span><span>${tx("On request")}</span></div>`}`;
 }
@@ -1246,6 +1246,9 @@ const PAY = { enabled: false, test: false, endpoint: "/api/pay", feePercent: 4 }
 const txnFee = (base) => Math.round(base * PAY.feePercent) / 100;
 // Promo code (checked by /api/promo, applied again on the server), then the fee on the lower price
 // No discount below the code's minimum spend (trip price before the fee)
+// "5% off" / "RM10 off" (+ ", min. spend RM130") in the guest's language, from the code's numbers
+const promoLabel = (p) => !p ? "" : (p.kind === "percent" ? tx("{n}% off", { n: p.value }) : tx("RM{n} off", { n: p.value }))
+  + (p.minSpend ? tx(", min. spend RM{n}", { n: p.minSpend }) : "");
 const promoShort = (base) => Boolean(bk.promoApplied?.minSpend && base < bk.promoApplied.minSpend);
 const promoOff = (base) => { const p = bk.promoApplied; return !p || promoShort(base) ? 0 : Math.min(base, Math.round((p.kind === "percent" ? base * p.value / 100 : p.value) * 100) / 100); };
 const payTotal = (base) => { const net = Math.round((base - promoOff(base)) * 100) / 100; return Math.round((net + txnFee(net)) * 100) / 100; };
@@ -1414,7 +1417,7 @@ async function applyPromo() {
   try {
     const res = await fetch(`/api/promo?code=${encodeURIComponent(code)}&type=${bk.mode === "airport" || bk.mode === "ground" ? bk.mode : "ferry"}`, { cache: "no-store" });
     const d = await res.json().catch(() => ({}));
-    if (res.ok && d.code) Object.assign(bk, { promoApplied: d, promoCode: d.code, promoMsg: tx("{code} applied: {label}", { code: d.code, label: tx(d.label) }) });
+    if (res.ok && d.code) Object.assign(bk, { promoApplied: d, promoCode: d.code, promoMsg: tx("{code} applied: {label}", { code: d.code, label: promoLabel(d) }) });
     else Object.assign(bk, { promoApplied: null, promoMsg: d.error ? tx(d.error) : tx("This promo code isn't valid.") });
   } catch { Object.assign(bk, { promoApplied: null, promoMsg: tx("We couldn't check the promo code. Please try again.") }); }
   bk.promoBusy = false; renderBooking();

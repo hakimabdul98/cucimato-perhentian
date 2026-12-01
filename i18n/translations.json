@@ -11,6 +11,12 @@
   "fr": ", ",
   "it": ", "
  },
+ ", min. spend RM{n}": {
+  "ms": ", belanja minimum RM{n}",
+  "ar": "، بحد أدنى للإنفاق {n} رنغيت",
+  "fr": ", dès {n} RM d'achat",
+  "it": ", spesa minima {n} RM"
+ },
  "1 of 3": {
   "ms": "1 daripada 3",
   "ar": "1 من 3",
@@ -2069,6 +2075,12 @@
   "fr": "35 RM par adulte, 30 RM par enfant, par trajet. Minimum 2 passagers.",
   "it": "35 RM per adulto, 30 RM per bambino, a tratta. Minimo 2 passeggeri."
  },
+ "RM{n} off": {
+  "ms": "Potongan RM{n}",
+  "ar": "خصم {n} رنغيت",
+  "fr": "{n} RM de réduction",
+  "it": "{n} RM di sconto"
+ },
  "Rawa Island": {
   "ms": "Pulau Rawa",
   "ar": "جزيرة راوا",
@@ -3220,6 +3232,12 @@
   "ar": "{n} اتجاهات",
   "fr": "{n} trajets",
   "it": "{n} tratte"
+ },
+ "{n}% off": {
+  "ms": "Potongan {n}%",
+  "ar": "خصم {n}%",
+  "fr": "{n} % de réduction",
+  "it": "{n}% di sconto"
  },
  "{price} per way": {
   "ms": "{price} sehala",
