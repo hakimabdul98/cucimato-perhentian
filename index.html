@@ -38,10 +38,59 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;800&family=Righteous&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=77">
+  <link rel="stylesheet" href="style.css?v=78">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" href="/images/icons/favicon-48.png" sizes="48x48">
   <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <!-- Structured data for Google and AI search. Facts only; keep prices in step with FERRY / GROUND_TRIPS / AIRPORT in script.js. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TravelAgency",
+    "@id": "https://cucimatoperhentianisland.my/#business",
+    "name": "Cucimato Perhentian Island",
+    "alternateName": "Cucimato Pulau Perhentian",
+    "url": "https://cucimatoperhentianisland.my/",
+    "logo": "https://cucimatoperhentianisland.my/images/brand/cucimato-logo-dark.webp",
+    "image": "https://cucimatoperhentianisland.my/images/og-image.jpg",
+    "description": "Local travel agent at Kuala Besut Jetty, Terengganu, since 2018. Speedboat ferry tickets between Kuala Besut Jetty and Perhentian Island, ferry + snorkeling trips to Perhentian, Rawa and Redang, and airport transfers from Kota Bharu (KBR) and Kuala Terengganu (TGG).",
+    "foundingDate": "2018",
+    "telephone": "+60192094669",
+    "email": "info@cucimatoperhentianisland.my",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Jalan Pasar Lama, Kampung Kuala Besut",
+      "addressLocality": "Besut",
+      "postalCode": "22300",
+      "addressRegion": "Terengganu",
+      "addressCountry": "MY"
+    },
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "08:00",
+      "closes": "17:00"
+    }],
+    "areaServed": ["Kuala Besut", "Perhentian Islands", "Rawa Island", "Redang Island", "Kota Bharu", "Kuala Terengganu"],
+    "currenciesAccepted": "MYR",
+    "paymentAccepted": "FPX, DuitNow QR, e-wallet, credit card, debit card",
+    "sameAs": [
+      "https://www.instagram.com/cucimatopulauperhentian/",
+      "https://www.facebook.com/cucimatopulauperhentian",
+      "https://www.tiktok.com/@cucimatopulauperhentiann",
+      "https://www.threads.net/@cucimatopulauperhentian",
+      "https://www.tripadvisor.com.my/Attraction_Review-g2304019-d33060347-Reviews-Cucimato_Perhentian_Island-Besut_District_Terengganu.html"
+    ],
+    "makesOffer": [
+      { "@type": "Offer", "name": "Return ferry ticket, Kuala Besut Jetty – Perhentian Island (adult)", "price": "80", "priceCurrency": "MYR", "url": "https://cucimatoperhentianisland.my/#book-ferry" },
+      { "@type": "Offer", "name": "One-way ferry ticket, Kuala Besut Jetty – Perhentian Island (adult)", "price": "40", "priceCurrency": "MYR", "url": "https://cucimatoperhentianisland.my/#book-ferry" },
+      { "@type": "Offer", "name": "Ferry + Perhentian Island snorkeling trip (adult)", "price": "135", "priceCurrency": "MYR", "url": "https://cucimatoperhentianisland.my/#ground-packages" },
+      { "@type": "Offer", "name": "Ferry + Rawa Island snorkeling trip (adult)", "price": "155", "priceCurrency": "MYR", "url": "https://cucimatoperhentianisland.my/#ground-packages" },
+      { "@type": "Offer", "name": "Ferry + Redang Island snorkeling trip (adult)", "price": "200", "priceCurrency": "MYR", "url": "https://cucimatoperhentianisland.my/#ground-packages" },
+      { "@type": "Offer", "name": "Shared van, Kota Bharu Airport (KBR) – Kuala Besut Jetty, per way (adult)", "price": "35", "priceCurrency": "MYR", "url": "https://cucimatoperhentianisland.my/#airport-transfer" }
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -77,7 +126,7 @@
 <main>
   <section class="hero">
     <div class="wrap">
-      <h1 class="sr-only">Cucimato Perhentian Island</h1>
+      <h1 class="sr-only">Cucimato Perhentian Island: ferry tickets from Kuala Besut Jetty to Pulau Perhentian, snorkeling trips and airport transfers</h1>
       <figure class="hero__banner" aria-roledescription="carousel" aria-label="Highlights">
         <!-- Each slide: 16:9 desktop image, 4:3 image under 1024px -->
         <div class="hero__slide is-active" aria-roledescription="slide" aria-label="1 of 3">
@@ -398,6 +447,9 @@
         <a href="#airport-transfer" data-tab-link="airport">Airport Transfer</a>
         <a href="#hotel-packages" data-tab-link="hotel">Hotel + Packages</a>
         <a href="#ground-packages" data-tab-link="ground">Snorkeling Trips</a>
+        <p class="fcol__title fcol__title--next">Travel Guides</p>
+        <a href="/ferry-kuala-besut-perhentian">Ferry: Kuala Besut to Perhentian</a>
+        <a href="/kuala-besut-jetty">Kuala Besut Jetty guide</a>
       </nav>
 
       <div class="fcol">
