@@ -125,7 +125,7 @@ function fMonthHTML(y, m) {
     const off = offSeason(date);
     html += `<button type="button" class="cal__day${inRange ? " in-range" : ""}${off ? " is-off" : ""}" data-fday="${y}-${m}-${d}"
       aria-label="${fmtDate(date)}${off ? ` (${tx("off season")})` : isStart ? ` (${tx("depart")})` : isEnd ? ` (${tx("return")})` : ""}"
-      aria-pressed="${isStart || isEnd}" ${off || (isBookable(date) && !beforeDepart) ? "" : "disabled"}>${d}</button>`;
+      aria-pressed="${Boolean(isStart || isEnd)}" ${off || (isBookable(date) && !beforeDepart) ? "" : "disabled"}>${d}</button>`;
   }
   const title = new Date(y, m, 1).toLocaleDateString(LOCALE, { month: "long", year: "numeric" });
   return `<div class="fcal__month"><p>${title}</p>
@@ -261,7 +261,7 @@ $("fDepSlots").addEventListener("click", (e) => {
   if (!b) return;
   ferry.departTime = b.dataset.dep;
   renderDepSlots(); renderFerryPanel();
-  setTimeout(() => { const n = nextFerryStep(); n === "ret" ? fToggle("ret", true) : fToggle("dep", false); }, 200);
+  setTimeout(() => { const n = nextFerryStep(); n === "ret" || n === "pax" ? fToggle(n, true) : fToggle("dep", false); }, 200);   // one-way: passengers next
 });
 $("fRetSlots").addEventListener("click", (e) => {
   const b = e.target.closest("[data-ret]");
@@ -690,11 +690,17 @@ const burger = $("burger");
 // languages), use the burger menu instead. Measured with the full menu showing.
 function fitNav() {
   if (matchMedia("(max-width: 1000px)").matches) { nav.classList.remove("nav--burger"); return; }
-  nav.classList.remove("nav--burger");
+  nav.classList.remove("nav--burger", "nav--compact");
   const inner = nav.querySelector(".nav__inner");
-  const used = [...inner.children].filter(c => getComputedStyle(c).display !== "none").reduce((w, c) => w + c.getBoundingClientRect().width, 0);
-  const brandOk = nav.querySelector(".brand").getBoundingClientRect().width > 40;
-  if (!brandOk || used + 60 > inner.clientWidth) nav.classList.add("nav--burger");
+  const fits = () => {
+    const used = [...inner.children].filter(c => getComputedStyle(c).display !== "none").reduce((w, c) => w + c.getBoundingClientRect().width, 0);
+    return nav.querySelector(".brand").getBoundingClientRect().width > 40 && used + 60 <= inner.clientWidth;
+  };
+  if (fits()) return;
+  nav.classList.add("nav--compact");   // longer languages (BM, FR, IT): tighter link spacing first
+  if (fits()) return;
+  nav.classList.remove("nav--compact");
+  nav.classList.add("nav--burger");
 }
 fitNav();
 addEventListener("resize", fitNav);
@@ -1522,7 +1528,7 @@ function airportQuote(p, type, adults, children, ways) {
       const off = offSeason(date);
       html += `<button type="button" class="cal__day${inRange ? " in-range" : ""}${off ? " is-off" : ""}" data-aday="${y}-${m}-${d}"
         aria-label="${fmtDate(date)}${off ? ` (${tx("off season")})` : isStart ? ` (${tx("pick-up")})` : isEnd ? ` (${tx("return")})` : ""}"
-        aria-pressed="${isStart || isEnd}" ${off || (isBookable(date) && !before) ? "" : "disabled"}>${d}</button>`;
+        aria-pressed="${Boolean(isStart || isEnd)}" ${off || (isBookable(date) && !before) ? "" : "disabled"}>${d}</button>`;
     }
     const title = new Date(y, m, 1).toLocaleDateString(LOCALE, { month: "long", year: "numeric" });
     return `<div class="fcal__month"><p>${title}</p>

@@ -969,3 +969,6 @@ html[lang="ar"] body { line-height: 1.7; }
 [dir="rtl"] .bk__phone { direction: ltr; }
 [dir="rtl"] input[dir="ltr"]:placeholder-shown { direction: rtl; }
 [dir="rtl"] input[type="tel"]:placeholder-shown { direction: ltr; }
+/* Desktop menu: tighter spacing when the links of a longer language would not fit (before the burger) */
+.nav.nav--compact .nav__links { gap: 16px; }
+.nav.nav--compact .nav__links a { font-size: 14px; }

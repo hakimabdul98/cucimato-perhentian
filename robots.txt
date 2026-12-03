@@ -1,5 +1,9 @@
 User-agent: *
 Disallow: /api/
 Disallow: /payment
+Disallow: /ms/payment
+Disallow: /ar/payment
+Disallow: /fr/payment
+Disallow: /it/payment
 
 Sitemap: https://cucimatoperhentianisland.my/sitemap.xml

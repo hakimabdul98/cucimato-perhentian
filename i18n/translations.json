@@ -500,8 +500,8 @@
  "Book Perhentian Island ferry tickets from Kuala Besut, snorkeling trips to Perhentian, Rawa and Redang, and airport transfers. Pay online and get your e-ticket by email.": {
   "ms": "Tempah tiket feri Pulau Perhentian dari Kuala Besut, trip snorkeling ke Perhentian, Rawa dan Redang, serta transfer lapangan terbang. Bayar dalam talian dan terima e-tiket melalui e-mel.",
   "ar": "احجز تذاكر العبّارة إلى جزيرة برهنتيان من كوالا بسوت، ورحلات الغطس السطحي إلى برهنتيان وراوا وريدانغ، والنقل من المطار. ادفع عبر الإنترنت واستلم تذكرتك الإلكترونية بالبريد الإلكتروني.",
-  "fr": "Réservez vos billets de ferry pour l'île de Perhentian depuis Kuala Besut, vos sorties snorkeling à Perhentian, Rawa et Redang, et vos transferts aéroport. Payez en ligne et recevez votre billet électronique par e-mail.",
-  "it": "Prenota i biglietti del traghetto per l'isola di Perhentian da Kuala Besut, le escursioni di snorkeling a Perhentian, Rawa e Redang e i transfer aeroportuali. Paga online e ricevi il biglietto elettronico via email."
+  "fr": "Billets de ferry Kuala Besut – Perhentian, sorties snorkeling à Perhentian, Rawa et Redang, et transferts aéroport. Paiement en ligne, billet par e-mail.",
+  "it": "Biglietti del traghetto Kuala Besut – Perhentian, snorkeling a Perhentian, Rawa e Redang e transfer aeroportuali. Paga online e ricevi il biglietto via email."
  },
  "Book a ferry": {
   "ms": "Tempah feri",
@@ -1412,8 +1412,8 @@
  "Kuala Besut Jetty (Jeti Kuala Besut), the boat jetty for Perhentian Island: how to get there from Kota Bharu (KBR) and Kuala Terengganu (TGG) airports, van times and prices, what to pay at the jetty and boat times.": {
   "ms": "Jeti Kuala Besut, jeti bot ke Pulau Perhentian: cara ke sana dari lapangan terbang Kota Bharu (KBR) dan Kuala Terengganu (TGG), waktu dan harga van, bayaran di jeti dan waktu bot.",
   "ar": "رصيف كوالا بسوت (Jeti Kuala Besut)، رصيف القوارب إلى جزيرة برهنتيان: كيفية الوصول إليه من مطاري كوتا بارو (KBR) وكوالا ترنغانو (TGG)، ومواعيد الفانات وأسعارها، وما تدفعه عند الرصيف، ومواعيد القوارب.",
-  "fr": "La jetée de Kuala Besut (Jeti Kuala Besut), point de départ des bateaux pour l'île de Perhentian : comment s'y rendre depuis les aéroports de Kota Bharu (KBR) et de Kuala Terengganu (TGG), horaires et prix des vans, ce qu'il faut payer à la jetée et horaires des bateaux.",
-  "it": "Il molo di Kuala Besut (Jeti Kuala Besut), da cui partono le barche per l'isola di Perhentian: come arrivarci dagli aeroporti di Kota Bharu (KBR) e Kuala Terengganu (TGG), orari e prezzi dei van, cosa pagare al molo e orari delle barche."
+  "fr": "Jetée de Kuala Besut, départ des bateaux pour Perhentian : accès depuis les aéroports KBR et TGG, vans, frais à payer sur place et horaires des bateaux.",
+  "it": "Molo di Kuala Besut, partenza delle barche per Perhentian: come arrivare dagli aeroporti KBR e TGG, van, costi da pagare al molo e orari delle barche."
  },
  "Kuala Besut Jetty Guide: Getting There & Boats to Perhentian": {
   "ms": "Panduan Jeti Kuala Besut: Cara ke Sana & Bot ke Perhentian",
@@ -1424,8 +1424,8 @@
  "Kuala Besut Jetty Guide: Getting There & Boats to Perhentian | Cucimato": {
   "ms": "Panduan Jeti Kuala Besut: Cara ke Sana & Bot ke Perhentian | Cucimato",
   "ar": "دليل رصيف كوالا بسوت: كيفية الوصول والقوارب إلى برهنتيان | Cucimato",
-  "fr": "Guide de la jetée de Kuala Besut : s'y rendre et bateaux pour Perhentian | Cucimato",
-  "it": "Guida al molo di Kuala Besut: come arrivare e barche per Perhentian | Cucimato"
+  "fr": "Jetée de Kuala Besut : accès et bateaux pour Perhentian | Cucimato",
+  "it": "Molo di Kuala Besut: come arrivare e barche per Perhentian | Cucimato"
  },
  "Kuala Besut Jetty guide": {
   "ms": "Panduan Jeti Kuala Besut",
@@ -1754,8 +1754,8 @@
  "Perhentian Island Ferry from Kuala Besut Jetty: 2027 Times & Prices | Cucimato": {
   "ms": "Feri ke Pulau Perhentian dari Jeti Kuala Besut: Waktu & Harga 2027 | Cucimato",
   "ar": "العبّارة إلى جزيرة برهنتيان من رصيف كوالا بسوت: المواعيد والأسعار 2027 | Cucimato",
-  "fr": "Ferry pour l'île de Perhentian depuis la jetée de Kuala Besut : horaires et tarifs 2027 | Cucimato",
-  "it": "Traghetto per l'isola di Perhentian dal molo di Kuala Besut: orari e prezzi 2027 | Cucimato"
+  "fr": "Ferry Kuala Besut – Perhentian : horaires et tarifs 2027 | Cucimato",
+  "it": "Traghetto Kuala Besut – Perhentian: orari e prezzi 2027 | Cucimato"
  },
  "Perhentian Island Snorkeling Trip": {
   "ms": "Trip Snorkeling Pulau Perhentian",
@@ -2552,8 +2552,8 @@
  "Speedboat ferry from Kuala Besut Jetty to Perhentian Island (Pulau Perhentian): 2027 boat times, ticket prices (return RM80 adult, RM50 child), what is not included and how to book your ferry ticket online.": {
   "ms": "Feri bot laju dari Jeti Kuala Besut ke Pulau Perhentian: waktu bot 2027, harga tiket (pergi-balik RM80 dewasa, RM50 kanak-kanak), apa yang tidak termasuk dan cara menempah tiket feri dalam talian.",
   "ar": "القارب السريع من رصيف كوالا بسوت إلى جزيرة برهنتيان (Pulau Perhentian): مواعيد 2027، وأسعار التذاكر (ذهاب وعودة 80 رنغيت للبالغ و50 رنغيت للطفل)، وما لا يشمله السعر، وكيفية حجز تذكرتك عبر الإنترنت.",
-  "fr": "Ferry en bateau rapide de la jetée de Kuala Besut à l'île de Perhentian (Pulau Perhentian) : horaires 2027, prix des billets (aller-retour 80 RM adulte, 50 RM enfant), ce qui n'est pas inclus et comment réserver votre billet en ligne.",
-  "it": "Traghetto in motoscafo dal molo di Kuala Besut all'isola di Perhentian (Pulau Perhentian): orari 2027, prezzi dei biglietti (andata e ritorno 80 RM adulto, 50 RM bambino), cosa non è incluso e come prenotare il biglietto online."
+  "fr": "Ferry rapide de la jetée de Kuala Besut à l'île de Perhentian : horaires 2027, prix (aller-retour 80 RM adulte, 50 RM enfant) et réservation en ligne.",
+  "it": "Traghetto veloce dal molo di Kuala Besut all'isola di Perhentian: orari 2027, prezzi (andata e ritorno 80 RM adulto, 50 RM bambino) e prenotazione online."
  },
  "Speedboats to Perhentian Island (Pulau Perhentian) leave from Kuala Besut Jetty in Terengganu. Cucimato is a local agent at the jetty, running since 2018. You can book a return or one-way ferry ticket online, pay by FPX, DuitNow QR, e-wallet or card, and get your e-ticket by email.": {
   "ms": "Bot laju ke Pulau Perhentian bertolak dari Jeti Kuala Besut di Terengganu. Cucimato ialah ejen tempatan di jeti ini sejak 2018. Anda boleh menempah tiket feri pergi-balik atau sehala dalam talian, membayar melalui FPX, DuitNow QR, e-dompet atau kad, dan menerima e-tiket melalui e-mel.",
