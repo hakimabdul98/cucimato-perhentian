@@ -52,6 +52,7 @@
     .btn--wa { background: var(--wa); border-color: var(--wa); }
     .btn--line { background: #fff; color: var(--ink); border-color: var(--line); }
   </style>
+  <script src="/meta-pixel.js?v=1"></script>
 </head>
 <body>
   <main class="card" id="card" aria-live="polite">
@@ -138,6 +139,14 @@
       });
     }
     if (d.status === "completed") {
+      // Meta Pixel: count each paid booking once per browser, even if this page is reloaded
+      const key = "cm-purchase-" + id;
+      let counted = false;
+      try { counted = Boolean(localStorage.getItem(key)); } catch (e) {}
+      if (!counted && window.cmTrack) {
+        try { window.cmTrack("Purchase", { value: Number(d.amount) || 0, currency: d.currency || "MYR", content_name: d.purpose || "", content_type: "product" }, id); } catch (e) {}
+        try { localStorage.setItem(key, "1"); } catch (e) {}
+      }
       return show({
         kind: "ok", title: tx("Payment received"),
         text: tx("Thank you! Your confirmation and e-ticket are on their way to your email."),

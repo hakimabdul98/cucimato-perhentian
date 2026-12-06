@@ -39,9 +39,14 @@ const dowHTML = () => `<div class="cal__grid cal__dow" aria-hidden="true">${DOW.
 
 /* ---------- Hero tabs (Book a ferry / Hotel + Packages / Ground Packages / Ferry Schedule) ---------- */
 const heroTabs = [...document.querySelectorAll(".htab")];
+// Meta Pixel (meta-pixel.js): does nothing until a Pixel ID is set there
+const track = (name, params, eventID) => { try { window.cmTrack?.(name, params, eventID); } catch {} };
+const TAB_CONTENT = { ferry: "Ferry Ticket", airport: "Airport Transfer", hotel: "Hotel + Packages", ground: "Ferry + Snorkeling Packages" };
+const tabsSeen = new Set();
 function selectTab(name) {
   heroTabs.forEach(t => t.setAttribute("aria-selected", String(t.dataset.tab === name)));
   ["ferry", "airport", "hotel", "ground", "schedule"].forEach(p => { $("panel-" + p).hidden = p !== name; });
+  if (TAB_CONTENT[name] && !tabsSeen.has(name)) { tabsSeen.add(name); track("ViewContent", { content_name: TAB_CONTENT[name], content_category: name }); }
 }
 heroTabs.forEach(tab => tab.addEventListener("click", () => selectTab(tab.dataset.tab)));
 
@@ -996,6 +1001,7 @@ function openBooking(mode, id = "") {
   bk.snorkDay = 0; bk.snorkDayPicked = false; normalisePlan();
   renderBooking();
   bkSheet.showModal();
+  try { track("AddToCart", { content_name: bkItem(true).name, content_category: mode, currency: "MYR" }); } catch {}
 }
 
 function bkPrice() {
@@ -1302,7 +1308,10 @@ async function bkSubmit() {
     const pay = await startPayment();
     if (pay.url) {
       bk.payRef = pay.reference;           // the server already handed the trip to the booking app
-      location.href = pay.url;             // HitPay secure checkout
+      track("InitiateCheckout", { value: Number(pay.amount) || 0, currency: "MYR", content_name: bkItem(true).name, content_category: bk.mode,
+        num_items: (Number(bk.adults) || 0) + (Number(bk.children) || 0) || undefined }, pay.id);
+      // a short pause so the ad event leaves before the page changes (none when the pixel is off)
+      setTimeout(() => { location.href = pay.url; }, window.fbq ? 400 : 0);   // HitPay secure checkout
       return;
     }
     bk.sending = false;
@@ -1314,6 +1323,7 @@ async function bkSubmit() {
   try {
     await sendBookingForm();
     bk.done = true;
+    track("Lead", { content_name: bkItem(true).name, content_category: bk.mode });   // booking sent without online payment (hotel request, invoice by email)
   } catch {
     bk.error = tx(bk.mode === "hotel" ? "We couldn't send your request. Please check your connection, or <a>WhatsApp us</a>." : "We couldn't send your booking. Please check your connection, or <a>WhatsApp us</a>.").replace("<a>", `<a href="${waLink(MSG_GENERAL)}" target="_blank" rel="noopener">`);
   }
