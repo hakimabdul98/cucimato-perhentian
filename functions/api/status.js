@@ -1,6 +1,7 @@
 /* GET /api/status?id=<payment request id> — ask HitPay for the real status.
    Used by payment.html, because the redirect back from HitPay alone can be faked. */
 import { API_BASE, hitpayHeaders, hmacHex, json, payMode, safeEqual, tellBookingApp } from "../_lib/hitpay.js";
+import { metaPurchase, metaUserData } from "../_lib/meta.js";
 
 export async function onRequestGet({ request, env, waitUntil }) {
   const qs = new URL(request.url).searchParams;
@@ -23,6 +24,17 @@ export async function onRequestGet({ request, env, waitUntil }) {
   // The app itself calls with quiet=1 so this never loops; repeats are ignored by the app.
   if (d.status === "completed" && !qs.get("quiet")) {
     waitUntil(tellBookingApp({ stage: "completed", paymentId: id, reference: d.reference_number }));
+    // Meta Conversions API: server copy of the Purchase the page sends with the Pixel (same event id, so counted once).
+    // Sent from here because this request comes from the customer's own browser (needed to match the ad click),
+    // and it still arrives when an ad blocker or the phone's tracking protection stops the Pixel.
+    waitUntil((async () => {
+      const r = await metaPurchase(env, {
+        eventId: id, value: d.amount, currency: d.currency, contentName: d.purpose,
+        sourceUrl: request.headers.get("referer") || `${new URL(request.url).origin}/payment`,
+        userData: await metaUserData(request, { email: d.email, name: d.name }),
+      });
+      console.log("meta capi", id, JSON.stringify(r));
+    })());
   }
   return json({
     status: d.status,                       // pending | completed | ...
