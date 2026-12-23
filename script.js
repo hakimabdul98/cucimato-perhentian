@@ -412,12 +412,13 @@ const GROUND_INCLUDES = [
   "Free gift",
 ];
 
-/* Snorkeling plan: Ferry + snorkeling packages, and snorkeling add-ons on a return ferry.
+/* Snorkeling plan: Ferry + snorkeling packages only. A plain ferry ticket has no snorkeling add-on
+   (since Dec 2026: guests who want snorkeling book the package).
    Trips start at 9:00 AM (Redang) or 10:00 AM (Perhentian, Rawa). One trip per day.
    Day 1 (arrival day): the 8:00 AM boat for Redang, the 8:00 or 9:00 AM boat for Perhentian/Rawa.
    Last day (going home): no snorkeling, guests just enjoy the island.
    Packages: 2D1N = package trip on day 1, no add-on. 3D2N or longer: any day but the last, plus one
-   add-on of another island. Add-ons are only for return ferry tickets (never one-way).
+   add-on of another island.
    Keep in step with SNORKEL in functions/_lib/pricing.js. */
 const SNORKEL = {
   start: { perhentian: "10:00 AM", rawa: "10:00 AM", redang: "9:00 AM" },
@@ -427,9 +428,9 @@ const SNORKEL_WA_MSG = "Hi Cucimato! I'd like to arrange my snorkeling trip.\nBo
 const islandName = (id) => ({ perhentian: "Perhentian Island", rawa: "Rawa Island", redang: "Redang Island" }[id] || id);
 const isoAdd = (iso, n) => { const d = fromIso(iso); d.setDate(d.getDate() + n); return isoDate(d); };
 const joinOr = (a) => { a = a.map(ltr); return a.length > 1 ? a.slice(0, -1).join(tx(", ")) + tx(" or ") + a[a.length - 1] : a[0]; };
-// Days of the stay (day 1 = travel date). Empty when days can't be planned (one-way ferry, dates not chosen).
+// Days of the stay (day 1 = travel date). Empty when days can't be planned (plain ferry ticket, dates not chosen).
 function planDays() {
-  if (bk.mode !== "ground" && !(bk.mode === "ferry" && !bk.oneway)) return [];
+  if (bk.mode !== "ground") return [];
   if (!bk.start || !bk.end || bk.end < bk.start) return [];
   const n = Math.round((fromIso(bk.end) - fromIso(bk.start)) / 864e5) + 1;
   return Array.from({ length: n }, (_, k) => ({ day: k + 1, date: isoAdd(bk.start, k) }));
@@ -443,17 +444,15 @@ function planTrips() {
   for (const [id, n] of bk.ferryAddons || []) t.push({ id, day: n.day || 0, included: false });
   return t;
 }
-// Why trip `id` can't be on `day` ("" = fine). Ferry: boat times are fixed in the panel, so they count too.
+// Why trip `id` can't be on `day` ("" = fine).
 function dayProblem(id, day, nDays, others) {
   if (day >= nDays) return tx("last day");
   if (others.some(o => o.day === day)) return tx("another trip that day");
-  if (bk.mode === "ferry" && day === 1 && bk.dep && !SNORKEL.early[id].includes(bk.dep)) return tx("needs the {times} boat", { times: joinOr(SNORKEL.early[id]) });
   return "";
 }
-// Snorkeling trips a customer may add. Ferry: return tickets with at least one free day. Packages: 3D2N or longer, another island.
+// Snorkeling trips a customer may add. Packages: 3D2N or longer, another island.
 function addonChoices() {
   const n = planDays().length;
-  if (bk.mode === "ferry") return !bk.oneway && n >= 2 ? FERRY_ADDONS : [];
   if (bk.mode !== "ground" || n === 2) return [];
   return FERRY_ADDONS.filter(a => a.id !== bk.id);
 }
@@ -993,7 +992,8 @@ function bkItem(en = false) {
 }
 
 function openBooking(mode, id = "") {
-  Object.assign(bk, { mode, id, error: "", done: false, sending: false, addons: new Set(), ferryAddons: new Map(), promoCode: "", promoApplied: null, promoMsg: "", promoBusy: false });
+  Object.assign(bk, { mode, id, error: "", done: false, sending: false, addons: new Set(), ferryAddons: new Map(), promoCode: "", promoApplied: null, promoMsg: "", promoBusy: false,
+    van: { on: false, airport: "KBR", service: "shared", ways: "both", time: "" } });
   bk.oneway = mode === "ferry" && isOneWay();
   bk.toJetty = mode === "ferry" && toJetty();
   if (mode === "ferry") Object.assign(bk, { start: isoDate(ferry.depart), end: isoDate(bk.oneway ? ferry.depart : ferry.ret), dep: ferry.departTime || "", ret: bk.oneway ? "" : ferry.returnTime || "", adults: ferry.adults, children: ferry.children });
@@ -1009,7 +1009,7 @@ function bkPrice() {
   if (bk.mode === "ferry") {
     const f = ferryPrice();
     if (f.total == null) return f;
-    const extra = addonLines();
+    const extra = [...addonLines(), ...vanLines()];
     return { lines: [...f.lines, ...extra], total: f.total + extra.reduce((t, l) => t + l[1], 0) };
   }
   return bkPriceOther();
@@ -1040,7 +1040,7 @@ function bkPriceOther() {
     const t = GROUND_TRIPS.find(x => x.id === bk.id), p = t.price, c = t.child;
     if (!p) return { lines: [], total: null };
     if (c == null) return { lines: [[`${rm(p)} × ${paxText(bk.adults, 0, true)}`, bk.adults * p]], total: bk.adults * p, childNote: bk.children > 0 };
-    const extra = addonLines();
+    const extra = [...addonLines(), ...vanLines()];
     return { lines: [[`${rm(p)} × ${paxText(bk.adults, 0, true)}`, bk.adults * p], ...(bk.children ? [[`${rm(c)} × ${paxText(0, bk.children, true)}`, bk.children * c]] : []), ...extra],
       total: bk.adults * p + bk.children * c + extra.reduce((t, l) => t + l[1], 0) };
   }
@@ -1054,6 +1054,7 @@ function bkSumHTML(price) {
     ${price.total != null && payMode() && bk.promoApplied ? (promoShort(price.total)
       ? `<div class="muted"><span>${tx("Promo {code}: min. spend {min}", { code: esc(bk.promoApplied.code), min: rm(bk.promoApplied.minSpend) })}</span><span>${tx("Not yet")}</span></div>`
       : `<div class="bk__off"><span>${tx("Promo {code}", { code: esc(bk.promoApplied.code) })} (${esc(promoLabel(bk.promoApplied))})</span><span>−${rm(promoOff(price.total))}</span></div>`) : ""}
+    ${bk.promoApplied && vanTotal() ? `<div class="muted"><span>${tx("The promo code applies to the ferry part only, not the airport transfer.")}</span></div>` : ""}
     ${price.total != null && payMode() ? `<div><span>${tx("Transaction fee ({p}%)", { p: PAY.feePercent })}</span><span>${rm(txnFee(Math.round((price.total - promoOff(price.total)) * 100) / 100))}</span></div>` : ""}
     ${price.total != null ? `<div class="t"><span>${tx(payMode() ? "Total to pay" : "Estimated total")}</span><span>${rm(payMode() ? payTotal(price.total) : price.total)}</span></div>` : `<div class="t"><span>${tx("Price")}</span><span>${tx("On request")}</span></div>`}`;
 }
@@ -1073,7 +1074,7 @@ function renderBooking() {
         <h3 class="bk__title" id="bkTitle">${esc(it.name)}</h3>
         <p class="bk__sub">${it.sub}</p>
       </div>
-      ${bk.mode === "ferry" ? ferryTripSummary() + (payMode() && addonChoices().length ? ferryAddonPicker() + (planDays().length && bk.ferryAddons?.size ? `<div class="bk__snork" id="bkSnork">${snorkelNote()}</div>` : `<div id="bkSnork" hidden></div>`) : "") : bk.mode === "airport" ? airportTripSummary() : `<div class="bk__grid">
+      ${bk.mode === "ferry" ? ferryTripSummary() : bk.mode === "airport" ? airportTripSummary() : `<div class="bk__grid">
         <label class="bk__f">${tx(hotel ? "Check-in" : "Depart Date")}<input type="date" name="start" min="${min}" max="${max}" value="${bk.start}" required></label>
         <label class="bk__f">${tx(hotel ? "Check-out" : "Return Date")}<input type="date" name="end" min="${bk.start || min}" max="${max}" value="${bk.end}" required></label>
       </div>
@@ -1085,6 +1086,7 @@ function renderBooking() {
         <small class="bk__hint">${tx("Times follow our ferry schedule. If anything changes, we'll WhatsApp you.")}</small></div>`}
       <div class="bk__grid">${pax("adults", tx("Adults"), tx("e.g. 2"))}${pax("children", tx("Children (1–9 years)"), "0")}</div>
       ${bk.mode === "ground" ? `<div class="bk__planbox"><div id="bkIncl">${includedRow()}</div>${payMode() ? `<div id="bkFAddonWrap" data-key="${addonChoices().map(a => a.id).join()}">${ferryAddonPicker()}</div>` : ""}<div class="bk__snork" id="bkSnork">${snorkelNote()}</div></div>` : ""}`}
+      ${vanMode() ? `<section class="bk__van" id="bkVan">${vanBox()}</section>` : ""}
       ${hotel ? `<details class="bk__dd"><summary><span class="bk__ddlbl">${tx("Add-on activities (optional)")}</span><strong id="bkAddonVal">${addonSummary()}</strong></summary>
         <div class="bk__ddlist">${ADDONS.map(a => `<label class="bk__ddopt"><input type="checkbox" data-bkaddon="${esc(a.value)}"${bk.addons.has(a.value) ? " checked" : ""}><span>${esc(tx(a.label || a.value))}</span>${a.price ? `<small>+${rm(a.price)}${a.unit ? "/" + tx(a.unit) : ""}</small>` : ""}</label>`).join("")}</div></details>`
         : bk.mode === "airport" ? "" : `<label class="bk__f">${tx("Where are you staying? (optional)")}<input type="text" name="stay" value="${esc(bk.stay)}" placeholder="${tx("Resort or hotel name")}" autocomplete="off"></label>`}
@@ -1110,7 +1112,7 @@ function renderBooking() {
     </form>`;
 }
 
-// Snorkeling add-ons (Book a ferry, and a second island on Ferry + snorkeling packages): tick-list dropdown
+// Snorkeling add-ons (a second island on Ferry + snorkeling packages): tick-list dropdown
 const ferryAddonSummary = () => {
   const names = FERRY_ADDONS.filter(a => bk.ferryAddons?.has(a.id)).map(a => tx(a.name.replace(" Snorkeling Trip", "")));
   return names.length ? tx("{islands} snorkeling", { islands: names.join(tx(", ")) }) : tx("Select a trip");
@@ -1119,7 +1121,7 @@ const addonListHTML = () => addonChoices().map(a => `<label class="bk__ddopt"><i
 function ferryAddonPicker() {
   const ground = bk.mode === "ground";
   if (!addonChoices().length) return "";
-  return `<details class="bk__dd"><summary><span class="bk__ddlbl">${tx(ground ? "Add another island's snorkeling (optional)" : "Add-on snorkeling trip (optional)")}</span><strong id="bkFAddonVal">${ferryAddonSummary()}</strong></summary>
+  return `<details class="bk__dd"><summary><span class="bk__ddlbl">${tx("Add another island's snorkeling (optional)")}</span><strong id="bkFAddonVal">${ferryAddonSummary()}</strong></summary>
     <div class="bk__ddlist" id="bkFAddonList">${addonListHTML()}</div></details>
     <div id="bkFAddonPax">${ferryAddonPax()}</div>
     `;
@@ -1178,12 +1180,78 @@ const airLeaves = (a) => a.trip === "return" || !a.fromAirport;   // a leg ends 
 function airportExtraFields() {
   const a = bk.air;
   if (!a.isAirport) return `<label class="bk__f">${tx("Hotel or address in {city}", { city: esc(a.city) })}<input type="text" name="address" value="${esc(bk.address || "")}" placeholder="${tx("Where we pick you up / drop you off")}" autocomplete="street-address" required></label>`;
+  return flightFields(airArrives(a), airLeaves(a), a.place);
+}
+// Arrival / departure flight boxes (Airport Transfer, and the airport transfer added to a ferry booking)
+function flightFields(arrives, leaves, place) {
   const flight = (key, label) => `<div><p class="bk__lbl">${label}</p><div class="bk__grid">
       <label class="bk__f"><span class="sr-only">${tx("Flight number")}</span><input type="text" name="${key}Flight" value="${esc(bk[key + "Flight"] || "")}" placeholder="${tx("Flight number")}" autocomplete="off" autocapitalize="characters" required></label>
       <label class="bk__f"><span class="sr-only">${tx("Airline")}</span><input type="text" name="${key}Airline" list="bkAirlines" value="${esc(bk[key + "Airline"] || "")}" placeholder="${tx("Airline")}" autocomplete="off" required></label>
     </div><small class="bk__hint">${tx("e.g. AK6220 · AirAsia")}</small></div>`;
-  return `${airArrives(a) ? flight("arr", tx("Arrival flight · landing at {place}", { place: esc(tx(a.place)) })) : ""}${airLeaves(a) ? flight("dep", tx("Departure flight · from {place}", { place: esc(tx(a.place)) })) : ""}
+  return `${arrives ? flight("arr", tx("Arrival flight · landing at {place}", { place: esc(tx(place)) })) : ""}${leaves ? flight("dep", tx("Departure flight · from {place}", { place: esc(tx(place)) })) : ""}
     <datalist id="bkAirlines">${AIRPORT.airlines.map(x => `<option value="${x}">`).join("")}</datalist>`;
+}
+
+/* ---------- Airport transfer added to a ferry ticket or a ferry + snorkeling package (one payment) ----------
+   Dates and passengers follow the ferry. bk.van keeps what the guest picked; vanPlan() works out what is
+   really possible for the boat times and group size. Same rules as readTransfer() in functions/_lib/pricing.js. */
+const vanMode = () => (bk.mode === "ferry" || bk.mode === "ground") && payMode();
+const mins = (t) => { const [h, m] = t.split(/[: ]/).map(Number); return (h % 12 + (t.endsWith("PM") ? 12 : 0)) * 60 + m; };
+function vanPlan() {
+  const v = bk.van;
+  if (!v?.on || !vanMode()) return null;
+  const a = AIRPORT.places.find(x => x.code === v.airport), pax = bk.adults + bk.children;
+  const sharedOk = Boolean(a.shared) && (pax === 0 || pax >= AIRPORT.sharedMin);
+  const service = sharedOk ? v.service : "private", shared = service === "shared";
+  const ways = bk.oneway ? (bk.toJetty ? "from" : "to") : v.ways;
+  const to = ways !== "from", from = ways !== "to";
+  const lead = AIRPORT.leadHours[a.code] * 60;
+  const times = !to || !bk.dep ? [] : (shared ? AIRPORT.sharedTimes.fromPlace : AIRPORT.privateTimes).filter(t => mins(t) + lead <= mins(bk.dep));
+  // suggested pick-up: the latest one with an extra hour to spare, else the latest that fits
+  const time = times.includes(v.time) ? v.time : times.filter(t => mins(t) + lead + 60 <= mins(bk.dep)).pop() || times[times.length - 1] || "";
+  const backBoat = bk.oneway ? bk.dep : bk.ret;
+  const backTime = from && backBoat ? (shared ? AIRPORT.sharedTimes.fromJetty : AIRPORT.jettyTimes).find(t => mins(t) > mins(backBoat)) || "" : "";
+  const wait = (to && !bk.dep) || (from && !backBoat);
+  let error = "";
+  if (pax > AIRPORT.maxPax || (!shared && pax > 15)) error = tx("Your group is too big to book the transfer here. Please untick it and WhatsApp us.");
+  else if (to && bk.dep && !times.length) error = shared ? tx("No shared transfer reaches the jetty in time for the {time} boat. Please choose private or a later boat.", { time: ltr(bk.dep) })
+    : tx("No airport transfer reaches the jetty in time for the {time} boat. Please choose a later boat.", { time: ltr(bk.dep) });
+  else if (from && backBoat && !backTime) error = tx("There is no airport transfer after the {time} boat. Please choose an earlier boat.", { time: ltr(backBoat) });
+  const q = pax && !error ? airportQuote(a, service, bk.adults, bk.children, ways === "both" ? 2 : 1) : null;
+  return { a, service, ways, to, from, sharedOk, times, time, backBoat, backTime, wait, error, lines: q?.total != null ? q.lines : [], total: q?.total || 0 };
+}
+const vanTotal = () => vanPlan()?.total || 0;
+const vanLines = () => (vanPlan()?.lines || []).map(([label, n]) => [`${tx("Airport Transfer")} · ${label}`, n]);
+function vanBox() {
+  const p = vanPlan();
+  const head = `<label class="bk__vantop"><input type="checkbox" data-van="on"${bk.van.on ? " checked" : ""}><span><strong>${tx("Add airport transfer (optional)")}</strong><small>${tx("Between KBR or TGG airport and Kuala Besut Jetty. Pay together with your ferry.")}</small></span></label>`;
+  if (!p) return head;
+  const sel = (key, label, cur, opts) => `<label class="bk__f">${label}<select data-van="${key}">${opts.map(([v, t, off]) => `<option value="${v}"${v === cur ? " selected" : ""}${off ? " disabled" : ""}>${t}</option>`).join("")}</select></label>`;
+  const WAYS = [["both", tx("Both ways")], ["to", tx("Airport to jetty")], ["from", tx("Jetty to airport")]];
+  const day = (iso) => iso ? shortDate(fromIso(iso)) : "";
+  const legs = [
+    ...(p.to && p.time ? [[day(bk.start), tx("{time} pick-up at {airport}, then the {boat} boat to the island", { time: ltr(p.time), airport: tx(p.a.short), boat: ltr(bk.dep) })]] : []),
+    ...(p.from && p.backTime ? [[day(bk.oneway ? bk.start : bk.end), tx("{boat} boat from the island, then {time} pick-up at the jetty to {airport}", { boat: ltr(p.backBoat), time: ltr(p.backTime), airport: tx(p.a.short) })]] : []),
+  ];
+  return `${head}
+    ${sel("airport", tx("Airport"), p.a.code, AIRPORT.places.map(x => [x.code, tx(x.name)]))}
+    <div class="bk__grid">
+      ${sel("service", tx("Transfer Type"), p.service, [["shared", tx("Shared Trip"), !p.sharedOk], ["private", tx("Private Trip")]])}
+      ${sel("ways", tx("Which way?"), p.ways, bk.oneway ? WAYS.filter(w => w[0] === p.ways) : WAYS)}
+    </div>
+    ${p.sharedOk ? "" : `<small class="bk__hint">${tx(p.a.shared ? "Shared trips need at least 2 passengers." : "Only private trips from Kuala Terengganu Airport.")}</small>`}
+    ${p.error ? `<p class="bk__err">${p.error}</p>` : p.wait ? `<small class="bk__hint">${tx("Choose your boat times to see the pick-up times.")}</small>` : `
+    ${p.to ? sel("time", tx("Airport pick-up time"), p.time, p.times.map(t => [t, ltr(t)])) : ""}
+    <div class="bk__vanlegs">${legs.map(([d, t]) => `<div><small>${d}</small>${t}</div>`).join("")}</div>`}
+    ${p.error ? "" : flightFields(p.to, p.from, p.a.name)}`;
+}
+// Re-draw the airport transfer box (keeps the keyboard focus on the same field)
+function refreshVan() {
+  const box = $("bkVan");
+  if (!box) return;
+  const key = box.contains(document.activeElement) ? document.activeElement.dataset.van : "";
+  box.innerHTML = vanBox();
+  if (key) box.querySelector(`[data-van="${key}"]`)?.focus();
 }
 
 // Opened by the Airport Transfer panel when the trip has an online price
@@ -1216,11 +1284,18 @@ function bkValidate() {
     const n = planDays().length;
     if (n) for (const t of planTrips()) {
       const name = tx("{island} snorkeling", { island: tx(islandName(t.id)) });
-      if (!t.day) return tx(bk.mode === "ferry" ? "Please choose a day for the {name}, or change your boat times." : "Please choose a day for the {name}.", { name });
+      if (!t.day) return tx("Please choose a day for the {name}.", { name });
       if (t.day >= n) return tx("Snorkeling can't be on your last day. Please choose another day for the {name}.", { name });
       const why = dayProblem(t.id, t.day, n, planTrips().filter(o => o.id !== t.id && o.day));
       if (why) return tx("The {name} can't be on day {n}: {why}.", { name, n: t.day, why });
     }
+  }
+  const van = vanPlan();
+  if (van && bk.adults) {
+    const has = (k) => String(bk[k] || "").trim().length >= 2;
+    if (van.error) return van.error;
+    if (van.to && (!has("arrAirline") || !has("arrFlight"))) return tx("Please enter your arrival flight number and airline.");
+    if (van.from && (!has("depAirline") || !has("depFlight"))) return tx("Please enter your departure flight number and airline.");
   }
   if (bk.mode === "airport") {
     const a = bk.air, has = (k) => String(bk[k] || "").trim().length >= 2;
@@ -1261,8 +1336,9 @@ const txnFee = (base) => Math.round(base * PAY.feePercent) / 100;
 // "5% off" / "RM10 off" (+ ", min. spend RM130") in the guest's language, from the code's numbers
 const promoLabel = (p) => !p ? "" : (p.kind === "percent" ? tx("{n}% off", { n: p.value }) : tx("RM{n} off", { n: p.value }))
   + (p.minSpend ? tx(", min. spend RM{n}", { n: p.minSpend }) : "");
-const promoShort = (base) => Boolean(bk.promoApplied?.minSpend && base < bk.promoApplied.minSpend);
-const promoOff = (base) => { const p = bk.promoApplied; return !p || promoShort(base) ? 0 : Math.min(base, Math.round((p.kind === "percent" ? base * p.value / 100 : p.value) * 100) / 100); };
+// An airport transfer added to a ferry booking is never discounted: the code counts on the ferry part only
+const promoShort = (total) => Boolean(bk.promoApplied?.minSpend && total - vanTotal() < bk.promoApplied.minSpend);
+const promoOff = (total) => { const p = bk.promoApplied, base = total - vanTotal(); return !p || promoShort(total) ? 0 : Math.min(base, Math.round((p.kind === "percent" ? base * p.value / 100 : p.value) * 100) / 100); };
 const payTotal = (base) => { const net = Math.round((base - promoOff(base)) * 100) / 100; return Math.round((net + txnFee(net)) * 100) / 100; };
 // Ask the server once whether online payment is switched on (off on GitHub Pages or until HitPay is set up)
 fetch(PAY.endpoint, { cache: "no-store" })
@@ -1282,9 +1358,13 @@ function payPayload() {
         depAirline: airLeaves(a) ? f("depAirline") : "", depFlight: airLeaves(a) ? f("depFlight").toUpperCase() : "" } : { address: f("address") }) };
   }
   const addons = [...(bk.ferryAddons || new Map())].map(([id, n]) => ({ id, adults: n.adults, children: n.children, ...(planDays().length ? { day: n.day } : {}) })).filter(a => a.adults + a.children > 0);
-  if (bk.mode === "ground") return { type: "ground", package: bk.id, trip: "return", date: bk.start, returnDate: bk.end, time: bk.dep, returnTime: bk.ret,
+  const van = vanPlan(), fl = (k) => String(bk[k] || "").trim();
+  const transfer = van ? { transfer: { airport: van.a.code, service: van.service, ways: van.ways, time: van.time,
+    arrAirline: van.to ? fl("arrAirline") : "", arrFlight: van.to ? fl("arrFlight").toUpperCase() : "",
+    depAirline: van.from ? fl("depAirline") : "", depFlight: van.from ? fl("depFlight").toUpperCase() : "" } } : {};
+  if (bk.mode === "ground") return { ...transfer, type: "ground", package: bk.id, trip: "return", date: bk.start, returnDate: bk.end, time: bk.dep, returnTime: bk.ret,
     adults: bk.adults, children: bk.children, snorkelDay: bk.snorkDay, addons, stay: bk.stay.trim(), ...who, promo: bk.promoApplied?.code || "" };
-  return { type: "ferry", trip: bk.oneway ? "oneway" : "return", stay: bk.stay.trim(), direction: bk.toJetty ? "toJetty" : "toIsland",
+  return { ...transfer, type: "ferry", trip: bk.oneway ? "oneway" : "return", stay: bk.stay.trim(), direction: bk.toJetty ? "toJetty" : "toIsland",
     date: bk.start, returnDate: bk.end, time: bk.dep, returnTime: bk.ret, adults: bk.adults, children: bk.children, ...who, promo: bk.promoApplied?.code || "",
     addons };
 }
@@ -1354,7 +1434,9 @@ async function sendBookingForm() {
     p.append(F.ground, GROUND_FORM_NAME[bk.mode === "ferry" ? "ferry" : bk.id]);
     const oneWayTag = bk.oneway ? (bk.toJetty ? "ONE-WAY Perhentian → Kuala Besut" : "ONE-WAY Kuala Besut → Perhentian") : "";
     const payTag = bk.payRef ? `PAY ONLINE ${bk.payRef}` : "";
-    p.append(F.stay, [bk.stay.trim(), payTag, oneWayTag, `${bk.toJetty ? "Boat from island" : "Depart boat"}: ${bk.dep}`, bk.oneway ? "" : `Return boat: ${bk.ret}`,
+    const van = vanPlan(), fl = (k) => String(bk[k] || "").trim();
+    const vanTag = van ? `AIRPORT TRANSFER ${van.a.code} ${van.service}, ${[van.to ? `airport pick-up ${van.time} (${fl("arrFlight")} ${fl("arrAirline")})` : "", van.from ? `jetty pick-up ${van.backTime} (${fl("depFlight")} ${fl("depAirline")})` : ""].filter(Boolean).join(", ")}` : "";
+    p.append(F.stay, [bk.stay.trim(), vanTag, payTag, oneWayTag, `${bk.toJetty ? "Boat from island" : "Depart boat"}: ${bk.dep}`, bk.oneway ? "" : `Return boat: ${bk.ret}`,
       bk.mode === "ground" && bk.snorkDay ? `Snorkeling: ${planDays()[bk.snorkDay - 1].date} ${SNORKEL.start[bk.id]}` : ""].filter(Boolean).join(" | "));
     p.append("pageHistory", "0,2");
   }
@@ -1375,7 +1457,6 @@ bkSheet.addEventListener("click", (e) => {
     const v = fa.dataset.bkfaddon;
     fa.checked ? bk.ferryAddons.set(v, { adults: bk.adults, children: bk.children, day: 0 }) : bk.ferryAddons.delete(v);
     refreshPlan();
-    if (bk.mode === "ferry" && $("bkSnork")) { $("bkSnork").hidden = !(planDays().length && bk.ferryAddons.size); $("bkSnork").className = "bk__snork"; }
     return;
   }
   const add = e.target.closest("[data-bkaddon]");
@@ -1408,6 +1489,7 @@ bkSheet.addEventListener("input", (e) => {
       if (!a.edited) { a.adults = bk.adults; a.children = bk.children; } else { a.adults = Math.min(a.adults, bk.adults); a.children = Math.min(a.children, bk.children); }
     }
     if (bk.mode === "ground" && $("bkFAddonPax")) $("bkFAddonPax").innerHTML = ferryAddonPax();
+    refreshVan();
     const price = bkPrice();
     if (price && $("bkSum")) $("bkSum").innerHTML = bkSumHTML(price);
     const go = bkSheet.querySelector(".bk__go");
@@ -1420,7 +1502,13 @@ bkSheet.addEventListener("input", (e) => {
     endEl.min = bk.start;
     if (bk.end && bk.end < bk.start) { bk.end = ""; endEl.value = ""; }
   }
-  if (bk.mode === "ground" && ["start", "end", "dep", "ret"].includes(n)) refreshPlan();
+  if (bk.mode === "ground" && ["start", "end", "dep", "ret"].includes(n)) { refreshPlan(); refreshVan(); }
+});
+bkSheet.addEventListener("change", (e) => {
+  const k = e.target.dataset?.van;
+  if (!k) return;
+  bk.van[k] = k === "on" ? e.target.checked : e.target.value;
+  refreshVan(); refreshFerryTotals();
 });
 bkSheet.addEventListener("submit", (e) => { e.preventDefault(); bkSubmit(); });
 // Enter in the promo box applies the code instead of paying
@@ -1465,6 +1553,9 @@ const AIRPORT = {
   // Pick-up at Kuala Besut Jetty (one-way to the airport, and the return leg), after the boats arrive
   jettyTimes: ["9:00 AM", "1:00 PM", "5:00 PM"],
   maxPax: 30,
+  // Added to a ferry booking: the airport pick-up is at least this many hours before the boat.
+  // Keep in step with LEAD_HOURS in functions/_lib/pricing.js.
+  leadHours: { KBR: 1, TGG: 2 },
   airlines: ["AirAsia", "Malaysia Airlines", "Firefly", "Batik Air"],
 };
 const paxLabel = (a, c) => paxText(a, c, false, true);   // English (WhatsApp)

@@ -34,12 +34,14 @@ export async function onRequestPost({ request, env }) {
 
   // Promo code (checked again here, never trusted from the page), then the 4% transaction fee
   // on the price after the discount (same fee for every payment method)
+  // An airport transfer added to a ferry booking is not discounted: the code counts on the ferry part only
+  const promoBase = q.amount - (q.summary.transferAmount || 0);
   let promo = null, discount = 0;
   if (String(body.promo || "").trim()) {
     promo = await findPromo(env, body.promo, ["airport", "ground"].includes(body.type) ? body.type : "ferry");
     if (promo.error) return json({ error: promo.error }, 400);
-    if (belowMinSpend(promo, q.amount)) return json({ error: `The promo code ${promo.code} needs a minimum spend of RM${promo.minSpend}.` }, 400);
-    discount = promoDiscount(promo, q.amount);
+    if (belowMinSpend(promo, promoBase)) return json({ error: `The promo code ${promo.code} needs a minimum spend of RM${promo.minSpend}.` }, 400);
+    discount = promoDiscount(promo, promoBase);
   }
   const net = Math.round((q.amount - discount) * 100) / 100;
   // 100% promo: free booking, no HitPay. Anything between RM0 and RM1 can't be paid online.
@@ -57,6 +59,10 @@ export async function onRequestPost({ request, env }) {
     if (body.type !== "airport") { booking.addons = q.summary.addons || []; booking.schedule = q.summary.schedule || []; }
     if (body.type !== "airport") booking.stay = clean(body.stay, 80);
     if (body.type === "ground") { booking.snorkelDate = q.summary.snorkelDate; booking.snorkelTime = q.summary.snorkelTime; }
+    if (q.summary.transfer) {   // airport transfer added to the ferry: same fields as an airport booking
+      booking.transfer = { ...q.summary.transfer };
+      for (const k of ["arrAirline", "arrFlight", "depAirline", "depFlight"]) booking.transfer[k] = clean(body.transfer[k], 40);
+    }
     booking.base = q.amount; booking.fee = fee; booking.feePercent = TXN_FEE_PERCENT;
     if (promo) { booking.promo = promo.code; booking.discount = discount; }
     if (body.type === "airport") {

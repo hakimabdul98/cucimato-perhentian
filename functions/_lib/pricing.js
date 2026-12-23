@@ -80,6 +80,13 @@ export const txnFee = (base) => Math.round(base * TXN_FEE_PERCENT) / 100;
 // Shared van schedule (departure times). Private: any listed time.
 export const SHARED_TIMES = { fromPlace: ["8:00 AM", "11:00 AM", "3:00 PM"], fromJetty: ["9:00 AM", "1:00 PM", "5:00 PM"] };
 
+// Private pick-up times at the airport, and pick-up times at the jetty after the boats arrive
+export const PRIVATE_TIMES = ["7:00 AM", "8:00 AM", "9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM"];
+export const JETTY_TIMES = ["9:00 AM", "1:00 PM", "5:00 PM"];
+// Airport transfer added to a ferry booking: the airport pick-up is at least this many hours before the boat.
+// Keep in step with AIRPORT.leadHours in script.js.
+export const LEAD_HOURS = { KBR: 1, TGG: 2 };
+
 const JETTY = "Kuala Besut Jetty";
 const ISLAND_NAME = "Perhentian Island";
 const isDate = (s) => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);
@@ -90,7 +97,63 @@ const count = (n, min, max) => Number.isInteger(n) && n >= min && n <= max;
 export const SEASON = { start: "2027-02-15", end: "2027-10-15", label: "15 Feb – 15 Oct 2027" };
 const inSeason = (iso) => iso >= SEASON.start && iso <= SEASON.end;
 
-/* Returns { amount, purpose, summary } or { error } */
+const minutes = (t) => { const [, h, m, p] = t.match(/^(\d{1,2}):(\d{2}) (AM|PM)$/); return (h % 12 + (p === "PM" ? 12 : 0)) * 60 + Number(m); };
+
+// Price of an airport transfer: { amount, vehicle } or { error }
+function airportPrice(a, service, adults, children, ways) {
+  const pax = adults + children;
+  if (service === "shared") {
+    if (!a.shared) return { error: "Shared transfer isn't available here. Please choose private." };
+    if (pax < SHARED_MIN) return { error: "Shared transfer needs at least 2 passengers. Please choose private." };
+    return { amount: (adults * a.shared.adult + children * a.shared.child) * ways, vehicle: "" };
+  }
+  const v = VEHICLES.findIndex(x => pax <= x.max);
+  if (v < 0) return { error: "For more than 15 passengers, please WhatsApp us." };
+  return { amount: a.private[v] * ways, vehicle: VEHICLES[v].name };
+}
+
+/* Airport transfer added to a ferry ticket or a ferry + snorkeling package (b.transfer).
+   Dates and passengers follow the ferry. The jetty pick-up is the first one after the boat arrives.
+   Returns { amount, purpose, transfer } (amount 0 and transfer null when there is none) or { error }.
+   transfer has the same shape as an Airport Transfer booking, so the booking app treats it the same way. */
+function readTransfer(b, adults, children) {
+  const t = b.transfer;
+  if (!t) return { amount: 0, purpose: "", transfer: null };
+  if (typeof t !== "object") return { error: "Check the airport transfer." };
+  const a = Object.hasOwn(AIRPORT, t.airport) ? AIRPORT[t.airport] : null;
+  if (!a) return { error: "Choose an airport." };
+  if (!["shared", "private"].includes(t.service)) return { error: "Choose shared or private." };
+  if (!["both", "to", "from"].includes(t.ways)) return { error: "Check the airport transfer." };
+  const oneway = b.trip === "oneway";
+  if (oneway && t.ways !== (b.direction === "toJetty" ? "from" : "to")) return { error: "Check the airport transfer." };
+  const pax = adults + children;
+  if (pax > 30) return { error: "For more than 30 passengers, please WhatsApp us for the airport transfer." };
+  const price = airportPrice(a, t.service, adults, children, t.ways === "both" ? 2 : 1);
+  if (price.error) return price;
+  const toJetty = t.ways !== "from", toAirport = t.ways !== "to";
+  let backTime = "";
+  if (toJetty) {
+    const times = t.service === "shared" ? SHARED_TIMES.fromPlace : PRIVATE_TIMES;
+    if (!times.includes(t.time)) return { error: "Please choose your airport pick-up time." };
+    if (minutes(t.time) + LEAD_HOURS[t.airport] * 60 > minutes(b.time)) return { error: "The airport pick-up is too late for your boat. Please choose an earlier pick-up or a later boat." };
+  }
+  if (toAirport) {
+    const boat = oneway ? b.time : b.returnTime;
+    backTime = (t.service === "shared" ? SHARED_TIMES.fromJetty : JETTY_TIMES).find(x => minutes(x) > minutes(boat)) || "";
+    if (!backTime) return { error: "There is no airport transfer after this boat. Please choose an earlier boat." };
+  }
+  const both = t.ways === "both";
+  return {
+    amount: price.amount,
+    purpose: ` + Airport transfer ${t.airport} (${t.service}, ${both ? "both ways" : toJetty ? "airport to jetty" : "jetty to airport"})`,
+    transfer: { type: "airport", trip: both ? "return" : "oneway", direction: toJetty ? "fromAirport" : "toAirport", airport: t.airport, service: t.service, vehicle: price.vehicle,
+      date: toJetty || oneway ? b.date : b.returnDate, time: toJetty ? t.time : backTime,
+      returnDate: both ? b.returnDate : "", returnTime: both ? backTime : "", adults, children, pax },
+  };
+}
+
+/* Returns { amount, purpose, summary } or { error }.
+   summary.transferAmount = the airport transfer's part of the amount (promo codes don't apply to it). */
 export function quote(b) {
   if (!b || typeof b !== "object") return { error: "Missing booking." };
   const oneway = b.trip === "oneway";
@@ -119,10 +182,12 @@ export function quote(b) {
       schedule = plan.schedule;
     }
     const addonAmount = addonPrice(addons);
+    const van = readTransfer(b, adults, children);
+    if (van.error) return van;
     return {
-      amount: adults * p.adult + children * p.child + addonAmount,
-      purpose: `Ferry ticket ${oneway ? "one-way" : "return"}: ${from} → ${to}${addons.length ? " + " + addons.map(x => FERRY_ADDONS[x.id].name).join(" + ") : ""}`,
-      summary: { type: "ferry", trip: b.trip, from, to, date: b.date, time: b.time, returnDate: oneway ? "" : b.returnDate, returnTime: oneway ? "" : b.returnTime, adults, children, addons: addons.map(({ day, ...x }) => x), schedule },
+      amount: adults * p.adult + children * p.child + addonAmount + van.amount,
+      purpose: `Ferry ticket ${oneway ? "one-way" : "return"}: ${from} → ${to}${addons.length ? " + " + addons.map(x => FERRY_ADDONS[x.id].name).join(" + ") : ""}${van.purpose}`,
+      summary: { type: "ferry", transfer: van.transfer, transferAmount: van.amount, trip: b.trip, from, to, date: b.date, time: b.time, returnDate: oneway ? "" : b.returnDate, returnTime: oneway ? "" : b.returnTime, adults, children, addons: addons.map(({ day, ...x }) => x), schedule },
     };
   }
 
@@ -144,10 +209,12 @@ export function quote(b) {
     const plan = planSnorkel(b, [{ id: b.package, day: pkgDay, included: true }, ...addons.map(x => ({ id: x.id, day: x.day }))], nDays);
     if (plan.error) return plan;
     const snorkelDate = addDays(b.date, pkgDay - 1);
+    const van = readTransfer(b, adults, children);
+    if (van.error) return van;
     return {
-      amount: adults * g.adult + children * g.child + addonPrice(addons),
-      purpose: `${g.name}${addons.length ? " + " + addons.map(x => FERRY_ADDONS[x.id].name).join(" + ") : ""}: ${JETTY} ⇄ ${ISLAND_NAME}`,
-      summary: { type: "ground", package: b.package, trip: "return", from: JETTY, to: ISLAND_NAME, date: b.date, time: b.time, returnDate: b.returnDate, returnTime: b.returnTime, adults, children, snorkelDate, snorkelTime: SNORKEL.start[b.package],
+      amount: adults * g.adult + children * g.child + addonPrice(addons) + van.amount,
+      purpose: `${g.name}${addons.length ? " + " + addons.map(x => FERRY_ADDONS[x.id].name).join(" + ") : ""}: ${JETTY} ⇄ ${ISLAND_NAME}${van.purpose}`,
+      summary: { type: "ground", transfer: van.transfer, transferAmount: van.amount, package: b.package, trip: "return", from: JETTY, to: ISLAND_NAME, date: b.date, time: b.time, returnDate: b.returnDate, returnTime: b.returnTime, adults, children, snorkelDate, snorkelTime: SNORKEL.start[b.package],
         addons: addons.map(({ day, ...x }) => x), schedule: plan.schedule },
     };
   }
@@ -163,19 +230,12 @@ export function quote(b) {
     if (!isTime(b.time) || (!oneway && !isTime(b.returnTime))) return { error: "Choose your pick-up times." };
     const fromPlace = !oneway || b.direction !== "toAirport";
     const ways = oneway ? 1 : 2;
-    let amount, vehicle = "";
-    if (service === "shared") {
-      if (!a.shared) return { error: "Shared transfer isn't available here. Please choose private." };
-      if (pax < SHARED_MIN) return { error: "Shared transfer needs at least 2 passengers. Please choose private." };
+    if (service === "shared" && a.shared && pax >= SHARED_MIN) {
       const first = fromPlace ? SHARED_TIMES.fromPlace : SHARED_TIMES.fromJetty;
       if (!first.includes(b.time) || (!oneway && !SHARED_TIMES.fromJetty.includes(b.returnTime))) return { error: "Please choose a shared transfer time." };
-      amount = (adults * a.shared.adult + children * a.shared.child) * ways;
-    } else {
-      const v = VEHICLES.findIndex(x => pax <= x.max);
-      if (v < 0) return { error: "For more than 15 passengers, please WhatsApp us." };
-      amount = a.private[v] * ways;
-      vehicle = VEHICLES[v].name;
     }
+    const { amount, vehicle, error } = airportPrice(a, service, adults, children, ways);
+    if (error) return { error };
     const [from, to] = fromPlace ? [a.name, JETTY] : [JETTY, a.name];
     return {
       amount,

@@ -3268,5 +3268,107 @@
   "ar": "«لا تحكم على سعرنا قبل أن تجرّب خدمتنا.»",
   "fr": "« Ne jugez pas notre prix avant d'avoir essayé notre service. »",
   "it": "“Non giudicare il nostro prezzo prima di aver provato il nostro servizio.”"
+ },
+ "Add airport transfer (optional)": {
+  "ms": "Tambah transfer lapangan terbang (pilihan)",
+  "ar": "أضف النقل من المطار وإليه (اختياري)",
+  "fr": "Ajouter un transfert aéroport (facultatif)",
+  "it": "Aggiungi un transfer aeroportuale (facoltativo)"
+ },
+ "Between KBR or TGG airport and Kuala Besut Jetty. Pay together with your ferry.": {
+  "ms": "Antara lapangan terbang KBR atau TGG dan Jeti Kuala Besut. Bayar sekali dengan feri anda.",
+  "ar": "بين مطار KBR أو TGG ورصيف كوالا بيسوت. ادفع مع حجز العبّارة.",
+  "fr": "Entre l'aéroport KBR ou TGG et la jetée de Kuala Besut. Payez en même temps que votre ferry.",
+  "it": "Tra l'aeroporto KBR o TGG e il molo di Kuala Besut. Paghi insieme al traghetto."
+ },
+ "Which way?": {
+  "ms": "Arah mana?",
+  "ar": "أي اتجاه؟",
+  "fr": "Quel trajet ?",
+  "it": "Quale tratta?"
+ },
+ "Both ways": {
+  "ms": "Pergi dan balik",
+  "ar": "ذهابًا وإيابًا",
+  "fr": "Aller et retour",
+  "it": "Andata e ritorno"
+ },
+ "Airport to jetty": {
+  "ms": "Lapangan terbang ke jeti",
+  "ar": "من المطار إلى الرصيف",
+  "fr": "Aéroport vers jetée",
+  "it": "Aeroporto → molo"
+ },
+ "Jetty to airport": {
+  "ms": "Jeti ke lapangan terbang",
+  "ar": "من الرصيف إلى المطار",
+  "fr": "Jetée vers aéroport",
+  "it": "Molo → aeroporto"
+ },
+ "Airport pick-up time": {
+  "ms": "Masa ambil di lapangan terbang",
+  "ar": "وقت الانطلاق من المطار",
+  "fr": "Heure de prise en charge à l'aéroport",
+  "it": "Orario di partenza dall'aeroporto"
+ },
+ "{time} pick-up at {airport}, then the {boat} boat to the island": {
+  "ms": "Ambil di {airport} jam {time}, kemudian bot {boat} ke pulau",
+  "ar": "الانطلاق من {airport} الساعة {time}، ثم قارب {boat} إلى الجزيرة",
+  "fr": "Prise en charge à {airport} à {time}, puis bateau de {boat} vers l'île",
+  "it": "Partenza da {airport} alle {time}, poi barca delle {boat} per l'isola"
+ },
+ "{boat} boat from the island, then {time} pick-up at the jetty to {airport}": {
+  "ms": "Bot {boat} dari pulau, kemudian ambil di jeti jam {time} ke {airport}",
+  "ar": "قارب {boat} من الجزيرة، ثم الانطلاق من الرصيف الساعة {time} إلى {airport}",
+  "fr": "Bateau de {boat} depuis l'île, puis prise en charge à la jetée à {time} vers {airport}",
+  "it": "Barca delle {boat} dall'isola, poi partenza dal molo alle {time} per {airport}"
+ },
+ "Shared trips need at least 2 passengers.": {
+  "ms": "Perjalanan kongsi perlu sekurang-kurangnya 2 penumpang.",
+  "ar": "تتطلب الرحلات المشتركة راكبين على الأقل.",
+  "fr": "Les trajets partagés nécessitent au moins 2 passagers.",
+  "it": "I viaggi condivisi richiedono almeno 2 passeggeri."
+ },
+ "Only private trips from Kuala Terengganu Airport.": {
+  "ms": "Hanya perjalanan persendirian dari Lapangan Terbang Kuala Terengganu.",
+  "ar": "رحلات خاصة فقط من مطار كوالا ترنغانو.",
+  "fr": "Trajets privés uniquement depuis l'aéroport de Kuala Terengganu.",
+  "it": "Solo viaggi privati dall'aeroporto di Kuala Terengganu."
+ },
+ "Choose your boat times to see the pick-up times.": {
+  "ms": "Pilih masa bot anda untuk lihat masa ambil.",
+  "ar": "اختر أوقات القارب لرؤية أوقات الانطلاق.",
+  "fr": "Choisissez vos horaires de bateau pour voir les heures de prise en charge.",
+  "it": "Scegli gli orari della barca per vedere gli orari di partenza."
+ },
+ "No shared transfer reaches the jetty in time for the {time} boat. Please choose private or a later boat.": {
+  "ms": "Tiada transfer kongsi yang sempat sampai ke jeti untuk bot {time}. Sila pilih persendirian atau bot yang lebih lewat.",
+  "ar": "لا يوجد نقل مشترك يصل إلى الرصيف في الوقت المناسب لقارب {time}. يرجى اختيار النقل الخاص أو قارب لاحق.",
+  "fr": "Aucun transfert partagé n'arrive à la jetée à temps pour le bateau de {time}. Choisissez un trajet privé ou un bateau plus tard.",
+  "it": "Nessun transfer condiviso arriva al molo in tempo per la barca delle {time}. Scegli un viaggio privato o una barca più tardi."
+ },
+ "No airport transfer reaches the jetty in time for the {time} boat. Please choose a later boat.": {
+  "ms": "Tiada transfer lapangan terbang yang sempat sampai ke jeti untuk bot {time}. Sila pilih bot yang lebih lewat.",
+  "ar": "لا يوجد نقل من المطار يصل إلى الرصيف في الوقت المناسب لقارب {time}. يرجى اختيار قارب لاحق.",
+  "fr": "Aucun transfert aéroport n'arrive à la jetée à temps pour le bateau de {time}. Choisissez un bateau plus tard.",
+  "it": "Nessun transfer aeroportuale arriva al molo in tempo per la barca delle {time}. Scegli una barca più tardi."
+ },
+ "There is no airport transfer after the {time} boat. Please choose an earlier boat.": {
+  "ms": "Tiada transfer lapangan terbang selepas bot {time}. Sila pilih bot yang lebih awal.",
+  "ar": "لا يوجد نقل إلى المطار بعد قارب {time}. يرجى اختيار قارب أبكر.",
+  "fr": "Il n'y a pas de transfert aéroport après le bateau de {time}. Choisissez un bateau plus tôt.",
+  "it": "Non ci sono transfer aeroportuali dopo la barca delle {time}. Scegli una barca prima."
+ },
+ "Your group is too big to book the transfer here. Please untick it and WhatsApp us.": {
+  "ms": "Kumpulan anda terlalu besar untuk tempah transfer di sini. Sila nyahtanda dan WhatsApp kami.",
+  "ar": "مجموعتك كبيرة جدًا لحجز النقل هنا. يرجى إلغاء التحديد ومراسلتنا عبر واتساب.",
+  "fr": "Votre groupe est trop grand pour réserver le transfert ici. Décochez-le et écrivez-nous sur WhatsApp.",
+  "it": "Il tuo gruppo è troppo numeroso per prenotare il transfer qui. Deselezionalo e scrivici su WhatsApp."
+ },
+ "The promo code applies to the ferry part only, not the airport transfer.": {
+  "ms": "Kod promo hanya untuk bahagian feri, bukan transfer lapangan terbang.",
+  "ar": "ينطبق الرمز الترويجي على جزء العبّارة فقط، وليس على النقل من المطار وإليه.",
+  "fr": "Le code promo s'applique uniquement à la partie ferry, pas au transfert aéroport.",
+  "it": "Il codice promo vale solo per il traghetto, non per il transfer aeroportuale."
  }
 }

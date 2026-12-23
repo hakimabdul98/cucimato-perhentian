@@ -972,3 +972,12 @@ html[lang="ar"] body { line-height: 1.7; }
 /* Desktop menu: tighter spacing when the links of a longer language would not fit (before the burger) */
 .nav.nav--compact .nav__links { gap: 16px; }
 .nav.nav--compact .nav__links a { font-size: 14px; }
+
+/* Airport transfer added to a ferry booking (booking sheet) */
+.bk__van { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 16px; }
+.bk__vantop { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.bk__vantop input { width: 20px; height: 20px; accent-color: var(--ink); flex-shrink: 0; margin: 0; }
+.bk__vantop strong { display: block; font: 600 15px var(--font-nav); }
+.bk__vantop small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.bk__vanlegs { display: grid; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--soft); font-size: 14px; line-height: 1.45; }
+.bk__vanlegs small { display: block; font-size: 12px; color: var(--muted); }
