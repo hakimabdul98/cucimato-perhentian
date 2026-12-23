@@ -913,7 +913,8 @@ const starRow = (n) => `<span class="stars" aria-label="${tx("{n} out of 5 stars
    Booking sheet
    - Ferry Ticket and Ground Packages: "Book Now" (price is fixed).
    - Hotel + Packages: "Check availability" (rooms are confirmed
-     with the resort first, so no price is shown here).
+     with the resort first, so no price is shown here). WhatsApp opens
+     with the details filled in, and the same request goes to the form.
    Everything is sent to the "CUCIMATO Booking Form 2027" Google Form,
    which feeds the Cucimato Booking app (Hotel = CM, Ferry/Ground = BS).
    Choice values below must match the Google Form options exactly.
@@ -1054,7 +1055,7 @@ function bkSumHTML(price) {
     ${price.total != null && payMode() && bk.promoApplied ? (promoShort(price.total)
       ? `<div class="muted"><span>${tx("Promo {code}: min. spend {min}", { code: esc(bk.promoApplied.code), min: rm(bk.promoApplied.minSpend) })}</span><span>${tx("Not yet")}</span></div>`
       : `<div class="bk__off"><span>${tx("Promo {code}", { code: esc(bk.promoApplied.code) })} (${esc(promoLabel(bk.promoApplied))})</span><span>−${rm(promoOff(price.total))}</span></div>`) : ""}
-    ${bk.promoApplied && vanTotal() ? `<div class="muted"><span>${tx("The promo code applies to the ferry part only, not the airport transfer.")}</span></div>` : ""}
+    ${bk.promoApplied && vanTotal() ? `<div class="muted"><span>${tx("The promo code doesn't apply to the airport transfer.")}</span></div>` : ""}
     ${price.total != null && payMode() ? `<div><span>${tx("Transaction fee ({p}%)", { p: PAY.feePercent })}</span><span>${rm(txnFee(Math.round((price.total - promoOff(price.total)) * 100) / 100))}</span></div>` : ""}
     ${price.total != null ? `<div class="t"><span>${tx(payMode() ? "Total to pay" : "Estimated total")}</span><span>${rm(payMode() ? payTotal(price.total) : price.total)}</span></div>` : `<div class="t"><span>${tx("Price")}</span><span>${tx("On request")}</span></div>`}`;
 }
@@ -1100,15 +1101,15 @@ function renderBooking() {
           <label class="bk__f"><span class="sr-only">${tx("Email")}</span><input type="email" name="email" value="${esc(bk.email)}" placeholder="${tx("Email")}" autocomplete="email" dir="ltr" required></label>
           ${bk.mode === "airport" ? airportExtraFields() : ""}
         </div></div>
-      ${payMode() && price?.total != null ? `<div class="bk__promo">
+      ${payMode() && bk.mode !== "airport" && price?.total != null ? `<div class="bk__promo">
         <label class="bk__f"><span class="sr-only">${tx("Promo code")}</span><input type="text" name="promoCode" value="${esc(bk.promoCode || "")}" placeholder="${tx("Promo code")}" autocomplete="off" autocapitalize="characters"${bk.promoApplied ? " readonly" : ""}></label>
         ${bk.promoApplied ? `<button type="button" class="btn btn--outline btn--sm" data-promo="remove">${tx("Remove")}</button>` : `<button type="button" class="btn btn--outline btn--sm" data-promo="apply"${bk.promoBusy ? " disabled" : ""}>${tx(bk.promoBusy ? "Checking…" : "Apply")}</button>`}
         ${bk.promoMsg ? `<small class="bk__promomsg${bk.promoApplied ? " is-ok" : ""}">${esc(bk.promoMsg)}</small>` : ""}
       </div>` : ""}
       ${price ? `<div class="bk__sum" id="bkSum">${bkSumHTML(price)}</div>` : ""}
       ${bk.error ? `<p class="bk__err" role="alert">${bk.error}</p>` : ""}
-      <button type="submit" class="btn bk__go" ${bk.sending ? "disabled" : ""}>${bk.sending ? tx(payMode() ? "Opening secure payment…" : "Sending…") : hotel ? tx("Check availability") : payMode() && price?.total != null ? payLabel(price.total) : tx("Confirm booking")}</button>
-      <p class="bk__note">${hotel ? tx("No payment yet. We'll WhatsApp you once the room is confirmed.") : payMode() ? `${PAY.test ? tx("<b>Test mode:</b> no real money is taken.") + " " : ""}${tx("Secure payment by HitPay: FPX online banking, DuitNow QR, e-wallet or card. A {p}% transaction fee applies to every online payment. Your confirmation and e-ticket are emailed after payment. By paying you agree to our <a>booking terms</a>.", { p: PAY.feePercent }).replace("<a>", '<a href="/terms" target="_blank" rel="noopener">')}` : tx("Your invoice will be sent to your email and WhatsApp within 24 hours. A 50% deposit secures the booking.")}</p>
+      <button type="submit" class="btn bk__go" ${bk.sending ? "disabled" : ""}>${bk.sending ? tx(payMode() ? "Opening secure payment…" : "Sending…") : hotel ? tx("Check availability on WhatsApp") : payMode() && price?.total != null ? payLabel(price.total) : tx("Confirm booking")}</button>
+      <p class="bk__note">${hotel ? tx("WhatsApp opens with your details filled in. Just press Send. No payment yet.") : payMode() ? `${PAY.test ? tx("<b>Test mode:</b> no real money is taken.") + " " : ""}${tx("Secure payment by HitPay: FPX online banking, DuitNow QR, e-wallet or card. A {p}% transaction fee applies to every online payment. Your confirmation and e-ticket are emailed after payment. By paying you agree to our <a>booking terms</a>.", { p: PAY.feePercent }).replace("<a>", '<a href="/terms" target="_blank" rel="noopener">')}` : tx("Your invoice will be sent to your email and WhatsApp within 24 hours. A 50% deposit secures the booking.")}</p>
     </form>`;
 }
 
@@ -1257,23 +1258,32 @@ function refreshVan() {
 // Opened by the Airport Transfer panel when the trip has an online price
 function openAirportBooking(details) { bk.air = details; openBooking("airport"); }
 
+// Hotel request: the WhatsApp message the guest sends us (English, for our team)
+function hotelWaMsg() {
+  const nights = Math.round((fromIso(bk.end) - fromIso(bk.start)) / 864e5);
+  return ["Hi Cucimato! I'd like to check room availability.", "", `*${bkItem(true).name}*`,
+    `Check-in: ${fmtDateEn(fromIso(bk.start))}`, `Check-out: ${fmtDateEn(fromIso(bk.end))} (${nights} night${nights === 1 ? "" : "s"})`,
+    `Guests: ${paxText(bk.adults, bk.children, true, true)}`, `Add-ons: ${[...bk.addons].join(", ") || "None"}`, "",
+    `Name: ${bk.name.trim()}`, `Phone: ${bkPhone()}`, `Email: ${bk.email.trim()}`].join("\n");
+}
+
 function renderBookingDone(it) {
   const hotel = bk.mode === "hotel";
   const when = `${fmtDate(fromIso(bk.start))}${bk.end && bk.end !== bk.start ? " – " + fmtDate(fromIso(bk.end)) : ""}`;
   const whenEn = `${fmtDateEn(fromIso(bk.start))}${bk.end && bk.end !== bk.start ? " – " + fmtDateEn(fromIso(bk.end)) : ""}`;
   const people = paxText(bk.adults, bk.children, true);
   const steps = (hotel
-    ? [["ok", "Request received", "Just now"], ["now", "Checking room availability", "Usually within 24 hours"], ["", "Invoice and 50% deposit", "Sent by email and WhatsApp"], ["", "Booking confirmed", "Receipt after the deposit"]]
+    ? [["ok", "Request saved", "Just now"], ["now", "Press Send in WhatsApp", "Your details are already filled in"], ["", "We check the room and reply on WhatsApp", "Usually within 24 hours"], ["", "Invoice and 50% deposit", "Sent by email and WhatsApp"], ["", "Booking confirmed", "Receipt after the deposit"]]
     : [["ok", "Booking received", "Just now"], ["now", "Invoice on its way", "Within 24 hours, by email and WhatsApp"], ["", "Pay the 50% deposit", "Bank transfer, details in the invoice"], ["", "Booking confirmed", "Receipt after the deposit"]])
     .map(([c, a, b]) => [c, tx(a), tx(b)]);
-  const msg = [`Hi Cucimato! I just ${hotel ? "sent an availability request" : "booked"} on your website.`, `${bkItem(true).name}`, `Dates: ${whenEn}`, `Guests: ${paxText(bk.adults, bk.children, true, true)}`, ...(hotel ? [] : bk.toJetty ? ["One-way to Kuala Besut Jetty", `Depart time (from the island): ${bk.dep}`] : [`Depart time: ${bk.dep}`, ...(bk.oneway ? ["One-way"] : [`Return time: ${bk.ret}`])]), `Name: ${bk.name}`].join("\n");
+  const msg = hotel ? hotelWaMsg() : [`Hi Cucimato! I just booked on your website.`, `${bkItem(true).name}`, `Dates: ${whenEn}`, `Guests: ${paxText(bk.adults, bk.children, true, true)}`, ...(bk.toJetty ? ["One-way to Kuala Besut Jetty", `Depart time (from the island): ${bk.dep}`] : [`Depart time: ${bk.dep}`, ...(bk.oneway ? ["One-way"] : [`Return time: ${bk.ret}`])]), `Name: ${bk.name}`].join("\n");
   $("bkBody").innerHTML = `
     <div class="bk__done">
       <div class="bk__tick" aria-hidden="true">✓</div>
-      <h3 class="bk__title" id="bkTitle" style="padding:0">${tx(hotel ? "We're checking your room" : "Booking received")}</h3>
+      <h3 class="bk__title" id="bkTitle" style="padding:0">${tx(hotel ? "One last step: press Send in WhatsApp" : "Booking received")}</h3>
       <p class="bk__sub">${esc(it.name)} · ${when} · ${people}</p>
       <ul class="bk__tl">${steps.map(s => `<li><i class="${s[0]}">${s[0] === "ok" ? "✓" : ""}</i><div>${s[1]}<small>${s[2]}</small></div></li>`).join("")}</ul>
-      <a class="btn btn--wa" href="${waLink(msg)}" target="_blank" rel="noopener">${tx("Chat with us on WhatsApp")}</a>
+      <a class="btn btn--wa" href="${waLink(msg)}" target="_blank" rel="noopener">${tx(hotel ? "Open WhatsApp" : "Chat with us on WhatsApp")}</a>
       <button type="button" class="btn btn--outline" data-bkclose>${tx("Done")}</button>
     </div>`;
 }
@@ -1399,10 +1409,15 @@ async function bkSubmit() {
     if (bk.mode === "airport") { bk.error = tx("Online payment isn't available right now. <a>Book on WhatsApp</a> instead.").replace("<a>", `<a href="${esc(bk.air.waHref)}" target="_blank" rel="noopener">`); renderBooking(); return; }
     // ferry: fall through to the normal booking (invoice by email)
   }
+  const hotel = bk.mode === "hotel", sent = sendBookingForm();
+  // Hotel: WhatsApp opens at once, inside the tap, or the browser blocks it. The request is saved in the booking app too.
+  const wa = hotel ? window.open(waLink(hotelWaMsg()), "_blank") : null;
+  if (wa) try { wa.opener = null; } catch {}
   bk.sending = true; renderBooking();
   try {
-    await sendBookingForm();
+    await sent;
     bk.done = true;
+    if (hotel && !wa) setTimeout(() => { location.href = waLink(hotelWaMsg()); }, 600);   // new tab blocked (e.g. inside the Instagram app): open it here
     track("Lead", { content_name: bkItem(true).name, content_category: bk.mode });   // booking sent without online payment (hotel request, invoice by email)
   } catch {
     bk.error = tx(bk.mode === "hotel" ? "We couldn't send your request. Please check your connection, or <a>WhatsApp us</a>." : "We couldn't send your booking. Please check your connection, or <a>WhatsApp us</a>.").replace("<a>", `<a href="${waLink(MSG_GENERAL)}" target="_blank" rel="noopener">`);
@@ -1440,7 +1455,7 @@ async function sendBookingForm() {
       bk.mode === "ground" && bk.snorkDay ? `Snorkeling: ${planDays()[bk.snorkDay - 1].date} ${SNORKEL.start[bk.id]}` : ""].filter(Boolean).join(" | "));
     p.append("pageHistory", "0,2");
   }
-  await fetch(F.action, { method: "POST", mode: "no-cors", body: p });
+  await fetch(F.action, { method: "POST", mode: "no-cors", keepalive: true, body: p });   // keepalive: still sent when WhatsApp takes over the screen
 }
 
 document.addEventListener("click", (e) => {

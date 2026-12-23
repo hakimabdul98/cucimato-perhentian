@@ -623,12 +623,6 @@
   "fr": "Départ",
   "it": "Check-out"
  },
- "Checking room availability": {
-  "ms": "Menyemak kekosongan bilik",
-  "ar": "جارٍ التحقق من توفر الغرف",
-  "fr": "Vérification de la disponibilité",
-  "it": "Verifica della disponibilità"
- },
  "Checking…": {
   "ms": "Menyemak…",
   "ar": "جارٍ التحقق…",
@@ -880,12 +874,6 @@
   "ar": "نقطة الوصول",
   "fr": "Lieu de dépose",
   "it": "Punto di arrivo"
- },
- "Early bird deal: first 100 online bookings get 5% off with code EARLYBIRD. Book a ferry": {
-  "ms": "Tawaran awal: 100 tempahan dalam talian pertama dapat potongan 5% dengan kod EARLYBIRD. Tempah feri",
-  "ar": "عرض الحجز المبكر: أول 100 حجز عبر الإنترنت يحصل على خصم 5% بالرمز EARLYBIRD. احجز العبّارة",
-  "fr": "Offre early bird : les 100 premières réservations en ligne ont 5 % de réduction avec le code EARLYBIRD. Réserver un ferry",
-  "it": "Offerta early bird: le prime 100 prenotazioni online hanno il 5% di sconto con il codice EARLYBIRD. Prenota il traghetto"
  },
  "Email": {
   "ms": "E-mel",
@@ -1535,12 +1523,6 @@
   "fr": "Photo suivante",
   "it": "Foto successiva"
  },
- "No payment yet. We'll WhatsApp you once the room is confirmed.": {
-  "ms": "Tiada bayaran lagi. Kami akan WhatsApp anda sebaik sahaja bilik disahkan.",
-  "ar": "لا دفع الآن. سنراسلك عبر واتساب بمجرد تأكيد الغرفة.",
-  "fr": "Aucun paiement pour l'instant. Nous vous écrivons sur WhatsApp dès que la chambre est confirmée.",
-  "it": "Nessun pagamento per ora. Ti scriviamo su WhatsApp appena la camera è confermata."
- },
  "Not yet": {
   "ms": "Belum lagi",
   "ar": "ليس بعد",
@@ -1774,12 +1756,6 @@
   "ar": "جزيرة برهنتيان من الأعلى",
   "fr": "L'île de Perhentian vue du ciel",
   "it": "L'isola di Perhentian dall'alto"
- },
- "Perhentian Island from above with the words First 100 early birds, save 5% on Perhentian, promo code EARLYBIRD": {
-  "ms": "Pulau Perhentian dari udara dengan tulisan First 100 early birds, save 5% on Perhentian, kod promo EARLYBIRD",
-  "ar": "جزيرة برهنتيان من الأعلى مع عبارة First 100 early birds, save 5% on Perhentian، رمز الخصم EARLYBIRD",
-  "fr": "L'île de Perhentian vue du ciel avec les mots First 100 early birds, save 5% on Perhentian, code promo EARLYBIRD",
-  "it": "L'isola di Perhentian dall'alto con la scritta First 100 early birds, save 5% on Perhentian, codice promo EARLYBIRD"
  },
  "Perhentian Island | Ferry & Snorkeling Trips": {
   "ms": "Pulau Perhentian | Feri & Trip Snorkeling",
@@ -2134,12 +2110,6 @@
   "ar": "إزالة",
   "fr": "Retirer",
   "it": "Rimuovi"
- },
- "Request received": {
-  "ms": "Permintaan diterima",
-  "ar": "تم استلام الطلب",
-  "fr": "Demande reçue",
-  "it": "Richiesta ricevuta"
  },
  "Resort": {
   "ms": "Resort",
@@ -2831,12 +2801,6 @@
   "fr": "Nous prenons les réservations pour la saison du <b>15 février au 15 octobre 2027</b>, jusqu'à la veille de votre voyage.",
   "it": "Accettiamo prenotazioni per la stagione <b>dal 15 febbraio al 15 ottobre 2027</b>, fino al giorno prima del viaggio."
  },
- "We're checking your room": {
-  "ms": "Kami sedang menyemak bilik anda",
-  "ar": "نحن نتحقق من غرفتك",
-  "fr": "Nous vérifions votre chambre",
-  "it": "Stiamo verificando la tua camera"
- },
  "What do I pay at Kuala Besut Jetty?": {
   "ms": "Apa yang perlu saya bayar di Jeti Kuala Besut?",
   "ar": "ماذا أدفع في رصيف كوالا بسوت؟",
@@ -3365,10 +3329,76 @@
   "fr": "Votre groupe est trop grand pour réserver le transfert ici. Décochez-le et écrivez-nous sur WhatsApp.",
   "it": "Il tuo gruppo è troppo numeroso per prenotare il transfer qui. Deselezionalo e scrivici su WhatsApp."
  },
- "The promo code applies to the ferry part only, not the airport transfer.": {
-  "ms": "Kod promo hanya untuk bahagian feri, bukan transfer lapangan terbang.",
-  "ar": "ينطبق الرمز الترويجي على جزء العبّارة فقط، وليس على النقل من المطار وإليه.",
-  "fr": "Le code promo s'applique uniquement à la partie ferry, pas au transfert aéroport.",
-  "it": "Il codice promo vale solo per il traghetto, non per il transfer aeroportuale."
+ "Early bird deal: first 100 online bookings get 5% off with code EARLYBIRD, airport transfers not included. Book a ferry": {
+  "ms": "Tawaran awal: 100 tempahan dalam talian pertama dapat potongan 5% dengan kod EARLYBIRD, tidak termasuk transfer lapangan terbang. Tempah feri",
+  "ar": "عرض الحجز المبكر: أول 100 حجز عبر الإنترنت يحصل على خصم 5% بالرمز EARLYBIRD، لا يشمل النقل من المطار وإليه. احجز العبّارة",
+  "fr": "Offre early bird : les 100 premières réservations en ligne ont 5 % de réduction avec le code EARLYBIRD, hors transferts aéroport. Réserver un ferry",
+  "it": "Offerta early bird: le prime 100 prenotazioni online hanno il 5% di sconto con il codice EARLYBIRD, transfer aeroportuali esclusi. Prenota il traghetto"
+ },
+ "Perhentian Island from above with the words First 100 early birds, save 5% on Perhentian, promo code EARLYBIRD, airport transfers not included": {
+  "ms": "Pulau Perhentian dari udara dengan tulisan First 100 early birds, save 5% on Perhentian, kod promo EARLYBIRD, tidak termasuk transfer lapangan terbang",
+  "ar": "جزيرة برهنتيان من الأعلى مع عبارة First 100 early birds, save 5% on Perhentian، رمز الخصم EARLYBIRD، لا يشمل النقل من المطار وإليه",
+  "fr": "L'île de Perhentian vue du ciel avec les mots First 100 early birds, save 5% on Perhentian, code promo EARLYBIRD, hors transferts aéroport",
+  "it": "L'isola di Perhentian dall'alto con la scritta First 100 early birds, save 5% on Perhentian, codice promo EARLYBIRD, transfer aeroportuali esclusi"
+ },
+ "The promo code doesn't apply to the airport transfer.": {
+  "ms": "Kod promo tidak termasuk transfer lapangan terbang.",
+  "ar": "لا ينطبق الرمز الترويجي على النقل من المطار وإليه.",
+  "fr": "Le code promo ne s'applique pas au transfert aéroport.",
+  "it": "Il codice promo non vale per il transfer aeroportuale."
+ },
+ "Promo codes don't apply to airport transfers.": {
+  "ms": "Kod promo tidak boleh digunakan untuk transfer lapangan terbang.",
+  "ar": "لا تنطبق الرموز الترويجية على النقل من المطار وإليه.",
+  "fr": "Les codes promo ne s'appliquent pas aux transferts aéroport.",
+  "it": "I codici promo non valgono per i transfer aeroportuali."
+ },
+ "Check availability on WhatsApp": {
+  "ms": "Semak kekosongan di WhatsApp",
+  "ar": "تحقّق من التوفر عبر واتساب",
+  "fr": "Vérifier la disponibilité sur WhatsApp",
+  "it": "Verifica disponibilità su WhatsApp"
+ },
+ "WhatsApp opens with your details filled in. Just press Send. No payment yet.": {
+  "ms": "WhatsApp akan terbuka dengan butiran anda siap diisi. Tekan Hantar sahaja. Tiada bayaran lagi.",
+  "ar": "سيفتح واتساب وبياناتك مكتوبة مسبقًا. ما عليك سوى الضغط على إرسال. لا دفع الآن.",
+  "fr": "WhatsApp s'ouvre avec vos informations déjà remplies. Appuyez simplement sur Envoyer. Aucun paiement pour l'instant.",
+  "it": "WhatsApp si apre con i tuoi dati già inseriti. Premi solo Invia. Nessun pagamento per ora."
+ },
+ "Request saved": {
+  "ms": "Permintaan disimpan",
+  "ar": "تم حفظ الطلب",
+  "fr": "Demande enregistrée",
+  "it": "Richiesta salvata"
+ },
+ "Press Send in WhatsApp": {
+  "ms": "Tekan Hantar di WhatsApp",
+  "ar": "اضغط على إرسال في واتساب",
+  "fr": "Appuyez sur Envoyer dans WhatsApp",
+  "it": "Premi Invia su WhatsApp"
+ },
+ "Your details are already filled in": {
+  "ms": "Butiran anda sudah siap diisi",
+  "ar": "بياناتك مكتوبة مسبقًا",
+  "fr": "Vos informations sont déjà remplies",
+  "it": "I tuoi dati sono già inseriti"
+ },
+ "We check the room and reply on WhatsApp": {
+  "ms": "Kami semak bilik dan balas di WhatsApp",
+  "ar": "نتحقق من الغرفة ونرد عليك عبر واتساب",
+  "fr": "Nous vérifions la chambre et répondons sur WhatsApp",
+  "it": "Verifichiamo la camera e rispondiamo su WhatsApp"
+ },
+ "One last step: press Send in WhatsApp": {
+  "ms": "Satu langkah lagi: tekan Hantar di WhatsApp",
+  "ar": "خطوة أخيرة: اضغط على إرسال في واتساب",
+  "fr": "Dernière étape : appuyez sur Envoyer dans WhatsApp",
+  "it": "Ultimo passo: premi Invia su WhatsApp"
+ },
+ "Open WhatsApp": {
+  "ms": "Buka WhatsApp",
+  "ar": "افتح واتساب",
+  "fr": "Ouvrir WhatsApp",
+  "it": "Apri WhatsApp"
  }
 }

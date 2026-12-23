@@ -1,9 +1,10 @@
 /* Promo codes live in the Google Sheet "Cucimato Promo Codes 2027" (tab PROMO_CODES, view-only link).
    Its file ID is the Pages variable PROMO_SHEET_ID. Columns:
-     Code | Type (Percent or RM) | Value | Start | End (yyyy-mm-dd) | Applies (All, Ferry, Ground, Airport)
+     Code | Type (Percent or RM) | Value | Start | End (yyyy-mm-dd) | Applies (All, Ferry, Ground)
      | MaxUses (empty = no limit) | Used (counted by the booking app) | Active (YES/NO) | Notes
      | MinSpend (optional: RM, trip price before the discount and fee; empty = none)
    Applies: Ferry = ferry tickets and ferry + snorkeling packages; Ground = ferry + snorkeling packages only.
+   Airport transfers never get a promo discount, whatever Applies says (owner's rule, 23 Dec 2026).
    The booking app adds 1 to Used each time a paid booking uses the code. */
 
 function parseCsv(text) {
@@ -30,6 +31,7 @@ const todayMY = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 1
 
 // type: "ferry" | "ground" | "airport". Returns { code, kind: "percent" | "rm", value, label, minSpend } or { error }
 export async function findPromo(env, code, type) {
+  if (type === "airport") return { error: "Promo codes don't apply to airport transfers." };
   const id = String(env.PROMO_SHEET_ID || "").trim();
   if (!id) return { error: "Promo codes aren't available right now." };
   const want = String(code || "").trim().toUpperCase();
@@ -56,7 +58,7 @@ export async function findPromo(env, code, type) {
   if (end && today > end) return { error: "This promo code has ended." };
   const applies = (g("applies") || "All").toLowerCase();
   const fits = applies === "all" || applies === type || (applies === "ferry" && type === "ground");
-  const forWhat = { ferry: "ferry tickets", ground: "ferry + snorkeling packages", airport: "airport transfers" }[applies] || "other bookings";
+  const forWhat = { ferry: "ferry tickets", ground: "ferry + snorkeling packages" }[applies] || "other bookings";
   if (!fits) return { error: `This promo code is for ${forWhat} only.` };
   const max = Number(g("maxuses") || 0), used = Number(g("used") || 0);
   if (max > 0 && used >= max) return { error: "This promo code has been fully used." };

@@ -73,7 +73,7 @@ JS_DATA = [
     "{service} transfer{vehicle}: {pick} → {drop} and back.", "Rooms are confirmed with the resort before any payment.",
     "Return ferry from Kuala Besut Jetty, with snorkeling trip.", "Ferry Ticket (One-way)", "One-way ferry: {route}.",
     "Return ferry: Kuala Besut Jetty ⇄ Perhentian Island.", "One-way, {service}", "Pick-up Time",
-    "Request received", "Just now", "Checking room availability", "Usually within 24 hours", "Invoice and 50% deposit",
+    "Request saved", "Press Send in WhatsApp", "Your details are already filled in", "Just now", "We check the room and reply on WhatsApp", "Usually within 24 hours", "Invoice and 50% deposit",
     "Sent by email and WhatsApp", "Booking confirmed", "Receipt after the deposit", "Invoice on its way",
     "Within 24 hours, by email and WhatsApp", "Pay the 50% deposit", "Bank transfer, details in the invoice",
     # missing-step labels in the booking panels
