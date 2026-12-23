@@ -157,7 +157,7 @@
 <nav class="nav__links" id="navLinks">
 <a data-tab-link="ferry" href="#book-ferry">Prenota il traghetto</a>
 <a data-tab-link="airport" href="#airport-transfer">Prenota il transfer aeroportuale</a>
-<a data-tab-link="ground" href="#ground-packages">Escursioni di snorkeling</a>
+<a data-tab-link="ground" href="#ground-packages">Traghetto + snorkeling</a>
 <a data-tab-link="hotel" href="#hotel-packages">Hotel + pacchetti</a>
 <a data-tab-link="schedule" href="#ferry-schedule">Info traghetto</a>
 <a href="#gallery">Galleria</a>
@@ -215,8 +215,8 @@
 </figure>
 <div aria-label="Cosa vuoi fare?" class="hero__tabs" role="tablist">
 <button aria-selected="true" class="htab" data-tab="ferry" role="tab" type="button">Prenota il traghetto</button>
-<button aria-selected="false" class="htab" data-tab="ground" role="tab" type="button">Esperienze di snorkeling</button>
-<button aria-selected="false" class="htab" data-tab="airport" role="tab" type="button">Transfer aeroportuale</button>
+<button aria-selected="false" class="htab" data-tab="airport" role="tab" type="button">Prenota il transfer aeroportuale</button>
+<button aria-selected="false" class="htab" data-tab="ground" role="tab" type="button">Traghetto + snorkeling</button>
 <button aria-selected="false" class="htab" data-tab="hotel" role="tab" type="button">Hotel + pacchetti</button>
 <button aria-selected="false" class="htab" data-tab="schedule" role="tab" type="button">Info traghetto</button>
 </div>
@@ -289,9 +289,9 @@
 </div>
 <p class="fpanel__note">Andata e ritorno · Adulto RM80 · Bambino RM50 · Partenze 8am–5pm, modifiche confermate su WhatsApp</p>
 </div>
-<!-- Airport Transfer panel (shown when the "Airport Transfer" tab is active).
+<!-- Airport Transfer panel (shown when the "Book Airport Transfer" tab is active).
            Places, services and prices live in AIRPORT (script.js) and functions/_lib/pricing.js. -->
-<div aria-label="Transfer aeroportuale" class="fpanel apanel" hidden="" id="panel-airport" role="tabpanel">
+<div aria-label="Prenota il transfer aeroportuale" class="fpanel apanel" hidden="" id="panel-airport" role="tabpanel">
 <div class="apanel__opts">
 <div aria-label="Tipo di viaggio" class="ftrip" role="radiogroup">
 <label class="ftrip__opt"><input checked="" name="atrip" type="radio" value="oneway"/><span>Solo andata</span></label>
@@ -379,9 +379,9 @@
 <h2 class="hpanel__title">Scopri i nostri pacchetti migliori</h2>
 <div class="bento" id="bento"></div>
 </div>
-<!-- Ground Packages panel (shown when the "Ground Packages" tab is active) -->
-<div aria-label="Esperienze di snorkeling" class="hpanel" hidden="" id="panel-ground" role="tabpanel">
-<h2 class="hpanel__title">Esperienze di snorkeling</h2>
+<!-- Ferry + Snorkeling panel (shown when the "Ferry + Snorkeling" tab is active) -->
+<div aria-label="Traghetto + snorkeling" class="hpanel" hidden="" id="panel-ground" role="tabpanel">
+<h2 class="hpanel__title">Traghetto + snorkeling</h2>
 <div class="bento bento--3" id="bentoGround"></div>
 </div>
 <!-- Ferry Info panel (shown when the "Ferry Info" tab is active): schedules + prices -->
@@ -402,8 +402,8 @@
 <h2 class="explore__title">Scopri il paradiso dello snorkeling <span>sull'isola di Perhentian</span></h2>
 <div class="xrow" data-xrow="ground">
 <div class="xrow__head">
-<h3 class="xrow__title">Esperienze di snorkeling</h3>
-<div class="xrow__nav"><button aria-label="Esperienze di snorkeling precedenti" class="gnav" data-xprev="" type="button">‹</button><button aria-label="Altre esperienze di snorkeling" class="gnav" data-xnext="" type="button">›</button></div>
+<h3 class="xrow__title">Traghetto + snorkeling</h3>
+<div class="xrow__nav"><button aria-label="Pacchetti traghetto + snorkeling precedenti" class="gnav" data-xprev="" type="button">‹</button><button aria-label="Altri pacchetti traghetto + snorkeling" class="gnav" data-xnext="" type="button">›</button></div>
 </div>
 <div class="xtrack" id="xGround"></div>
 </div>
@@ -462,10 +462,11 @@
 </a>
 <nav aria-label="I nostri servizi" class="fcol">
 <p class="fcol__title">I nostri servizi</p>
-<a data-tab-link="ferry" href="#book-ferry">Biglietto del traghetto</a>
-<a data-tab-link="airport" href="#airport-transfer">Transfer aeroportuale</a>
+<a data-tab-link="ferry" href="#book-ferry">Prenota il traghetto</a>
+<a data-tab-link="airport" href="#airport-transfer">Prenota il transfer aeroportuale</a>
+<a data-tab-link="ground" href="#ground-packages">Traghetto + snorkeling</a>
 <a data-tab-link="hotel" href="#hotel-packages">Hotel + pacchetti</a>
-<a data-tab-link="ground" href="#ground-packages">Escursioni di snorkeling</a>
+<a data-tab-link="schedule" href="#ferry-schedule">Info traghetto</a>
 <p class="fcol__title fcol__title--next">Guide di viaggio</p>
 <a href="/it/ferry-kuala-besut-perhentian">Traghetto: da Kuala Besut a Perhentian</a>
 <a href="/it/kuala-besut-jetty">Guida al molo di Kuala Besut</a>
@@ -529,6 +530,6 @@
 <button aria-label="Chiudi" class="pinfo__close" id="bkClose" type="button">×</button>
 <div id="bkBody"></div>
 </dialog>
-<script src="/i18n/it.js?v=c7f89ce4"></script><script src="/script.js?v=103"></script>
+<script src="/i18n/it.js?v=f72a4c1b"></script><script src="/script.js?v=103"></script>
 </body>
 </html>

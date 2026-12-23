@@ -157,7 +157,7 @@
 <nav class="nav__links" id="navLinks">
 <a data-tab-link="ferry" href="#book-ferry">احجز تذكرة العبّارة</a>
 <a data-tab-link="airport" href="#airport-transfer">احجز النقل من المطار</a>
-<a data-tab-link="ground" href="#ground-packages">رحلات الغطس السطحي</a>
+<a data-tab-link="ground" href="#ground-packages">العبّارة + الغطس السطحي</a>
 <a data-tab-link="hotel" href="#hotel-packages">فنادق + باقات</a>
 <a data-tab-link="schedule" href="#ferry-schedule">معلومات العبّارة</a>
 <a href="#gallery">معرض الصور</a>
@@ -215,8 +215,8 @@
 </figure>
 <div aria-label="ماذا تريد أن تفعل؟" class="hero__tabs" role="tablist">
 <button aria-selected="true" class="htab" data-tab="ferry" role="tab" type="button">احجز العبّارة</button>
-<button aria-selected="false" class="htab" data-tab="ground" role="tab" type="button">تجارب الغطس السطحي</button>
-<button aria-selected="false" class="htab" data-tab="airport" role="tab" type="button">النقل من المطار</button>
+<button aria-selected="false" class="htab" data-tab="airport" role="tab" type="button">احجز النقل من المطار</button>
+<button aria-selected="false" class="htab" data-tab="ground" role="tab" type="button">العبّارة + الغطس السطحي</button>
 <button aria-selected="false" class="htab" data-tab="hotel" role="tab" type="button">فنادق + باقات</button>
 <button aria-selected="false" class="htab" data-tab="schedule" role="tab" type="button">معلومات العبّارة</button>
 </div>
@@ -289,9 +289,9 @@
 </div>
 <p class="fpanel__note">ذهاب وعودة · بالغ RM80 · طفل RM50 · المغادرة 8am–5pm، وتأكيد التغييرات عبر واتساب</p>
 </div>
-<!-- Airport Transfer panel (shown when the "Airport Transfer" tab is active).
+<!-- Airport Transfer panel (shown when the "Book Airport Transfer" tab is active).
            Places, services and prices live in AIRPORT (script.js) and functions/_lib/pricing.js. -->
-<div aria-label="النقل من المطار" class="fpanel apanel" hidden="" id="panel-airport" role="tabpanel">
+<div aria-label="احجز النقل من المطار" class="fpanel apanel" hidden="" id="panel-airport" role="tabpanel">
 <div class="apanel__opts">
 <div aria-label="نوع الرحلة" class="ftrip" role="radiogroup">
 <label class="ftrip__opt"><input checked="" name="atrip" type="radio" value="oneway"/><span>ذهاب فقط</span></label>
@@ -379,9 +379,9 @@
 <h2 class="hpanel__title">اكتشف أفضل باقاتنا</h2>
 <div class="bento" id="bento"></div>
 </div>
-<!-- Ground Packages panel (shown when the "Ground Packages" tab is active) -->
-<div aria-label="تجارب الغطس السطحي" class="hpanel" hidden="" id="panel-ground" role="tabpanel">
-<h2 class="hpanel__title">تجارب الغطس السطحي</h2>
+<!-- Ferry + Snorkeling panel (shown when the "Ferry + Snorkeling" tab is active) -->
+<div aria-label="العبّارة + الغطس السطحي" class="hpanel" hidden="" id="panel-ground" role="tabpanel">
+<h2 class="hpanel__title">العبّارة + الغطس السطحي</h2>
 <div class="bento bento--3" id="bentoGround"></div>
 </div>
 <!-- Ferry Info panel (shown when the "Ferry Info" tab is active): schedules + prices -->
@@ -402,8 +402,8 @@
 <h2 class="explore__title">اكتشف جنة الغطس السطحي <span>في جزيرة برهنتيان</span></h2>
 <div class="xrow" data-xrow="ground">
 <div class="xrow__head">
-<h3 class="xrow__title">تجارب الغطس السطحي</h3>
-<div class="xrow__nav"><button aria-label="تجارب الغطس السابقة" class="gnav" data-xprev="" type="button">‹</button><button aria-label="المزيد من تجارب الغطس" class="gnav" data-xnext="" type="button">›</button></div>
+<h3 class="xrow__title">العبّارة + الغطس السطحي</h3>
+<div class="xrow__nav"><button aria-label="باقات العبّارة + الغطس السابقة" class="gnav" data-xprev="" type="button">‹</button><button aria-label="المزيد من باقات العبّارة + الغطس" class="gnav" data-xnext="" type="button">›</button></div>
 </div>
 <div class="xtrack" id="xGround"></div>
 </div>
@@ -462,10 +462,11 @@
 </a>
 <nav aria-label="خدماتنا" class="fcol">
 <p class="fcol__title">خدماتنا</p>
-<a data-tab-link="ferry" href="#book-ferry">تذكرة العبّارة</a>
-<a data-tab-link="airport" href="#airport-transfer">النقل من المطار</a>
+<a data-tab-link="ferry" href="#book-ferry">احجز تذكرة العبّارة</a>
+<a data-tab-link="airport" href="#airport-transfer">احجز النقل من المطار</a>
+<a data-tab-link="ground" href="#ground-packages">العبّارة + الغطس السطحي</a>
 <a data-tab-link="hotel" href="#hotel-packages">فنادق + باقات</a>
-<a data-tab-link="ground" href="#ground-packages">رحلات الغطس السطحي</a>
+<a data-tab-link="schedule" href="#ferry-schedule">معلومات العبّارة</a>
 <p class="fcol__title fcol__title--next">أدلة السفر</p>
 <a href="/ar/ferry-kuala-besut-perhentian">العبّارة: من كوالا بسوت إلى برهنتيان</a>
 <a href="/ar/kuala-besut-jetty">دليل رصيف كوالا بسوت</a>
@@ -529,6 +530,6 @@
 <button aria-label="إغلاق" class="pinfo__close" id="bkClose" type="button">×</button>
 <div id="bkBody"></div>
 </dialog>
-<script src="/i18n/ar.js?v=31839a09"></script><script src="/script.js?v=103"></script>
+<script src="/i18n/ar.js?v=94c04d9a"></script><script src="/script.js?v=103"></script>
 </body>
 </html>

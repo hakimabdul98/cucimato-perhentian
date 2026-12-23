@@ -157,7 +157,7 @@
 <nav class="nav__links" id="navLinks">
 <a data-tab-link="ferry" href="#book-ferry">Réserver un billet de ferry</a>
 <a data-tab-link="airport" href="#airport-transfer">Réserver un transfert aéroport</a>
-<a data-tab-link="ground" href="#ground-packages">Sorties snorkeling</a>
+<a data-tab-link="ground" href="#ground-packages">Ferry + snorkeling</a>
 <a data-tab-link="hotel" href="#hotel-packages">Hôtels + forfaits</a>
 <a data-tab-link="schedule" href="#ferry-schedule">Infos ferry</a>
 <a href="#gallery">Galerie</a>
@@ -215,8 +215,8 @@
 </figure>
 <div aria-label="Que souhaitez-vous faire ?" class="hero__tabs" role="tablist">
 <button aria-selected="true" class="htab" data-tab="ferry" role="tab" type="button">Réserver un ferry</button>
-<button aria-selected="false" class="htab" data-tab="ground" role="tab" type="button">Expériences snorkeling</button>
-<button aria-selected="false" class="htab" data-tab="airport" role="tab" type="button">Transfert aéroport</button>
+<button aria-selected="false" class="htab" data-tab="airport" role="tab" type="button">Réserver un transfert aéroport</button>
+<button aria-selected="false" class="htab" data-tab="ground" role="tab" type="button">Ferry + snorkeling</button>
 <button aria-selected="false" class="htab" data-tab="hotel" role="tab" type="button">Hôtels + forfaits</button>
 <button aria-selected="false" class="htab" data-tab="schedule" role="tab" type="button">Infos ferry</button>
 </div>
@@ -289,9 +289,9 @@
 </div>
 <p class="fpanel__note">Aller-retour · Adulte RM80 · Enfant RM50 · Départs 8am–5pm, modifications confirmées sur WhatsApp</p>
 </div>
-<!-- Airport Transfer panel (shown when the "Airport Transfer" tab is active).
+<!-- Airport Transfer panel (shown when the "Book Airport Transfer" tab is active).
            Places, services and prices live in AIRPORT (script.js) and functions/_lib/pricing.js. -->
-<div aria-label="Transfert aéroport" class="fpanel apanel" hidden="" id="panel-airport" role="tabpanel">
+<div aria-label="Réserver un transfert aéroport" class="fpanel apanel" hidden="" id="panel-airport" role="tabpanel">
 <div class="apanel__opts">
 <div aria-label="Type de trajet" class="ftrip" role="radiogroup">
 <label class="ftrip__opt"><input checked="" name="atrip" type="radio" value="oneway"/><span>Aller simple</span></label>
@@ -379,9 +379,9 @@
 <h2 class="hpanel__title">Découvrez nos meilleurs forfaits</h2>
 <div class="bento" id="bento"></div>
 </div>
-<!-- Ground Packages panel (shown when the "Ground Packages" tab is active) -->
-<div aria-label="Expériences snorkeling" class="hpanel" hidden="" id="panel-ground" role="tabpanel">
-<h2 class="hpanel__title">Expériences snorkeling</h2>
+<!-- Ferry + Snorkeling panel (shown when the "Ferry + Snorkeling" tab is active) -->
+<div aria-label="Ferry + snorkeling" class="hpanel" hidden="" id="panel-ground" role="tabpanel">
+<h2 class="hpanel__title">Ferry + snorkeling</h2>
 <div class="bento bento--3" id="bentoGround"></div>
 </div>
 <!-- Ferry Info panel (shown when the "Ferry Info" tab is active): schedules + prices -->
@@ -402,8 +402,8 @@
 <h2 class="explore__title">Découvrez le paradis du snorkeling <span>sur l'île de Perhentian</span></h2>
 <div class="xrow" data-xrow="ground">
 <div class="xrow__head">
-<h3 class="xrow__title">Expériences snorkeling</h3>
-<div class="xrow__nav"><button aria-label="Expériences snorkeling précédentes" class="gnav" data-xprev="" type="button">‹</button><button aria-label="Plus d'expériences snorkeling" class="gnav" data-xnext="" type="button">›</button></div>
+<h3 class="xrow__title">Ferry + snorkeling</h3>
+<div class="xrow__nav"><button aria-label="Forfaits ferry + snorkeling précédents" class="gnav" data-xprev="" type="button">‹</button><button aria-label="Plus de forfaits ferry + snorkeling" class="gnav" data-xnext="" type="button">›</button></div>
 </div>
 <div class="xtrack" id="xGround"></div>
 </div>
@@ -462,10 +462,11 @@
 </a>
 <nav aria-label="Nos services" class="fcol">
 <p class="fcol__title">Nos services</p>
-<a data-tab-link="ferry" href="#book-ferry">Billet de ferry</a>
-<a data-tab-link="airport" href="#airport-transfer">Transfert aéroport</a>
+<a data-tab-link="ferry" href="#book-ferry">Réserver un billet de ferry</a>
+<a data-tab-link="airport" href="#airport-transfer">Réserver un transfert aéroport</a>
+<a data-tab-link="ground" href="#ground-packages">Ferry + snorkeling</a>
 <a data-tab-link="hotel" href="#hotel-packages">Hôtels + forfaits</a>
-<a data-tab-link="ground" href="#ground-packages">Sorties snorkeling</a>
+<a data-tab-link="schedule" href="#ferry-schedule">Infos ferry</a>
 <p class="fcol__title fcol__title--next">Guides de voyage</p>
 <a href="/fr/ferry-kuala-besut-perhentian">Ferry : de Kuala Besut à Perhentian</a>
 <a href="/fr/kuala-besut-jetty">Guide de la jetée de Kuala Besut</a>
@@ -529,6 +530,6 @@
 <button aria-label="Fermer" class="pinfo__close" id="bkClose" type="button">×</button>
 <div id="bkBody"></div>
 </dialog>
-<script src="/i18n/fr.js?v=ff95a9b0"></script><script src="/script.js?v=103"></script>
+<script src="/i18n/fr.js?v=fe0d9e09"></script><script src="/script.js?v=103"></script>
 </body>
 </html>

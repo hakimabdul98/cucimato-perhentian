@@ -1505,11 +1505,11 @@
   "fr": "Plus de forfaits hôtel",
   "it": "Altri pacchetti hotel"
  },
- "More snorkeling experiences": {
-  "ms": "Lagi pengalaman snorkeling",
-  "ar": "المزيد من تجارب الغطس",
-  "fr": "Plus d'expériences snorkeling",
-  "it": "Altre esperienze di snorkeling"
+ "More ferry + snorkeling packages": {
+  "ms": "Lagi pakej feri + snorkeling",
+  "ar": "المزيد من باقات العبّارة + الغطس",
+  "fr": "Plus de forfaits ferry + snorkeling",
+  "it": "Altri pacchetti traghetto + snorkeling"
  },
  "Next month": {
   "ms": "Bulan seterusnya",
@@ -1937,11 +1937,11 @@
   "fr": "Photo précédente",
   "it": "Foto precedente"
  },
- "Previous snorkeling experiences": {
-  "ms": "Pengalaman snorkeling sebelumnya",
-  "ar": "تجارب الغطس السابقة",
-  "fr": "Expériences snorkeling précédentes",
-  "it": "Esperienze di snorkeling precedenti"
+ "Previous ferry + snorkeling packages": {
+  "ms": "Pakej feri + snorkeling sebelumnya",
+  "ar": "باقات العبّارة + الغطس السابقة",
+  "fr": "Forfaits ferry + snorkeling précédents",
+  "it": "Pacchetti traghetto + snorkeling precedenti"
  },
  "Price": {
   "ms": "Harga",
@@ -2441,11 +2441,11 @@
   "fr": "Équipement de snorkeling fourni",
   "it": "Attrezzatura da snorkeling inclusa"
  },
- "Snorkeling Experiences": {
-  "ms": "Pengalaman Snorkeling",
-  "ar": "تجارب الغطس السطحي",
-  "fr": "Expériences snorkeling",
-  "it": "Esperienze di snorkeling"
+ "Ferry + Snorkeling": {
+  "ms": "Feri + Snorkeling",
+  "ar": "العبّارة + الغطس السطحي",
+  "fr": "Ferry + snorkeling",
+  "it": "Traghetto + snorkeling"
  },
  "Snorkeling Guide": {
   "ms": "Pemandu snorkeling",
@@ -2458,12 +2458,6 @@
   "ar": "رحلة غطس سطحي في جزيرة برهنتيان",
   "fr": "Sortie snorkeling à l'île de Perhentian",
   "it": "Escursione di snorkeling all'isola di Perhentian"
- },
- "Snorkeling Trips": {
-  "ms": "Trip Snorkeling",
-  "ar": "رحلات الغطس السطحي",
-  "fr": "Sorties snorkeling",
-  "it": "Escursioni di snorkeling"
  },
  "Snorkeling can't be on your last day. Please choose another day for the {name}.": {
   "ms": "Snorkeling tidak boleh pada hari terakhir anda. Sila pilih hari lain untuk {name}.",

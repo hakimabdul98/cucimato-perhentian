@@ -157,7 +157,7 @@
 <nav class="nav__links" id="navLinks">
 <a data-tab-link="ferry" href="#book-ferry">Tempah Tiket Feri</a>
 <a data-tab-link="airport" href="#airport-transfer">Tempah Transfer Lapangan Terbang</a>
-<a data-tab-link="ground" href="#ground-packages">Trip Snorkeling</a>
+<a data-tab-link="ground" href="#ground-packages">Feri + Snorkeling</a>
 <a data-tab-link="hotel" href="#hotel-packages">Hotel + Pakej</a>
 <a data-tab-link="schedule" href="#ferry-schedule">Info Feri</a>
 <a href="#gallery">Galeri</a>
@@ -215,8 +215,8 @@
 </figure>
 <div aria-label="Apa yang anda mahu lakukan?" class="hero__tabs" role="tablist">
 <button aria-selected="true" class="htab" data-tab="ferry" role="tab" type="button">Tempah feri</button>
-<button aria-selected="false" class="htab" data-tab="ground" role="tab" type="button">Pengalaman Snorkeling</button>
-<button aria-selected="false" class="htab" data-tab="airport" role="tab" type="button">Transfer Lapangan Terbang</button>
+<button aria-selected="false" class="htab" data-tab="airport" role="tab" type="button">Tempah Transfer Lapangan Terbang</button>
+<button aria-selected="false" class="htab" data-tab="ground" role="tab" type="button">Feri + Snorkeling</button>
 <button aria-selected="false" class="htab" data-tab="hotel" role="tab" type="button">Hotel + Pakej</button>
 <button aria-selected="false" class="htab" data-tab="schedule" role="tab" type="button">Info Feri</button>
 </div>
@@ -289,9 +289,9 @@
 </div>
 <p class="fpanel__note">Pergi-balik · Dewasa RM80 · Kanak-kanak RM50 · Bertolak 8am–5pm, perubahan disahkan di WhatsApp</p>
 </div>
-<!-- Airport Transfer panel (shown when the "Airport Transfer" tab is active).
+<!-- Airport Transfer panel (shown when the "Book Airport Transfer" tab is active).
            Places, services and prices live in AIRPORT (script.js) and functions/_lib/pricing.js. -->
-<div aria-label="Transfer Lapangan Terbang" class="fpanel apanel" hidden="" id="panel-airport" role="tabpanel">
+<div aria-label="Tempah Transfer Lapangan Terbang" class="fpanel apanel" hidden="" id="panel-airport" role="tabpanel">
 <div class="apanel__opts">
 <div aria-label="Jenis perjalanan" class="ftrip" role="radiogroup">
 <label class="ftrip__opt"><input checked="" name="atrip" type="radio" value="oneway"/><span>Sehala</span></label>
@@ -379,9 +379,9 @@
 <h2 class="hpanel__title">Terokai pakej pilihan kami</h2>
 <div class="bento" id="bento"></div>
 </div>
-<!-- Ground Packages panel (shown when the "Ground Packages" tab is active) -->
-<div aria-label="Pengalaman Snorkeling" class="hpanel" hidden="" id="panel-ground" role="tabpanel">
-<h2 class="hpanel__title">Pengalaman Snorkeling</h2>
+<!-- Ferry + Snorkeling panel (shown when the "Ferry + Snorkeling" tab is active) -->
+<div aria-label="Feri + Snorkeling" class="hpanel" hidden="" id="panel-ground" role="tabpanel">
+<h2 class="hpanel__title">Feri + Snorkeling</h2>
 <div class="bento bento--3" id="bentoGround"></div>
 </div>
 <!-- Ferry Info panel (shown when the "Ferry Info" tab is active): schedules + prices -->
@@ -402,8 +402,8 @@
 <h2 class="explore__title">Terokai Syurga Snorkeling <span>di Pulau Perhentian</span></h2>
 <div class="xrow" data-xrow="ground">
 <div class="xrow__head">
-<h3 class="xrow__title">Pengalaman Snorkeling</h3>
-<div class="xrow__nav"><button aria-label="Pengalaman snorkeling sebelumnya" class="gnav" data-xprev="" type="button">‹</button><button aria-label="Lagi pengalaman snorkeling" class="gnav" data-xnext="" type="button">›</button></div>
+<h3 class="xrow__title">Feri + Snorkeling</h3>
+<div class="xrow__nav"><button aria-label="Pakej feri + snorkeling sebelumnya" class="gnav" data-xprev="" type="button">‹</button><button aria-label="Lagi pakej feri + snorkeling" class="gnav" data-xnext="" type="button">›</button></div>
 </div>
 <div class="xtrack" id="xGround"></div>
 </div>
@@ -462,10 +462,11 @@
 </a>
 <nav aria-label="Servis Kami" class="fcol">
 <p class="fcol__title">Servis Kami</p>
-<a data-tab-link="ferry" href="#book-ferry">Tiket Feri</a>
-<a data-tab-link="airport" href="#airport-transfer">Transfer Lapangan Terbang</a>
+<a data-tab-link="ferry" href="#book-ferry">Tempah Tiket Feri</a>
+<a data-tab-link="airport" href="#airport-transfer">Tempah Transfer Lapangan Terbang</a>
+<a data-tab-link="ground" href="#ground-packages">Feri + Snorkeling</a>
 <a data-tab-link="hotel" href="#hotel-packages">Hotel + Pakej</a>
-<a data-tab-link="ground" href="#ground-packages">Trip Snorkeling</a>
+<a data-tab-link="schedule" href="#ferry-schedule">Info Feri</a>
 <p class="fcol__title fcol__title--next">Panduan Perjalanan</p>
 <a href="/ms/ferry-kuala-besut-perhentian">Feri: Kuala Besut ke Perhentian</a>
 <a href="/ms/kuala-besut-jetty">Panduan Jeti Kuala Besut</a>
@@ -529,6 +530,6 @@
 <button aria-label="Tutup" class="pinfo__close" id="bkClose" type="button">×</button>
 <div id="bkBody"></div>
 </dialog>
-<script src="/i18n/ms.js?v=5ef37006"></script><script src="/script.js?v=103"></script>
+<script src="/i18n/ms.js?v=8f6016fd"></script><script src="/script.js?v=103"></script>
 </body>
 </html>

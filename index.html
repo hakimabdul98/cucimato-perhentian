@@ -103,7 +103,7 @@
     <nav class="nav__links" id="navLinks">
       <a href="#book-ferry" data-tab-link="ferry">Book Ferry Ticket</a>
       <a href="#airport-transfer" data-tab-link="airport">Book Airport Transfer</a>
-      <a href="#ground-packages" data-tab-link="ground">Snorkeling Trips</a>
+      <a href="#ground-packages" data-tab-link="ground">Ferry + Snorkeling</a>
       <a href="#hotel-packages" data-tab-link="hotel">Hotel + Packages</a>
       <a href="#ferry-schedule" data-tab-link="schedule">Ferry Info</a>
       <a href="#gallery">Gallery</a>
@@ -180,8 +180,8 @@
       </figure>
       <div class="hero__tabs" role="tablist" aria-label="What would you like to do?">
         <button type="button" class="htab" role="tab" aria-selected="true" data-tab="ferry">Book a ferry</button>
-        <button type="button" class="htab" role="tab" aria-selected="false" data-tab="ground">Snorkeling Experiences</button>
-        <button type="button" class="htab" role="tab" aria-selected="false" data-tab="airport">Airport Transfer</button>
+        <button type="button" class="htab" role="tab" aria-selected="false" data-tab="airport">Book Airport Transfer</button>
+        <button type="button" class="htab" role="tab" aria-selected="false" data-tab="ground">Ferry + Snorkeling</button>
         <button type="button" class="htab" role="tab" aria-selected="false" data-tab="hotel">Hotel + Packages</button>
         <button type="button" class="htab" role="tab" aria-selected="false" data-tab="schedule">Ferry Info</button>
       </div>
@@ -260,9 +260,9 @@
         <p class="fpanel__note">Return trip · Adult RM80 · Child RM50 · Departures 8am–5pm, changes confirmed on WhatsApp</p>
       </div>
 
-      <!-- Airport Transfer panel (shown when the "Airport Transfer" tab is active).
+      <!-- Airport Transfer panel (shown when the "Book Airport Transfer" tab is active).
            Places, services and prices live in AIRPORT (script.js) and functions/_lib/pricing.js. -->
-      <div class="fpanel apanel" id="panel-airport" role="tabpanel" aria-label="Airport Transfer" hidden>
+      <div class="fpanel apanel" id="panel-airport" role="tabpanel" aria-label="Book Airport Transfer" hidden>
         <div class="apanel__opts">
           <div class="ftrip" role="radiogroup" aria-label="Trip type">
             <label class="ftrip__opt"><input type="radio" name="atrip" value="oneway" checked><span>One-way</span></label>
@@ -354,9 +354,9 @@
         <div class="bento" id="bento"></div>
       </div>
 
-      <!-- Ground Packages panel (shown when the "Ground Packages" tab is active) -->
-      <div class="hpanel" id="panel-ground" role="tabpanel" aria-label="Snorkeling Experiences" hidden>
-        <h2 class="hpanel__title">Snorkeling Experiences</h2>
+      <!-- Ferry + Snorkeling panel (shown when the "Ferry + Snorkeling" tab is active) -->
+      <div class="hpanel" id="panel-ground" role="tabpanel" aria-label="Ferry + Snorkeling" hidden>
+        <h2 class="hpanel__title">Ferry + Snorkeling</h2>
         <div class="bento bento--3" id="bentoGround"></div>
       </div>
 
@@ -379,8 +379,8 @@
       <h2 class="explore__title">Discover Snorkeling Paradise <span>on Perhentian Island</span></h2>
       <div class="xrow" data-xrow="ground">
         <div class="xrow__head">
-          <h3 class="xrow__title">Snorkeling Experiences</h3>
-          <div class="xrow__nav"><button type="button" class="gnav" data-xprev aria-label="Previous snorkeling experiences">‹</button><button type="button" class="gnav" data-xnext aria-label="More snorkeling experiences">›</button></div>
+          <h3 class="xrow__title">Ferry + Snorkeling</h3>
+          <div class="xrow__nav"><button type="button" class="gnav" data-xprev aria-label="Previous ferry + snorkeling packages">‹</button><button type="button" class="gnav" data-xnext aria-label="More ferry + snorkeling packages">›</button></div>
         </div>
         <div class="xtrack" id="xGround"></div>
       </div>
@@ -444,10 +444,11 @@
 
       <nav class="fcol" aria-label="Our Service">
         <p class="fcol__title">Our Service</p>
-        <a href="#book-ferry" data-tab-link="ferry">Ferry Ticket</a>
-        <a href="#airport-transfer" data-tab-link="airport">Airport Transfer</a>
+        <a href="#book-ferry" data-tab-link="ferry">Book Ferry Ticket</a>
+        <a href="#airport-transfer" data-tab-link="airport">Book Airport Transfer</a>
+        <a href="#ground-packages" data-tab-link="ground">Ferry + Snorkeling</a>
         <a href="#hotel-packages" data-tab-link="hotel">Hotel + Packages</a>
-        <a href="#ground-packages" data-tab-link="ground">Snorkeling Trips</a>
+        <a href="#ferry-schedule" data-tab-link="schedule">Ferry Info</a>
         <p class="fcol__title fcol__title--next">Travel Guides</p>
         <a href="/ferry-kuala-besut-perhentian">Ferry: Kuala Besut to Perhentian</a>
         <a href="/kuala-besut-jetty">Kuala Besut Jetty guide</a>
