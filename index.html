@@ -34,20 +34,10 @@
   <meta name="description" content="Book Perhentian Island ferry tickets from Kuala Besut, snorkeling trips to Perhentian, Rawa and Redang, and airport transfers. Pay online and get your e-ticket by email.">
   <meta property="og:title" content="Perhentian Island | Ferry &amp; Snorkeling Trips">
   <meta property="og:description" content="Book Perhentian Island ferry tickets from Kuala Besut, snorkeling trips to Perhentian, Rawa and Redang, and airport transfers. Pay online and get your e-ticket by email.">
-  <script>
-    // Intro plays once per visit (per browser tab session); skipped for reduced motion.
-    try {
-      if (sessionStorage.getItem("intro-seen") || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        document.documentElement.classList.add("no-intro");
-      } else {
-        sessionStorage.setItem("intro-seen", "1");
-      }
-    } catch (e) {}
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;800&family=Righteous&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=87">
+  <link rel="stylesheet" href="style.css?v=88">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" href="/images/icons/favicon-48.png" sizes="48x48">
   <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
@@ -103,16 +93,6 @@
   <script src="/meta-pixel.js?v=3"></script>
 </head>
 <body>
-
-<div class="intro" id="intro" aria-hidden="true">
-  <img class="intro__bg" src="images/photos/arwana-main-2.webp" alt="">
-  <div class="intro__shade"></div>
-  <div class="intro__content">
-    <img class="intro__logo" src="images/brand/cucimato-logo-white.webp" alt="" width="800" height="587">
-    <p class="intro__text">Perhentian Island</p>
-  </div>
-  <button class="intro__skip" id="introSkip" type="button">Skip</button>
-</div>
 
 <header class="nav is-solid" id="top">
   <div class="wrap nav__inner">
@@ -539,6 +519,6 @@
   <div id="bkBody"></div>
 </dialog>
 
-<script src="script.js?v=102"></script>
+<script src="script.js?v=103"></script>
 </body>
 </html>

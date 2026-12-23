@@ -677,16 +677,11 @@ document.querySelectorAll("[data-sched]").forEach(el => {
     </ul>`;
 });
 
-/* ---------- Site chrome: WhatsApp links, intro, mobile menu, year ---------- */
+/* ---------- Site chrome: WhatsApp links, mobile menu, year ---------- */
 document.querySelectorAll("[data-wa]").forEach(el => {
   const key = el.dataset.wa;
   el.href = waLink(key === "general" ? MSG_GENERAL : msgFor(key));
 });
-
-// intro: skip on click/tap or Esc (it also ends by itself via CSS after ~4s)
-const skipIntro = () => document.documentElement.classList.add("no-intro");
-$("intro").addEventListener("click", skipIntro);
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") skipIntro(); }, { once: true });
 
 const nav = document.querySelector(".nav");
 const burger = $("burger");
